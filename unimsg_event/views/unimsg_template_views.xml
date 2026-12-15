@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="unimsg_event_template_view_form" model="ir.ui.view">
+        <field name="name">unimsg.template.form.event</field>
+        <field name="model">unimsg.template</field>
+        <field name="inherit_id" ref="unimsg.unimsg_template_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="after">
+                <div class="alert alert-info mb0 pb8" role="alert"
+                     invisible="header_type != 'location' or platform == 'whatsapp' or not platform">
+                    The location header is only native on WhatsApp. On this platform
+                    the venue is sent as a text line (name, address and map link).
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='status']" position="after">
+                <field name="platform" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

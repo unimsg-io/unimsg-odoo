@@ -1,0 +1,27 @@
+{
+    "name": "Unimsg Events",
+    "version": "18.0.1.0.0",
+    "category": "Marketing/Events",
+    "author": "OdooPro",
+    "website": "https://www.odoopro.ae/modules/unimsg_event",
+    "license": "AGPL-3",
+    "summary": "Send event tickets and reminders through Unimsg",
+    "description": """
+Send event registration messages (tickets, reminders) through unimsg
+templates, from the event communication schedulers.
+""",
+    "depends": ["unimsg", "event"],
+    "data": [
+        "data/unimsg_template_data.xml",
+        "data/ir_actions_server_data.xml",
+        "views/unimsg_template_views.xml",
+    ],
+    "demo": ["data/event_mail_demo.xml"],
+    "assets": {
+        "web.assets_backend": [
+            "unimsg_event/static/src/template_reference_field/*",
+        ],
+    },
+    "auto_install": True,
+    "installable": True,
+}

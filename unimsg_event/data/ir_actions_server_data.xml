@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="unimsg_event_action_setup_demo" model="ir.actions.server">
+        <field name="name">Set up demo templates (events)</field>
+        <field name="model_id" ref="unimsg.model_unimsg_template"/>
+        <field name="binding_model_id" ref="unimsg.model_unimsg_template"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+account = env["unimsg.account"].search([], limit=1)
+if not account:
+    raise UserError(env._("Create a Unimsg account first."))
+records._unimsg_event_setup_demo(account)
+        </field>
+    </record>
+</odoo>
