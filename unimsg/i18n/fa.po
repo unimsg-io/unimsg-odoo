@@ -326,7 +326,7 @@ msgstr "آذربایجانی"
 #: model:ir.model.fields.selection,name:unimsg.selection__unimsg_account__platform__bale
 #: model:unimsg.platform,name:unimsg.platform_bale
 msgid "Bale"
-msgstr "بیل"
+msgstr "بله"
 
 #. module: unimsg
 #: model:ir.model,name:unimsg.model_base
@@ -2523,7 +2523,7 @@ msgstr "تامیلی"
 #: model:ir.model.fields.selection,name:unimsg.selection__unimsg_account__platform__telegram
 #: model:unimsg.platform,name:unimsg.platform_telegram
 msgid "Telegram"
-msgstr "Telegram"
+msgstr "تلگرام"
 
 #. module: unimsg
 #: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__te
@@ -3309,7 +3309,7 @@ msgstr "تاریخچه ارتباط با وبسایت"
 #: model:ir.model.fields.selection,name:unimsg.selection__unimsg_account__platform__whatsapp
 #: model:unimsg.platform,name:unimsg.platform_whatsapp
 msgid "WhatsApp"
-msgstr "واتس‌اَپ"
+msgstr "واتس‌اپ"
 
 #. module: unimsg
 #. odoo-python
