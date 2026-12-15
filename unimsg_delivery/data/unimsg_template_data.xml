@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="unimsg_template_sale_order_ship" model="unimsg.template" forcecreate="0">
+        <field name="name">Sale Order Ship</field>
+        <field name="template_name">sale_order_ship</field>
+        <field name="lang_code">en</field>
+        <field name="template_type">utility</field>
+        <field name="header_type">document</field>
+        <field name="report_id" ref="stock.action_report_delivery"/>
+        <field name="footer_text">Reply 'stop' to stop receiving messages</field>
+        <field name="phone_field">partner_id.mobile</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="body">Hi {{1}},
+
+Your order *{{2}}* from *{{3}}* has been shipped.
+
+Track the shipment here: {{4}}
+
+Thank you.</field>
+        <field name="variable_ids" eval="[
+            (5, 0, 0),
+            (0, 0, {
+                'name': '{{1}}',
+                'demo_value': 'Azure Interior',
+                'line_type': 'body',
+                'field_type': 'field',
+                'field_name': 'partner_id.name'
+            }),
+            (0, 0, {
+                'name': '{{2}}',
+                'demo_value': 'WH/OUT/00001',
+                'line_type': 'body',
+                'field_type': 'field',
+                'field_name': 'name'
+            }),
+            (0, 0, {
+                'name': '{{3}}',
+                'demo_value': 'My Company',
+                'line_type': 'body',
+                'field_type': 'field',
+                'field_name': 'company_id.name'
+            }),
+            (0, 0, {
+                'name': '{{4}}',
+                'demo_value': 'https://..',
+                'line_type': 'body',
+                'field_type': 'field',
+                'field_name': 'carrier_tracking_url'
+            })
+        ]"/>
+    </record>
+    <record id="ir_actions_server_unimsg_delivery_setup_templates" model="ir.actions.server">
+        <field name="name">Unimsg: set up unimsg_delivery demo templates</field>
+        <field name="model_id" ref="unimsg.model_unimsg_account"/>
+        <field name="binding_model_id" ref="unimsg.model_unimsg_account"/>
+        <field name="binding_type">action</field>
+        <field name="binding_view_types">form,list</field>
+        <field name="state">code</field>
+        <field name="code">
+for xml_id in ['unimsg_delivery.unimsg_template_sale_order_ship']:
+    template = env.ref(xml_id, raise_if_not_found=False)
+    if template and template.status == 'draft':
+        template.write({'account_id': records[:1].id})
+        </field>
+    </record>
+</odoo>
