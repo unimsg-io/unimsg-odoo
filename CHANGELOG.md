@@ -36,6 +36,10 @@
 
 ## 18.0.1.0.0
 
+- Translations: `.pot` files for every module and `.po` files for ar, de, es, fa, fr, he,
+  id, it, ja, nl, pl, pt, pt_BR, ru, tr, uk, vi and zh_CN. Persian, French and Arabic are
+  complete; the other languages reuse the terms Odoo already translates.
+
 - Message previews (template Preview and the sending form) follow the selected channel:
   background, bubble shape/tail, colours and button style for WhatsApp, Telegram,
   Instagram, Bale, Rubika, Eitaa and live chat, with dark-mode variants. In the sending

@@ -1,0 +1,63 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* unimsg_hr_referral
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 16:38+0000\n"
+"PO-Revision-Date: 2026-12-15 16:38+0000\n"
+"Last-Translator: \n"
+"Language-Team: Persian\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: unimsg_hr_referral
+#: model_terms:ir.ui.view,arch_db:unimsg_hr_referral.unimsg_hr_job_employee_referral_kanban
+msgid ""
+"<i class=\"fa fa-2x fa-comments-o\" role=\"img\" aria-label=\"Send by Unimsg\"/>\n"
+"                    <br/>\n"
+"                    <span title=\"Send by Unimsg\">Send Unimsg</span>"
+msgstr ""
+"<i class=\"fa fa-2x fa-comments-o\" role=\"img\" aria-label=\"ارسال با Unimsg\"/>\n"
+"                    <br/>\n"
+"                    <span title=\"ارسال با Unimsg\">ارسال Unimsg</span>"
+
+#. module: unimsg_hr_referral
+#: model:ir.model,name:unimsg_hr_referral.model_hr_job
+msgid "Job Position"
+msgstr "موقعیت شغلی"
+
+#. module: unimsg_hr_referral
+#: model:ir.model.fields,help:unimsg_hr_referral.field_hr_referral_link_to_share__recipient
+msgid ""
+"Phone number of the person to message. This is a cold contact: the platform "
+"may limit how many new people you can reach."
+msgstr ""
+"شمارهٔ تلفن فردی که پیام برای او ارسال می‌شود. این مخاطب سرد است: پلتفرم "
+"ممکن است تعداد افراد جدیدی را که می‌توانید پیام دهید محدود کند."
+
+#. module: unimsg_hr_referral
+#: model:ir.model.fields,field_description:unimsg_hr_referral.field_hr_referral_link_to_share__recipient
+msgid "Recipient"
+msgstr "دریافت کننده"
+
+#. module: unimsg_hr_referral
+#: model:ir.model,name:unimsg_hr_referral.model_hr_referral_link_to_share
+msgid "Referral Link To Share"
+msgstr "پیوند معرفی برای اشتراک‌گذاری"
+
+#. module: unimsg_hr_referral
+#: model:ir.actions.server,name:unimsg_hr_referral.unimsg_hr_referral_action_setup_demo
+msgid "Set up referral demo templates"
+msgstr "راه‌اندازی قالب‌های نمونهٔ معرفی"
+
+#. module: unimsg_hr_referral
+#. odoo-python
+#: code:addons/unimsg_hr_referral/models/hr_job.py:0
+msgid "Share Job By Unimsg"
+msgstr "اشتراک شغل با Unimsg"

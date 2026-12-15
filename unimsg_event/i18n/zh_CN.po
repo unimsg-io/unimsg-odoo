@@ -1,0 +1,92 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* unimsg_event
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 16:39+0000\n"
+"PO-Revision-Date: 2026-12-15 16:39+0000\n"
+"Last-Translator: \n"
+"Language-Team: Chinese (Simplified)\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: unimsg_event
+#: model:ir.model.fields,field_description:unimsg_event.field_event_registration__date_tz
+msgid "Display Timezone"
+msgstr "显示时区"
+
+#. module: unimsg_event
+#: model:ir.model,name:unimsg_event.model_event_mail
+msgid "Event Automated Mailing"
+msgstr "自动发邮件"
+
+#. module: unimsg_event
+#: model:ir.model,name:unimsg_event.model_event_registration
+msgid "Event Registration"
+msgstr "活动登记"
+
+#. module: unimsg_event
+#: model:ir.model.fields,help:unimsg_event.field_event_registration__date_tz
+msgid ""
+"Indicates the timezone in which the event dates/times will be displayed on "
+"the website."
+msgstr "表示网站上显示活动日期/时间的时区。"
+
+#. module: unimsg_event
+#: model:ir.model,name:unimsg_event.model_event_type_mail
+msgid "Mail Scheduling on Event Category"
+msgstr "基于活动分类的邮件调度"
+
+#. module: unimsg_event
+#: model:ir.model,name:unimsg_event.model_event_mail_registration
+msgid "Registration Mail Scheduler"
+msgstr "登记邮件调度"
+
+#. module: unimsg_event
+#: model:ir.model.fields,field_description:unimsg_event.field_event_mail__notification_type
+#: model:ir.model.fields,field_description:unimsg_event.field_event_type_mail__notification_type
+msgid "Send"
+msgstr "发送"
+
+#. module: unimsg_event
+#: model:ir.actions.server,name:unimsg_event.unimsg_event_action_setup_demo
+msgid "Set up demo templates (events)"
+msgstr ""
+
+#. module: unimsg_event
+#: model:ir.model.fields,field_description:unimsg_event.field_event_mail__template_ref
+#: model:ir.model.fields,field_description:unimsg_event.field_event_type_mail__template_ref
+msgid "Template"
+msgstr "模板"
+
+#. module: unimsg_event
+#: model_terms:ir.ui.view,arch_db:unimsg_event.unimsg_event_template_view_form
+msgid ""
+"The location header is only native on WhatsApp. On this platform\n"
+"                    the venue is sent as a text line (name, address and map link)."
+msgstr ""
+
+#. module: unimsg_event
+#: model:ir.model.fields.selection,name:unimsg_event.selection__event_mail__notification_type__unimsg
+#: model:ir.model.fields.selection,name:unimsg_event.selection__event_mail__template_ref__unimsg_template
+#: model:ir.model.fields.selection,name:unimsg_event.selection__event_type_mail__notification_type__unimsg
+#: model:ir.model.fields.selection,name:unimsg_event.selection__event_type_mail__template_ref__unimsg_template
+msgid "Unimsg"
+msgstr ""
+
+#. module: unimsg_event
+#: model:ir.model,name:unimsg_event.model_unimsg_template
+msgid "Unimsg Template"
+msgstr ""
+
+#. module: unimsg_event
+#. odoo-python
+#: code:addons/unimsg_event/models/event_mail.py:0
+msgid "Unimsg templates in events must have a phone field set."
+msgstr ""

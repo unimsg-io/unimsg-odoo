@@ -1,0 +1,54 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* unimsg_website_sale
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 16:38+0000\n"
+"PO-Revision-Date: 2026-12-15 16:38+0000\n"
+"Last-Translator: \n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: unimsg_website_sale
+#: model:ir.model,name:unimsg_website_sale.model_res_config_settings
+msgid "Config Settings"
+msgstr "Paramètres de configuration"
+
+#. module: unimsg_website_sale
+#: model:ir.model.fields,field_description:unimsg_website_sale.field_res_config_settings__unimsg_sale_template_id
+#: model:ir.model.fields,field_description:unimsg_website_sale.field_website__unimsg_sale_template_id
+msgid "Order Confirmation Template"
+msgstr "Modèle de confirmation de commande"
+
+#. module: unimsg_website_sale
+#: model:ir.model,name:unimsg_website_sale.model_sale_order
+msgid "Sales Order"
+msgstr "Commande client"
+
+#. module: unimsg_website_sale
+#: model_terms:ir.ui.view,arch_db:unimsg_website_sale.unimsg_website_sale_res_config_settings_view_form
+msgid "Send order details using Unimsg"
+msgstr "Envoyer les détails de la commande via Unimsg"
+
+#. module: unimsg_website_sale
+#: model:ir.model.fields,help:unimsg_website_sale.field_res_config_settings__unimsg_sale_template_id
+#: model:ir.model.fields,help:unimsg_website_sale.field_website__unimsg_sale_template_id
+msgid "Sent to the customer when an order of this website is confirmed."
+msgstr "Envoyé au client lorsqu’une commande de ce site web est confirmée."
+
+#. module: unimsg_website_sale
+#: model_terms:ir.ui.view,arch_db:unimsg_website_sale.unimsg_website_sale_res_config_settings_view_form
+msgid "Unimsg Template"
+msgstr "Modèle Unimsg"
+
+#. module: unimsg_website_sale
+#: model:ir.model,name:unimsg_website_sale.model_website
+msgid "Website"
+msgstr "Site Web"

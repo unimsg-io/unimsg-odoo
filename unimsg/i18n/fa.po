@@ -1,0 +1,3520 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* unimsg
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 16:38+0000\n"
+"PO-Revision-Date: 2026-12-15 16:38+0000\n"
+"Last-Translator: \n"
+"Language-Team: Persian\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_account.py:0
+msgid "%(create_count)s were created, %(update_count)s were updated"
+msgstr "%(create_count)s مورد ایجاد و %(update_count)s مورد به‌روزرسانی شد"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid "%(original_name)s (copy)"
+msgstr "%(original_name)s (کپی)"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid "%(template_name)s [%(account_name)s]"
+msgstr ""
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid "'%(field)s' does not seem to be a valid field path on %(model)s"
+msgstr "«%(field)s» مسیر فیلد معتبری در %(model)s به نظر نمی‌رسد"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/wizard/unimsg_composer.py:0
+msgid ", ... (%s Others)"
+msgstr "، ... (%s مورد دیگر)"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_platform__window_default
+msgid "24h window by default"
+msgstr "پنجرهٔ ۲۴ ساعته به‌صورت پیش‌فرض"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_kanban
+msgid ""
+"<i class=\"fa fa-comments me-1\" title=\"Messages Count\" aria-"
+"label=\"Messages Count\"/>"
+msgstr ""
+"<i class=\"fa fa-comments me-1\" title=\"تعداد پیام‌ها\" aria-label=\"تعداد "
+"پیام‌ها\"/>"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.template_message_preview
+msgid ""
+"<i class=\"fa fs-5 fa-list-ul\" role=\"img\" aria-hidden=\"true\"/> See all "
+"options"
+msgstr ""
+"<i class=\"fa fs-5 fa-list-ul\" role=\"img\" aria-hidden=\"true\"/> مشاهدهٔ "
+"همهٔ گزینه‌ها"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.view_partner_form
+msgid "<i class=\"o_button_icon o-unimsg-logoIcon\" role=\"img\" aria-label=\"Unimsg\"/>"
+msgstr ""
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.template_message_preview
+msgid ""
+"<span class=\"o-unimsg-font-11\">{{Location name}}</span><br/>\n"
+"                            <span class=\"text-600 o-unimsg-font-9\">{{Address}}</span>"
+msgstr ""
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.view_partner_form
+msgid "<span class=\"o_stat_text\">Chats</span>"
+msgstr "<span class=\"o_stat_text\">گفت‌وگوها</span>"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.template_message_preview
+msgid ""
+"<span class=\"o_unimsg_message_time position-absolute bottom-0 end-0 o-unimsg-font-11 py-1 px-2\" aria-hidden=\"true\">\n"
+"                        06:00\n"
+"                    </span>"
+msgstr ""
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_composer_view_form
+msgid ""
+"<strong>Invalid number: </strong>\n"
+"                            <span>make sure to set a country on the Contact or to specify the country code.</span>"
+msgstr ""
+"<strong>شمارهٔ نامعتبر: </strong>\n"
+"                            <span>حتماً برای مخاطب کشور را تعیین کنید یا کد کشور را وارد کنید.</span>"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/discuss_channel.py:0
+msgid "A contact identifier is required for unimsg conversations %(names)s"
+msgstr "برای گفت‌وگوهای unimsg %(names)s شناسهٔ مخاطب لازم است"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_message.py:0
+msgid "A new template was sent on %(record_link)s."
+msgstr "یک قالب جدید در %(record_link)s ارسال شد."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/discuss_channel.py:0
+msgid "A new unimsg channel is created for this document"
+msgstr "یک کانال unimsg جدید برای این سند ایجاد شد"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__token
+msgid "Access Token"
+msgstr "توکن دسترسی"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_form
+msgid "Accessible to all Users"
+msgstr "در دسترس همهٔ کاربران"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__account_id
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_contact_identity__account_id
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__account_id
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__account_id
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_webhook_event__account_id
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_search
+msgid "Account"
+msgstr "حساب"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__failure_type__account
+msgid "Account Error"
+msgstr "خطای حساب"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__account_uid
+msgid "Account ID"
+msgstr "شناسه‌ی حساب"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_account.py:0
+msgid "Account event: %s"
+msgstr "رویداد حساب: %s"
+
+#. module: unimsg
+#: model:ir.ui.menu,name:unimsg.unimsg_account_menu
+msgid "Accounts"
+msgstr "حساب‌ها"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__message_needaction
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__message_needaction
+msgid "Action Needed"
+msgstr "اقدام مورد نیاز است"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__active
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__active
+msgid "Active"
+msgstr "فعال"
+
+#. module: unimsg
+#: model:res.groups,name:unimsg.group_unimsg_admin
+msgid "Administrator"
+msgstr "مدیر"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__af
+msgid "Afrikaans"
+msgstr "آفریقایی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__sq
+msgid "Albanian"
+msgstr "آلبانیایی"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template_button.py:0
+msgid "All dynamic urls must have a placeholder."
+msgstr "همهٔ نشانی‌های پویا باید یک جای‌نگهدار داشته باشند."
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_form
+msgid "Allow Multi"
+msgstr "چندگانه مجاز"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__allowed_company_ids
+msgid "Allowed Company"
+msgstr "شرکت مجاز"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid "Allowed companies"
+msgstr "شرکت‌های مجاز"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__app_uid
+msgid "App ID"
+msgstr "شناسهٔ برنامه"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__app_secret
+msgid "App Secret"
+msgstr "کلید محرمانهٔ برنامه"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__app_secret_previous_at
+msgid "App Secret Previous At"
+msgstr "زمان کلید محرمانهٔ قبلی برنامه"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__model_id
+msgid "Applies to"
+msgstr "اعمال می‌شود به"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__status__approved
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_search
+msgid "Approved"
+msgstr "موافقت شد"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__ar
+msgid "Arabic"
+msgstr "عربی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__ar_eg
+msgid "Arabic (EGY)"
+msgstr "عربی (مصر)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__ar_lb
+msgid "Arabic (LBN)"
+msgstr "عربی (لبنان)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__ar_ma
+msgid "Arabic (MAR)"
+msgstr "عربی (مراکش)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__ar_qa
+msgid "Arabic (QAT)"
+msgstr "عربی (قطر)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__ar_ae
+msgid "Arabic (UAE)"
+msgstr "عربی (امارات)"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_search
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_form
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_search
+msgid "Archived"
+msgstr "بایگانی شده"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__attachment_id
+msgid "Attachment"
+msgstr "پیوست"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__message_attachment_count
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__message_attachment_count
+msgid "Attachment Count"
+msgstr "تعداد پیوست ها"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_message.py:0
+msgid "Attachment mimetype is not supported: %s."
+msgstr "نوع MIME پیوست پشتیبانی نمی‌شود: %s."
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__attempt_count
+msgid "Attempt Count"
+msgstr "تعداد تلاش"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__template_type__authentication
+msgid "Authentication"
+msgstr "احراز هویت"
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_unimsg_template__template_type
+msgid ""
+"Authentication - One-time passwords used to authenticate a transaction or login.\n"
+"Marketing - Promotions or information about your business, products or services. Or any message that isn't utility or authentication.\n"
+"Utility - Messages about a specific transaction, account, order or customer request."
+msgstr ""
+"احراز هویت - گذرواژه‌های یک‌بارمصرف برای تأیید تراکنش یا ورود.\n"
+"بازاریابی - تبلیغات یا اطلاعات دربارهٔ کسب‌وکار، محصولات یا خدمات شما، یا هر پیامی که از نوع خدماتی یا احراز هویت نیست.\n"
+"خدماتی - پیام‌هایی دربارهٔ یک تراکنش، حساب، سفارش یا درخواست مشخص مشتری."
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__available_account_ids
+msgid "Available accounts"
+msgstr "حساب‌های موجود"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__az
+msgid "Azerbaijani"
+msgstr "آذربایجانی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_account__platform__bale
+#: model:unimsg.platform,name:unimsg.platform_bale
+msgid "Bale"
+msgstr "بیل"
+
+#. module: unimsg
+#: model:ir.model,name:unimsg.model_base
+msgid "Base"
+msgstr "پایه"
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_unimsg_account__graph_base_url
+msgid ""
+"Base URL of the unimsg Graph host, e.g. https://graph.unimsg.ir (an optional"
+" /vNN.N suffix is ignored by unimsg)."
+msgstr ""
+"نشانی پایهٔ میزبان Graph در unimsg، مثلاً https://graph.unimsg.ir (پسوند "
+"اختیاری /vNN.N توسط unimsg نادیده گرفته می‌شود)."
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__be_by
+msgid "Belarusian"
+msgstr "بلاروسی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__bn
+msgid "Bengali"
+msgstr "بنگالی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__bn_in
+msgid "Bengali (IND)"
+msgstr "بنگالی (هند)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__failure_type__blacklisted
+msgid "Blacklisted Phone Number"
+msgstr "شمارهٔ تلفن در فهرست سیاه"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__body
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template_variable__line_type__body
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_search
+msgid "Body"
+msgstr "بدنه"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_webhook_event__body_hash
+msgid "Body Hash"
+msgstr "درهم‌سازی متن پیام"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid "Body variables should start at 1 and not skip any number, missing %d"
+msgstr ""
+"متغیرهای متن باید از ۱ شروع شوند و هیچ عددی جا نیفتد؛ عدد %d وجود ندارد"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__state__bounced
+msgid "Bounced"
+msgstr "برگشت خورده"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__bg
+msgid "Bulgarian"
+msgstr "بلغاری"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid "Business Account ID"
+msgstr "شناسهٔ حساب کسب‌وکار"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template_variable__button_id
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template_variable__line_type__button
+msgid "Button"
+msgstr "دکمه"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template_button__name
+msgid "Button Text"
+msgstr "متن دکمه"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/wizard/unimsg_composer.py:0
+msgid ""
+"Button URL %(input_url)s must start with %(original_url)s, only replace the "
+"placeholder."
+msgstr ""
+"نشانی دکمه %(input_url)s باید با %(original_url)s شروع شود و فقط جای‌نگهدار "
+"را جایگزین کنید."
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__button_dynamic_url_1
+msgid "Button Url 1"
+msgstr "نشانی دکمه ۱"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__button_dynamic_url_2
+msgid "Button Url 2"
+msgstr "نشانی دکمه ۲"
+
+#. module: unimsg
+#: model:ir.model.constraint,message:unimsg.constraint_unimsg_template_button_unique_name_per_template
+msgid "Button names must be unique in a given template"
+msgstr "نام دکمه‌ها در یک قالب باید یکتا باشد"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template_variable.py:0
+msgid "Button variables must be linked to a button."
+msgstr "متغیرهای دکمه باید به یک دکمه متصل باشند."
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__button_ids
+msgid "Buttons"
+msgstr "دکمه‌ها"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template_button.py:0
+msgid "Buttons may only contain one placeholder."
+msgstr "دکمه‌ها فقط می‌توانند یک جای‌نگهدار داشته باشند."
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template_button__call_number
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template_button__button_type__phone_number
+msgid "Call Number"
+msgstr "شمارهٔ تماس"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__callback_url
+msgid "Callback URL"
+msgstr "نشانی بازگشت"
+
+#. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/core/common/composer_patch.js:0
+msgid ""
+"Can't send message as it has been %s hours since the last message of the "
+"User."
+msgstr "ارسال پیام ممکن نیست؛ %s ساعت از آخرین پیام کاربر گذشته است."
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_message_view_form
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_message_view_tree
+msgid "Cancel"
+msgstr "لغو"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__state__cancel
+msgid "Cancelled"
+msgstr "لغو شد"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__ca
+msgid "Catalan"
+msgstr "کاتالانی"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__template_type
+msgid "Category"
+msgstr "دسته بندی"
+
+#. module: unimsg
+#: model:ir.model,name:unimsg.model_discuss_channel_member
+msgid "Channel Member"
+msgstr "عضو کانال"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__failure_type__channel_restricted
+msgid "Channel Restricted"
+msgstr "کانال محدود شده"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_discuss_channel__channel_type
+msgid "Channel Type"
+msgstr "نوع کانال"
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_unimsg_composer__account_id
+msgid ""
+"Channel account the message is sent from. Only accounts you can use for this"
+" document type are listed."
+msgstr ""
+"حساب کانالی که پیام از آن ارسال می‌شود. فقط حساب‌هایی که می‌توانید برای این "
+"نوع سند استفاده کنید فهرست شده‌اند."
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_discuss_channel__channel_type
+msgid ""
+"Chat is private and unique between 2 persons. Group is private among invited"
+" persons. Channel can be freely joined (depending on its configuration)."
+msgstr ""
+"گفتگو خصوصی و منحصر به 2 نفر است. گروه مختص چند عضو دعوت شده است. می‌توان "
+"آزادانه به کانال ملحق شد (بسته به پیکربندی آن). "
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__zh_cn
+msgid "Chinese (CHN)"
+msgstr "چینی (چین)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__zh_hk
+msgid "Chinese (HKG)"
+msgstr "چینی (هنگ‌کنگ)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__zh_tw
+msgid "Chinese (TAI)"
+msgstr "چینی (تایوان)"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.ir_actions_server_view_form_unimsg
+msgid "Choose a template..."
+msgstr "انتخاب یک الگو..."
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_composer_view_form
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_preview_view_form
+msgid "Close"
+msgstr "بستن"
+
+#. module: unimsg
+#: model:ir.ui.menu,name:unimsg.unimsg_configuration_menu
+msgid "Configuration"
+msgstr "پیکربندی"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/wizard/unimsg_composer.py:0
+msgid "Configure Templates"
+msgstr "پیکربندی قالب‌ها"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.res_config_settings_view_form
+msgid "Configure Unimsg Accounts"
+msgstr "پیکربندی حساب‌های Unimsg"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/tools/unimsg_api.py:0
+msgid "Configure unimsg account"
+msgstr "پیکربندی حساب unimsg"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_account__connection_state__connected
+msgid "Connected"
+msgstr "متصل"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__connection_error
+msgid "Connection Error"
+msgstr "خطای اتصال"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__connection_state
+msgid "Connection State"
+msgstr "وضعیت اتصال"
+
+#. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/discuss/core/common/channel_member_list_patch.xml:0
+#: model:ir.model,name:unimsg.model_res_partner
+msgid "Contact"
+msgstr "مخاطب"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_discuss_channel__unimsg_identifier
+msgid "Contact Identifier"
+msgstr "شناسهٔ مخاطب"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_discuss_channel__unimsg_identity_id
+msgid "Contact Identity"
+msgstr "هویت مخاطب"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid "Conversation window"
+msgstr "پنجرهٔ گفت‌وگو"
+
+#. module: unimsg
+#: model:ir.actions.act_window,name:unimsg.discuss_channel_action_unimsg
+#: model:ir.ui.menu,name:unimsg.unimsg_conversation_menu
+msgid "Conversations"
+msgstr "گفت‌وگوها"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_message_view_search
+msgid "Create Date"
+msgstr "ایجاد تاریخ"
+
+#. module: unimsg
+#: model_terms:ir.actions.act_window,help:unimsg.unimsg_account_action
+msgid ""
+"Create an App in unimsg (Settings → Apps), then connect it to your Odoo "
+"database here."
+msgstr ""
+"یک برنامه در unimsg بسازید (تنظیمات ← برنامه‌ها) و سپس آن را در اینجا به "
+"پایگاه‌داده Odoo خود متصل کنید."
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.discuss_channel_view_list_unimsg
+msgid "Created On"
+msgstr "ایجادشده در"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__create_uid
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__create_uid
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_contact_identity__create_uid
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__create_uid
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_platform__create_uid
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_preview__create_uid
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__create_uid
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template_button__create_uid
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template_variable__create_uid
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_webhook_event__create_uid
+msgid "Created by"
+msgstr "ایجاد شده توسط"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__create_date
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__create_date
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_contact_identity__create_date
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__create_date
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_platform__create_date
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_preview__create_date
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__create_date
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template_button__create_date
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template_variable__create_date
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_webhook_event__create_date
+msgid "Created on"
+msgstr "ایجادشده در"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_account.py:0
+msgid "Credentials look good!"
+msgstr "اطلاعات اعتبارسنجی درست به نظر می‌رسد!"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__hr
+msgid "Croatian"
+msgstr "کرواتی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__cs
+msgid "Czech"
+msgstr "چکی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__da
+msgid "Danish"
+msgstr "دانمارکی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__prs_af
+msgid "Dari"
+msgstr "دری"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid "Default Users"
+msgstr "کاربران پیش‌فرض"
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_unimsg_platform__window_default
+msgid "Default of the account window policy: enforce for this platform."
+msgstr "پیش‌فرض سیاست پنجرهٔ حساب: برای این بستر اجباری شود."
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__degraded
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_message_view_search
+msgid "Degraded"
+msgstr "کاهش‌یافته"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__degraded_note
+msgid "Degraded Note"
+msgstr "یادداشت کاهش عملکرد"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__status__deleted
+msgid "Deleted"
+msgstr "حذف شده"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__state__delivered
+msgid "Delivered"
+msgstr "تحویل داده شد"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_message_view_search
+msgid "Delivered Messages"
+msgstr "پیام‌های تحویل‌شده"
+
+#. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/core/common/message_patch.js:0
+msgid "Delivered as plain text on this channel"
+msgstr "روی این کانال به‌صورت متن ساده تحویل داده می‌شود"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_platform__read_receipts
+msgid "Delivery/read receipts"
+msgstr "رسیدهای تحویل/خواندن"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__status__disabled
+msgid "Disabled"
+msgstr "غیر فعال شده"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_form
+msgid "Disallow Multi"
+msgstr "چندگانه غیرمجاز"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_account__connection_state__disconnected
+msgid "Disconnected"
+msgstr "قطع‌شده"
+
+#. module: unimsg
+#: model:ir.model,name:unimsg.model_discuss_channel
+msgid "Discussion Channel"
+msgstr "کانال گفتگو"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__display_identifier
+msgid "Display Identifier"
+msgstr "شناسهٔ نمایشی"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__display_name
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__display_name
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_contact_identity__display_name
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__display_name
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_platform__display_name
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_preview__display_name
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__display_name
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template_button__display_name
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template_variable__display_name
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_webhook_event__display_name
+msgid "Display Name"
+msgstr "نام نمایش داده شده"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__header_type__document
+msgid "Document"
+msgstr "سند"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__res_ids
+msgid "Document IDs"
+msgstr "شناسه‌های سند"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__res_model
+msgid "Document Model Name"
+msgstr "نام مدل سند"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_webhook_event__state__done
+msgid "Done"
+msgstr "انجام شده"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__status__draft
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_search
+msgid "Draft"
+msgstr "پیش‌نویس"
+
+#. module: unimsg
+#: model:ir.model.constraint,message:unimsg.constraint_unimsg_template_unique_name_account_template
+msgid "Duplicate template is not allowed for one unimsg account."
+msgstr "قالب تکراری برای یک حساب unimsg مجاز نیست."
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__nl
+msgid "Dutch"
+msgstr "هلندی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__nl_be
+msgid "Dutch (BEL)"
+msgstr "هلندی (بلژیک)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template_button__url_type__dynamic
+msgid "Dynamic"
+msgstr "پویا"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template_variable.py:0
+msgid ""
+"Dynamic button variable name must be the same as its respective button's "
+"name"
+msgstr "نام متغیر دکمهٔ پویا باید با نام دکمهٔ مربوط به آن یکسان باشد"
+
+#. module: unimsg
+#: model:ir.model.constraint,message:unimsg.constraint_unimsg_message_unique_msg_uid
+msgid "Each unimsg message should correspond to a single message uuid."
+msgstr "هر پیام unimsg باید با یک شناسهٔ یکتای پیام (uuid) مطابقت داشته باشد."
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_account__platform__eitaa
+#: model:unimsg.platform,name:unimsg.platform_eitaa
+msgid "Eitaa"
+msgstr "ایتا"
+
+#. module: unimsg
+#: model:ir.model,name:unimsg.model_mail_thread
+msgid "Email Thread"
+msgstr "موضوع ایمیل"
+
+#. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/components/phone_field/phone_field.js:0
+msgid "Enable Unimsg"
+msgstr "فعال‌سازی Unimsg"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_account__window_policy__enforce
+msgid "Enforce"
+msgstr "اجباری"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__en
+msgid "English"
+msgstr "Anglais"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__en_au
+msgid "English (AUS)"
+msgstr "انگلیسی (استرالیا)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__en_ca
+msgid "English (CAN)"
+msgstr "انگلیسی (کانادا)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__en_gh
+msgid "English (GHA)"
+msgstr "انگلیسی (غنا)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__en_in
+msgid "English (IND)"
+msgstr "انگلیسی (هند)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__en_ie
+msgid "English (IRL)"
+msgstr "انگلیسی (ایرلند)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__en_jm
+msgid "English (JAM)"
+msgstr "انگلیسی (جامائیکا)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__en_my
+msgid "English (MYS)"
+msgstr "انگلیسی (مالزی)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__en_nz
+msgid "English (NZL)"
+msgstr "انگلیسی (نیوزیلند)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__en_qa
+msgid "English (QAT)"
+msgstr "انگلیسی (قطر)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__en_sg
+msgid "English (SGP)"
+msgstr "انگلیسی (سنگاپور)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__en_ae
+msgid "English (UAE)"
+msgstr "انگلیسی (امارات)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__en_ug
+msgid "English (UGA)"
+msgstr "انگلیسی (اوگاندا)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__en_gb
+msgid "English (UK)"
+msgstr "انگلیسی (بریتانیا)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__en_us
+msgid "English (US)"
+msgstr "انگلیسی (آمریکا)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__en_za
+msgid "English (ZAF)"
+msgstr "انگلیسی (آفریقای جنوبی)"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_webhook_event__error
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_account__connection_state__error
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_account__webhook_state__error
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_webhook_event__state__error
+msgid "Error"
+msgstr "خطا"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__error_code
+msgid "Error Code"
+msgstr "کد خطا"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__error_details
+msgid "Error Details"
+msgstr "جزئیات خطا"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__error_msg
+msgid "Error Message"
+msgstr "پیام ارور"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__et
+msgid "Estonian"
+msgstr "استونیایی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__state__error
+msgid "Failed"
+msgstr "ناموفق"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_message_view_search
+msgid "Failed Messages"
+msgstr "پیام‌های ناموفق"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__failure_reason
+msgid "Failure Reason"
+msgstr "دلیل شکست"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__failure_type
+msgid "Failure Type"
+msgstr "نوع مشکل"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template_variable__field_name
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_webhook_event__field
+msgid "Field"
+msgstr "فیلد"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template_variable__field_type__field
+msgid "Field of Model"
+msgstr "فیلد مدل"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template_variable.py:0
+msgid ""
+"Field template variables %(var_names)s must be associated with a field."
+msgstr "متغیرهای قالب فیلد %(var_names)s باید به یک فیلد مرتبط باشند."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid "File type %(file_type)s not supported for header type %(header_type)s"
+msgstr ""
+"نوع پرونده %(file_type)s برای نوع سرصفحه %(header_type)s پشتیبانی نمی‌شود"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__fil
+msgid "Filipino"
+msgstr "فیلیپینی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__fi
+msgid "Finnish"
+msgstr "فنلاندی"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__message_follower_ids
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__message_follower_ids
+msgid "Followers"
+msgstr "دنبال کنندگان"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__message_partner_ids
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "پیروان (شرکاء)"
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_unimsg_platform__icon
+msgid "Font Awesome class, e.g. fa-whatsapp."
+msgstr "کلاس Font Awesome، مثلاً fa-whatsapp."
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__footer_text
+msgid "Footer Message"
+msgstr "پیام پانوشت"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template_variable__field_type__free_text
+msgid "Free Text"
+msgstr "متن آزاد"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__free_text_1
+msgid "Free Text 1"
+msgstr "متن آزاد ۱"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__free_text_10
+msgid "Free Text 10"
+msgstr "متن آزاد ۱۰"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__free_text_2
+msgid "Free Text 2"
+msgstr "متن آزاد ۲"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__free_text_3
+msgid "Free Text 3"
+msgstr "متن آزاد ۳"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__free_text_4
+msgid "Free Text 4"
+msgstr "متن آزاد ۴"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__free_text_5
+msgid "Free Text 5"
+msgstr "متن آزاد ۵"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__free_text_6
+msgid "Free Text 6"
+msgstr "متن آزاد ۶"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__free_text_7
+msgid "Free Text 7"
+msgstr "متن آزاد ۷"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__free_text_8
+msgid "Free Text 8"
+msgstr "متن آزاد ۸"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__free_text_9
+msgid "Free Text 9"
+msgstr "متن آزاد ۹"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__free_text_json
+msgid "Free Text Template Parameters"
+msgstr "پارامترهای متن آزاد قالب"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template_variable.py:0
+msgid "Free Text template variables must have a demo value."
+msgstr "متغیرهای متن آزاد قالب باید مقدار نمونه داشته باشند."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid "Free text variable in the header should be {{1}}"
+msgstr "متغیر متن آزاد در سرصفحه باید {{1}} باشد"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__fr
+msgid "French"
+msgstr "فرانسوی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__fr_be
+msgid "French (BEL)"
+msgstr "فرانسوی (بلژیک)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__fr_ca
+msgid "French (CAN)"
+msgstr "فرانسوی (کانادا)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__fr_ch
+msgid "French (CHE)"
+msgstr "فرانسوی (سوئیس)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__fr_ci
+msgid "French (CIV)"
+msgstr "فرانسوی (ساحل عاج)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__fr_ma
+msgid "French (MAR)"
+msgstr "فرانسوی (مراکش)"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_message.py:0
+msgid "Future replies will be transferred to a new chat."
+msgstr "پاسخ‌های بعدی به یک گفت‌وگوی جدید منتقل می‌شود."
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__ka
+msgid "Georgian"
+msgstr "گرجی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__de
+msgid "German"
+msgstr "آلمانی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__de_at
+msgid "German (AUT)"
+msgstr "آلمانی (اتریش)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__de_ch
+msgid "German (CHE)"
+msgstr "آلمانی (سوئیس)"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__graph_base_url
+msgid "Graph API URL"
+msgstr "نشانی Graph API"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__el
+msgid "Greek"
+msgstr "یونانی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__quality__green
+msgid "Green"
+msgstr "سبز"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_search
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_message_view_search
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_search
+msgid "Group By"
+msgstr "گروه‌بندی برمبنای"
+
+#. module: unimsg
+#: model:ir.model.constraint,message:unimsg.constraint_discuss_channel_group_public_id_check
+msgid ""
+"Group authorization and group auto-subscription are only supported on "
+"channels and unimsg conversations."
+msgstr ""
+"مجوز گروهی و اشتراک خودکار گروهی فقط در کانال‌ها و گفت‌وگوهای unimsg "
+"پشتیبانی می‌شود."
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__gu
+msgid "Gujarati"
+msgstr "گجراتی"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__has_action
+msgid "Has Action"
+msgstr "دارای اقدام"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__has_invalid_button_number
+msgid "Has Invalid Button Number"
+msgstr "شمارهٔ دکمهٔ نامعتبر دارد"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template_button__has_invalid_number
+msgid "Has Invalid Number"
+msgstr "شمارهٔ نامعتبر دارد"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__has_message
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__has_message
+msgid "Has Message"
+msgstr "آیا دارای پیام است"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__ha
+msgid "Hausa"
+msgstr "هوسایی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template_variable__line_type__header
+msgid "Header"
+msgstr "سربرگ"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid "Header Document is missing"
+msgstr "سند سرصفحه وجود ندارد"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__header_text_1
+msgid "Header Free Text"
+msgstr "متن آزاد سرصفحه"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__header_type
+msgid "Header Type"
+msgstr "نوع سرصفحه"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid "Header document is required"
+msgstr "سند سرصفحه الزامی است"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid "Header document or report is required"
+msgstr "سند یا گزارش سرصفحه الزامی است"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__he
+msgid "Hebrew"
+msgstr "عبری"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_form
+msgid "Hello {{1}}, here is your order with the reference {{2}} ..."
+msgstr "سلام {{1}}، این سفارش شما با شمارهٔ مرجع {{2}} است ..."
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__hi
+msgid "Hindi"
+msgstr "هندی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__hu
+msgid "Hungarian"
+msgstr "مجارستانی"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__id
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__id
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_contact_identity__id
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__id
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_platform__id
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_preview__id
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__id
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template_button__id
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template_variable__id
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_webhook_event__id
+msgid "ID"
+msgstr "شناسه"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__platform_icon_url
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_platform__icon
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_platform__icon_url
+msgid "Icon"
+msgstr "شمایل"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__idempotency_key
+msgid "Idempotency Key"
+msgstr "کلید یکتایی درخواست (Idempotency)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__failure_type__unimsg_recoverable
+msgid "Identified Error"
+msgstr "خطای شناسایی‌شده"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_contact_identity__identifier
+msgid "Identifier"
+msgstr "شناسه"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_contact_identity__identifier_kind
+msgid "Identifier Kind"
+msgstr "نوع شناسه"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__identity_id
+msgid "Identity"
+msgstr "شناسه"
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_unimsg_account__message_needaction
+#: model:ir.model.fields,help:unimsg.field_unimsg_template__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+"اگر این گزینه را انتخاب کنید، پیام‌های جدید به توجه شما نیاز خواهند داشت."
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_unimsg_account__message_has_error
+#: model:ir.model.fields,help:unimsg.field_unimsg_account__message_has_sms_error
+#: model:ir.model.fields,help:unimsg.field_unimsg_template__message_has_error
+#: model:ir.model.fields,help:unimsg.field_unimsg_template__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "اگر علامت زده شود، برخی از پیام ها دارای خطای تحویل هستند."
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_res_users_settings__is_discuss_sidebar_category_unimsg_open
+msgid "If checked, the Unimsg category is open in the discuss sidebar"
+msgstr "اگر فعال باشد، دستهٔ Unimsg در نوار کناری گفت‌وگو باز است"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__header_type__image
+msgid "Image"
+msgstr "تصویر"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__status__in_appeal
+msgid "In Appeal"
+msgstr "در حال تجدیدنظر"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__state__outgoing
+msgid "In Queue"
+msgstr "در صف"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__message_type__inbound
+msgid "Inbound"
+msgstr "از خارج به داخل"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__id
+msgid "Indonesian"
+msgstr "اندونزی"
+
+#. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/components/unimsg_variables_text_field/unimsg_variables_text_field.xml:0
+msgid "Insert variable"
+msgstr "درج متغیر"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_account__platform__instagram
+#: model:unimsg.platform,name:unimsg.platform_instagram
+msgid "Instagram"
+msgstr "اینستاگرام"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_platform__interactive
+msgid "Interactive buttons"
+msgstr "دکمه‌های تعاملی"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__invalid_phone_number_count
+msgid "Invalid Phone Number Count"
+msgstr "تعداد شمارهٔ تلفن نامعتبر"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__ga
+msgid "Irish"
+msgstr "ایرلندی"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__is_button_dynamic
+msgid "Is Button Dynamic"
+msgstr "دکمه پویا است"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__message_is_follower
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__message_is_follower
+msgid "Is Follower"
+msgstr "آیا دنبال می کند"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__is_header_free_text
+msgid "Is Header Free Text"
+msgstr "سرصفحه متن آزاد است"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__batch_mode
+msgid "Is Multiple Records"
+msgstr "چند رکورد است"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__it
+msgid "Italian"
+msgstr "ایتالیایی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__ja
+msgid "Japanese"
+msgstr "ژاپنی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__kn
+msgid "Kannada"
+msgstr "کانّادا"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__kk
+msgid "Kazakh"
+msgstr "قزاقی"
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_unimsg_account__app_secret_previous
+msgid ""
+"Kept for 48 hours after a rotation so retried callbacks signed with the old "
+"secret are still accepted."
+msgstr ""
+"تا ۴۸ ساعت پس از چرخش کلید نگه داشته می‌شود تا بازخوانی‌های دوباره‌ای که با "
+"کلید محرمانهٔ قدیمی امضا شده‌اند همچنان پذیرفته شوند."
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_platform__key
+msgid "Key"
+msgstr "کلید"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__rw_rw
+msgid "Kinyarwanda"
+msgstr "کینیاروآندایی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__ko
+msgid "Korean"
+msgstr "کره‌ای"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__ky_kg
+msgid "Kyrgyz (Kyrgyzstan)"
+msgstr "قرقیزی (قرقیزستان)"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__lang_code
+msgid "Language"
+msgstr "زبان"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__lo
+msgid "Lao"
+msgstr "لائوسی"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_discuss_channel__last_unimsg_mail_message_id
+msgid "Last Contact Message"
+msgstr "آخرین پیام مخاطب"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__last_health_at
+msgid "Last Health At"
+msgstr "آخرین بررسی سلامت"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_contact_identity__last_inbound_at
+msgid "Last Inbound At"
+msgstr "آخرین دریافت ورودی"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_message_view_search
+msgid "Last Month"
+msgstr "ماه گذشته"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__write_uid
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__write_uid
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_contact_identity__write_uid
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__write_uid
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_platform__write_uid
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_preview__write_uid
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__write_uid
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template_button__write_uid
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template_variable__write_uid
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_webhook_event__write_uid
+msgid "Last Updated by"
+msgstr "آخرین بروز رسانی توسط"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__write_date
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__write_date
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_contact_identity__write_date
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__write_date
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_platform__write_date
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_preview__write_date
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__write_date
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template_button__write_date
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template_variable__write_date
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_webhook_event__write_date
+msgid "Last Updated on"
+msgstr "آخرین بروز رسانی در"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__last_webhook_at
+msgid "Last Webhook At"
+msgstr "آخرین وب‌هوک"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_message_view_search
+msgid "Last Week"
+msgstr "هفته قبل"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_message_view_search
+msgid "Last Year"
+msgstr "سال قبل"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__lv
+msgid "Latvian"
+msgstr "لتونیایی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__status__limit_exceeded
+msgid "Limit Exceeded"
+msgstr "از حد مجاز فراتر رفته است"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__lt
+msgid "Lithuanian"
+msgstr "لیتوانیایی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_account__platform__webchat
+#: model:unimsg.platform,name:unimsg.platform_webchat
+msgid "Live chat"
+msgstr "گفتگوی زنده"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_account.py:0
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__header_type__location
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template_variable__line_type__location
+msgid "Location"
+msgstr "مکان"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid ""
+"Location Latitude and Longitude %(latitude)s / %(longitude)s is not in "
+"proper format."
+msgstr "قالب طول و عرض جغرافیایی مکان %(latitude)s / %(longitude)s درست نیست."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template_variable.py:0
+msgid ""
+"Location variable should be 'name', 'address', 'latitude' or 'longitude'. "
+"Cannot parse '%(placeholder)s'"
+msgstr ""
+"متغیر مکان باید «name»، «address»، «latitude» یا «longitude» باشد. "
+"«%(placeholder)s» قابل تجزیه نیست"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid ""
+"Location variables should only exist when a \"location\" header is selected."
+msgstr "متغیرهای مکان فقط وقتی مجازند که سرصفحهٔ «مکان» انتخاب شده باشد."
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__mk
+msgid "Macedonian"
+msgstr "مقدونی"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__mail_message_id
+msgid "Mail Message"
+msgstr "پیام را ارسال کنید"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__ms
+msgid "Malay"
+msgstr "مالایی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__ml
+msgid "Malayalam"
+msgstr "مالایالام"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__mr
+msgid "Marathi"
+msgstr "ماراتی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__template_type__marketing
+msgid "Marketing"
+msgstr "بازاریابی"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_platform__max_attachments
+msgid "Max Attachments"
+msgstr "حداکثر پیوست‌ها"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_platform__max_file_mb
+msgid "Max file size (MB)"
+msgstr "حداکثر اندازهٔ پرونده (مگابایت)"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_platform__max_text
+msgid "Max text length"
+msgstr "حداکثر طول متن"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid "Maximum 1 Call Number button allowed."
+msgstr "حداکثر ۱ دکمهٔ شمارهٔ تماس مجاز است."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid "Maximum 10 buttons allowed."
+msgstr "حداکثر ۱۰ دکمه مجاز است."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid "Maximum 2 URL buttons allowed."
+msgstr "حداکثر ۲ دکمهٔ URL مجاز است."
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__failure_type__media
+msgid "Media Error"
+msgstr "خطای رسانه"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.discuss_channel_view_list_unimsg
+msgid "Members"
+msgstr "اعضا"
+
+#. module: unimsg
+#: model:ir.model,name:unimsg.model_mail_message
+msgid "Message"
+msgstr "پیام"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__message_has_error
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__message_has_error
+msgid "Message Delivery error"
+msgstr "خطای تحویل پیام"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__msg_uid
+msgid "Message ID"
+msgstr "شناسه پیام"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__preview_unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_preview__preview_unimsg
+msgid "Message Preview"
+msgstr "پیش‌نمایش پیام"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid "Message Statistics Of %(template_name)s"
+msgstr "آمار پیام‌های %(template_name)s"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__message_type
+msgid "Message Type"
+msgstr "نوع پیام"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__message_ids
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__message_ids
+#: model:ir.ui.menu,name:unimsg.unimsg_message_menu
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_form
+msgid "Messages"
+msgstr "پیام ها"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__messages_count
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__messages_count
+msgid "Messages Count"
+msgstr "تعداد پیام "
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_account.py:0
+msgid "Messages Of %(account_name)s"
+msgstr "پیام‌های %(account_name)s"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__messaging_limit_tier
+msgid "Messaging Limit Tier"
+msgstr "سطح محدودیت پیام‌رسانی"
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_unimsg_account__window_policy
+msgid ""
+"Mirror of the App's service window. 'Enforce' disables the composer once the"
+" window has expired (WhatsApp: 24 hours); unimsg is the real enforcer and "
+"answers error 131047."
+msgstr ""
+"بازتاب پنجرهٔ سرویس برنامه. گزینهٔ «اجباری» پس از پایان پنجره (WhatsApp: ۲۴ "
+"ساعت) ویرایشگر پیام را غیرفعال می‌کند؛ اجرای واقعی با unimsg است و خطای "
+"131047 را برمی‌گرداند."
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_search
+msgid "Model"
+msgstr "مدل"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template_variable__model
+msgid "Model Name"
+msgstr "نام مدل"
+
+#. module: unimsg
+#: model_terms:ir.actions.act_window,help:unimsg.unimsg_message_action
+msgid "Monitor all recent outgoing and incoming messages"
+msgstr "پایش همهٔ پیام‌های ورودی و خروجی اخیر"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_search
+msgid "My Templates"
+msgstr "قالب‌های من"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__name
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_platform__name
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__name
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_form
+msgid "Name"
+msgstr "نام"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__failure_type__network
+msgid "Network Error"
+msgstr "خطای شبکه"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_webhook_event__state__new
+msgid "New"
+msgstr "جدید"
+
+#. module: unimsg
+#: model_terms:ir.actions.act_window,help:unimsg.unimsg_account_action
+msgid "No Account Configured yet!"
+msgstr "هنوز حسابی پیکربندی نشده است!"
+
+#. module: unimsg
+#: model_terms:ir.actions.act_window,help:unimsg.unimsg_template_action
+msgid "No Templates Found!"
+msgstr "قالبی پیدا نشد!"
+
+#. module: unimsg
+#: model_terms:ir.actions.act_window,help:unimsg.unimsg_message_action
+msgid "No Unimsg Messages found"
+msgstr "پیام Unimsg پیدا نشد"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/wizard/unimsg_composer.py:0
+msgid "No approved Unimsg Templates are available for this model."
+msgstr "هیچ قالب Unimsg تأییدشده‌ای برای این مدل در دسترس نیست."
+
+#. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/core/web/channel_selector_patch.js:0
+msgid "No results found"
+msgstr "هیچ نتیجه‌ای یافت نشد"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/tools/unimsg_api.py:0
+msgid "Non-descript Error"
+msgstr "خطای نامشخص"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__header_type__none
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__quality__none
+msgid "None"
+msgstr "هیچکدام"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__nb
+msgid "Norwegian"
+msgstr "نروژی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_account__webhook_state__unknown
+msgid "Not registered"
+msgstr "ثبت نشده"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid "Notifications"
+msgstr "اعلان‌ها"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__notify_user_ids
+msgid "Notify User"
+msgstr "اطلاع‌رسانی به کاربر"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__number_of_free_text
+msgid "Number Of Free Text"
+msgstr "تعداد متن آزاد"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__number_of_free_text_button
+msgid "Number Of Free Text Button"
+msgstr "تعداد متن آزاد دکمه"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__message_needaction_counter
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__message_needaction_counter
+msgid "Number of Actions"
+msgstr "تعداد اقدامات"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__message_has_error_counter
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__message_has_error_counter
+msgid "Number of errors"
+msgstr "تعداد خطاها"
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_unimsg_account__message_needaction_counter
+#: model:ir.model.fields,help:unimsg.field_unimsg_template__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "تعداد پیام هایی که نیاز به اقدام دارند"
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_unimsg_account__message_has_error_counter
+#: model:ir.model.fields,help:unimsg.field_unimsg_template__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "تعداد پیامهای با خطای تحویل"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_account__window_policy__off
+msgid "Off"
+msgstr "خاموش"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid "Only 10 free text is allowed in body of template"
+msgstr "در متن قالب فقط ۱۰ متن آزاد مجاز است"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template_button.py:0
+msgid "Only dynamic urls may have a placeholder."
+msgstr "فقط نشانی‌های پویا می‌توانند جای‌نگهدار داشته باشند."
+
+#. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/core/common/composer_patch.js:0
+msgid "Only one attachment is allowed for each message"
+msgstr "برای هر پیام فقط یک پیوست مجاز است"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid "Only templates using media header types may have header documents"
+msgstr ""
+"فقط قالب‌هایی که سرصفحهٔ رسانه‌ای دارند می‌توانند سند سرصفحه داشته باشند"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_contact_identity__opted_out
+msgid "Opted Out"
+msgstr "انصراف داد"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_account__platform__other
+#: model:unimsg.platform,name:unimsg.platform_other
+msgid "Other"
+msgstr "دیگر"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__failure_type__unimsg_unrecoverable
+msgid "Other Technical Error"
+msgstr "خطای فنی دیگر"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__message_type__outbound
+msgid "Outbound"
+msgstr "خروجی"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_contact_identity__partner_id
+msgid "Partner"
+msgstr "همکار"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/res_partner.py:0
+msgid "Partner created by incoming unimsg message."
+msgstr "شریک تجاری ایجادشده توسط پیام ورودی unimsg."
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__ps_af
+msgid "Pashto"
+msgstr "پشتو"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__status__paused
+msgid "Paused"
+msgstr "متوقف‌شده"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_webhook_event__payload
+msgid "Payload"
+msgstr "بارگذاری اطلاعات"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__status__pending
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_search
+msgid "Pending"
+msgstr "معلق"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__status__pending_deletion
+msgid "Pending Deletion"
+msgstr "در انتظار حذف"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__fa
+msgid "Persian"
+msgstr "فارسی"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__phone
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_contact_identity__identifier_kind__phone
+msgid "Phone"
+msgstr "تلفن"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__phone_field
+msgid "Phone Field"
+msgstr "فیلد تلفن"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__phone_uid
+msgid "Phone Number ID"
+msgstr "شناسهٔ شمارهٔ تلفن"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_platform__recipient_kind__phone
+msgid "Phone number"
+msgstr "شماره تلفن"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/tools/unimsg_api.py:0
+msgid "Phone number Id is wrong."
+msgstr "شناسهٔ شمارهٔ تلفن نادرست است."
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_platform__recipient_kind__mixed
+msgid "Phone or user id"
+msgstr "تلفن یا شناسهٔ کاربر"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_form
+msgid "Pick an Account..."
+msgstr "یک حساب انتخاب کنید..."
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid "Pick users to notify..."
+msgstr "کاربران برای اطلاع‌رسانی را انتخاب کنید..."
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template_variable__name
+msgid "Placeholder"
+msgstr "مکان‌نما"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_preview__degraded_text
+msgid "Plain text variant"
+msgstr "نسخهٔ متن ساده"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_preview_view_form
+msgid "Plain text variant (channels without markup or buttons)"
+msgstr "نسخهٔ متن ساده (کانال‌های بدون قالب‌بندی یا دکمه)"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_discuss_channel__unimsg_platform
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__platform
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__platform
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__platform
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_search
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_message_view_search
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_search
+msgid "Platform"
+msgstr "پلتفرم"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__platform_id
+msgid "Platform data"
+msgstr "داده‌های پلتفرم"
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_unimsg_platform__icon_url
+msgid "Platform icon URL, the compact variant when one exists."
+msgstr "نشانی نمادک پلتفرم؛ در صورت وجود، نسخهٔ فشرده."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/res_partner.py:0
+msgid ""
+"Please enter at least 3 characters when searching a Phone/Mobile number."
+msgstr ""
+"لطفاً هنگام جستجوی یک شماره تلفن/ شماره همراه حداقل 3 حرف را وارد کنید."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/wizard/unimsg_composer.py:0
+msgid "Please select a Unimsg Template to send."
+msgstr "لطفاً یک قالب Unimsg برای ارسال انتخاب کنید."
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__pl
+msgid "Polish"
+msgstr "لهستانی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template_variable__field_type__portal_url
+msgid "Portal Link"
+msgstr "پیوند پورتال"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__pt_br
+msgid "Portuguese (BR)"
+msgstr "پرتغالی (برزیل)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__pt_pt
+msgid "Portuguese (POR)"
+msgstr "پرتغالی (پرتغال)"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_form
+msgid "Preview"
+msgstr "پیش‌نمایش"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_preview_view_form
+msgid "Preview Unimsg"
+msgstr "پیش‌نمایش Unimsg"
+
+#. module: unimsg
+#: model:ir.model,name:unimsg.model_unimsg_preview
+msgid "Preview template"
+msgstr "پیش‌نمایش قالب"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__app_secret_previous
+msgid "Previous App Secret"
+msgstr "کلید محرمانهٔ قبلی برنامه"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__pa
+msgid "Punjabi"
+msgstr "پنجابی"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__quality
+msgid "Quality"
+msgstr "کیفیت"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__quality_rating
+msgid "Quality Rating"
+msgstr "امتیاز کیفیت"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template_button__button_type__quick_reply
+msgid "Quick Reply"
+msgstr "پاسخ سریع"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__failure_type__rate_limited
+msgid "Rate Limited"
+msgstr "محدودیت نرخ"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__rating_ids
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__rating_ids
+msgid "Ratings"
+msgstr "رتبه‌ها"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__state__read
+msgid "Read"
+msgstr "خوانده شده"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_message_view_search
+msgid "Read Messages"
+msgstr "پیام‌های خوانده‌شده"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid "Reason : %s"
+msgstr "دلیل: %s"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__state__received
+msgid "Received"
+msgstr "دریافت شده"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_webhook_event__received_at
+msgid "Received At"
+msgstr "زمان دریافت"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid "Receiving Messages"
+msgstr "دریافت پیام‌ها"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__recipient_formatted
+msgid "Recipient Formatted"
+msgstr "گیرندهٔ قالب‌بندی‌شده"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_platform__recipient_kind
+msgid "Recipient Kind"
+msgstr "نوع گیرنده"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__recipient_wa_id
+msgid "Recipient Remote ID"
+msgstr "شناسهٔ راه دور گیرنده"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__quality__red
+msgid "Red"
+msgstr "قرمز"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid "Register Webhook"
+msgstr "ثبت وب‌هوک"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_account__webhook_state__verified
+msgid "Registered"
+msgstr "ثبت شده"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__status__rejected
+msgid "Rejected"
+msgstr "رد شده"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/discuss_channel.py:0
+msgid "Related %(model_name)s: "
+msgstr "%(model_name)s مرتبط: "
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__model
+msgid "Related Document Model"
+msgstr "مدل مدرک مربوطه"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_mail_mail__unimsg_message_ids
+#: model:ir.model.fields,field_description:unimsg.field_mail_message__unimsg_message_ids
+msgid "Related Unimsg Messages"
+msgstr "پیام‌های مرتبط Unimsg"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_contact_identity__wa_id
+msgid "Remote id"
+msgstr "شناسهٔ راه دور"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_contact_identity__display_name_remote
+msgid "Remote name"
+msgstr "نام راه دور"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__state__replied
+msgid "Replied"
+msgstr "پاسخ داده شده"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__window_policy
+msgid "Reply window"
+msgstr "پنجرهٔ پاسخ"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__report_id
+msgid "Report"
+msgstr "گزارش"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_form
+msgid "Reset to draft"
+msgstr "بازگرداندن به پیش‌نویس"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__parent_id
+msgid "Response To"
+msgstr "پاسخ به"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_message_view_tree
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_webhook_event_view_form
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_webhook_event_view_tree
+msgid "Retry"
+msgstr "تلاش مجدد"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__retry_not_before
+msgid "Retry Not Before"
+msgstr "تلاش مجدد نه پیش از"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__review_note
+msgid "Review Note"
+msgstr "یادداشت بازبینی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__ro
+msgid "Romanian"
+msgstr "رومانیایی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_account__platform__rubika
+#: model:unimsg.platform,name:unimsg.platform_rubika
+msgid "Rubika"
+msgstr "روبیکا"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__ru
+msgid "Russian"
+msgstr "روسی"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__message_has_sms_error
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطای تحویل پیامک"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template_variable__demo_value
+msgid "Sample Value"
+msgstr "مقدار نمونه"
+
+#. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/core/public_web/discuss_app_model_patch.js:0
+#: code:addons/unimsg/static/src/core/web/messaging_menu_patch.xml:0
+msgid "Search conversation"
+msgstr "جست‌وجوی گفت‌وگو"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_composer_view_form
+msgid "Send Message"
+msgstr "ارسال پیام"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_composer_view_form
+msgid "Send Unimsg"
+msgstr "ارسال Unimsg"
+
+#. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/chatter/web/chatter_patch.js:0
+#: code:addons/unimsg/static/src/components/unimsg_button/unimsg_button.js:0
+#: model:ir.model.fields.selection,name:unimsg.selection__ir_actions_server__state__unimsg
+msgid "Send Unimsg Message"
+msgstr "ارسال پیام Unimsg"
+
+#. module: unimsg
+#: model:ir.model,name:unimsg.model_unimsg_composer
+msgid "Send Unimsg Wizard"
+msgstr "ویزارد ارسال Unimsg"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.res_config_settings_view_form
+msgid ""
+"Send and receive messages on WhatsApp, Telegram, Instagram, Bale, Rubika, "
+"Eitaa and live chat through unimsg."
+msgstr ""
+"ارسال و دریافت پیام در WhatsApp، Telegram، Instagram، بله، روبیکا، ایتا و "
+"گفت‌وگوی زنده از طریق unimsg."
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_platform__reactions
+msgid "Send reactions"
+msgstr "ارسال واکنش‌ها"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid "Sending Messages"
+msgstr "ارسال پیام‌ها"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__state__sent
+msgid "Sent"
+msgstr "ارسال"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_message_view_search
+msgid "Sent Messages"
+msgstr "پیام‌های ارسال‌شده"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__recipient
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_message_view_search
+msgid "Sent To"
+msgstr "ارسال‌شده به"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_message_view_tree
+msgid "Sent to"
+msgstr "ارسال‌شده به"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_platform__sequence
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__sequence
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template_button__sequence
+msgid "Sequence"
+msgstr "دنباله"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__sr
+msgid "Serbian"
+msgstr "صربی"
+
+#. module: unimsg
+#: model:ir.model,name:unimsg.model_ir_actions_server
+msgid "Server Action"
+msgstr "کنش کارپذیر"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__si_lk
+msgid "Sinhala"
+msgstr "سینهالی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_webhook_event__state__skipped
+msgid "Skipped"
+msgstr "گذر شده"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__sk
+msgid "Slovak"
+msgstr "اسلواکی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__sl
+msgid "Slovenian"
+msgstr "اسلوونیایی"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/tools/unimsg_api.py:0
+msgid ""
+"Something went wrong when contacting unimsg, please try again later. If this"
+" happens frequently, contact support."
+msgstr ""
+"در ارتباط با unimsg مشکلی پیش آمد. لطفاً بعداً دوباره تلاش کنید. اگر این "
+"مشکل مکرر رخ می‌دهد، با پشتیبانی تماس بگیرید."
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__es
+msgid "Spanish"
+msgstr "اسپانیایی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__es_ar
+msgid "Spanish (ARG)"
+msgstr "اسپانیایی (آرژانتین)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__es_cl
+msgid "Spanish (CHL)"
+msgstr "اسپانیایی (شیلی)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__es_co
+msgid "Spanish (COL)"
+msgstr "اسپانیایی (کلمبیا)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__es_cr
+msgid "Spanish (CRI)"
+msgstr "اسپانیایی (کاستاریکا)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__es_do
+msgid "Spanish (DOM)"
+msgstr "اسپانیایی (جمهوری دومینیکن)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__es_ec
+msgid "Spanish (ECU)"
+msgstr "اسپانیایی (اکوادور)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__es_hn
+msgid "Spanish (HND)"
+msgstr "اسپانیایی (هندوراس)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__es_mx
+msgid "Spanish (MEX)"
+msgstr "اسپانیایی (مکزیک)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__es_pa
+msgid "Spanish (PAN)"
+msgstr "اسپانیایی (پاناما)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__es_pe
+msgid "Spanish (PER)"
+msgstr "اسپانیایی (پرو)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__es_es
+msgid "Spanish (SPA)"
+msgstr "اسپانیایی (اسپانیا)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__es_uy
+msgid "Spanish (URY)"
+msgstr "اسپانیایی (اروگوئه)"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__state
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_webhook_event__state
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_message_view_search
+msgid "State"
+msgstr "استان"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template_button__url_type__static
+msgid "Static"
+msgstr "ثابت"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__status
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_search
+msgid "Status"
+msgstr "وضعیت"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_form
+msgid "Submit for Approval"
+msgstr "ارسال برای تأیید"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__sw
+msgid "Swahili"
+msgstr "سواحیلی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__sv
+msgid "Swedish"
+msgstr "سوئدی"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_form
+msgid "Sync Template"
+msgstr "همگام‌سازی قالب"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid "Synchronize Templates"
+msgstr "همگام‌سازی قالب‌ها"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__ta
+msgid "Tamil"
+msgstr "تامیلی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_account__platform__telegram
+#: model:unimsg.platform,name:unimsg.platform_telegram
+msgid "Telegram"
+msgstr "Telegram"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__te
+msgid "Telugu"
+msgstr "تلوگو"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__template_id
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__template_id
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template_button__template_id
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template_variable__template_id
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_message_view_search
+msgid "Template"
+msgstr "پوسته"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/wizard/unimsg_composer.py:0
+msgid ""
+"Template %(template_name)s holds a wrong configuration for 'phone field'\n"
+"%(error_msg)s"
+msgstr ""
+"قالب %(template_name)s پیکربندی نادرستی برای «فیلد تلفن» دارد\n"
+"%(error_msg)s"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_button_view_form
+msgid "Template Button"
+msgstr "دکمهٔ قالب"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__header_text
+msgid "Template Header Text"
+msgstr "متن سرصفحهٔ قالب"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__template_name
+msgid "Template Name"
+msgstr "نام قالب"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__failure_type__template
+msgid "Template Not Usable"
+msgstr "قالب قابل استفاده نیست"
+
+#. module: unimsg
+#: model:ir.actions.act_window,name:unimsg.unimsg_preview_action_from_template
+msgid "Template Preview"
+msgstr "پیش‌نمایش قالب"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__header_attachment_ids
+msgid "Template Static Header"
+msgstr "سرصفحهٔ ثابت قالب"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_variable_view_form
+msgid "Template Variable"
+msgstr "متغیر قالب"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__variable_ids
+msgid "Template Variables"
+msgstr "متغیرهای قالب"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__body
+msgid "Template body"
+msgstr "متن قالب"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid "Template category is missing"
+msgstr "دستهٔ قالب مشخص نشده است"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template_variable.py:0
+msgid ""
+"Template variable should be in format {{number}}. Cannot parse "
+"\"%(placeholder)s\""
+msgstr ""
+"متغیر قالب باید به شکل {{number}} باشد. «%(placeholder)s» قابل تجزیه نیست"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_preview__template_id
+#: model:ir.ui.menu,name:unimsg.unimsg_template_menu
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_search
+msgid "Templates"
+msgstr "قالبها"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__templates_count
+msgid "Templates Count"
+msgstr "تعداد قالب‌ها"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_account.py:0
+msgid "Templates Of %(account_name)s"
+msgstr "قالب‌های %(account_name)s"
+
+#. module: unimsg
+#: model_terms:ir.actions.act_window,help:unimsg.unimsg_template_action
+msgid ""
+"Templates created in unimsg will be visible here once they're synced.\n"
+"                You can also write new ones from here and submit them for review."
+msgstr ""
+"قالب‌هایی که در unimsg ساخته شده‌اند پس از همگام‌سازی در اینجا نمایش داده می‌شوند.\n"
+"                می‌توانید از همین‌جا قالب جدید بنویسید و برای بررسی ارسال کنید."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_account.py:0
+msgid "Templates synchronized!"
+msgstr "قالب‌ها همگام‌سازی شدند!"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid "Test Credentials"
+msgstr "آزمون اعتبارنامه‌ها"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__header_type__text
+msgid "Text"
+msgstr "متن"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_platform__formatting
+msgid "Text markup"
+msgstr "قالب‌بندی متن"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__th
+msgid "Thai"
+msgstr "تایلندی"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_account.py:0
+msgid "The Graph API URL is not valid."
+msgstr "نشانی Graph API معتبر نیست."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_account.py:0
+msgid "The Graph API URL must use https."
+msgstr "نشانی Graph API باید از https استفاده کند."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid ""
+"The Header Text must either contain no variable or the first one {{1}}."
+msgstr "متن سرصفحه یا باید بدون متغیر باشد یا اولین متغیر آن {{1}} باشد."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_message.py:0
+msgid "The attachment is larger than the %(limit)s MB allowed."
+msgstr "پیوست بزرگ‌تر از %(limit)s مگابایت مجاز است."
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__failure_type__outdated_channel
+msgid "The channel is no longer active"
+msgstr "کانال دیگر فعال نیست"
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_unimsg_platform__formatting
+msgid "The channel renders *bold*/_italic_ markup."
+msgstr "کانال قالب‌بندی *پررنگ*/_کج_ را نمایش می‌دهد."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_account.py:0
+msgid "The channel was disconnected in unimsg."
+msgstr "اتصال کانال در unimsg قطع شد."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/tools/unimsg_api.py:0
+msgid "The media has no download URL."
+msgstr "رسانه نشانی دانلود ندارد."
+
+#. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/core/common/message_patch.js:0
+msgid "The message has been bounced."
+msgstr "پیام برگشت خورد."
+
+#. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/core/common/message_patch.js:0
+msgid "The message has been canceled."
+msgstr "پیام لغو شد."
+
+#. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/core/common/message_patch.js:0
+msgid "The message has been read by the recipient."
+msgstr "پیام توسط گیرنده خوانده شد."
+
+#. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/core/common/message_patch.js:0
+msgid "The message has been sent."
+msgstr "پیام ارسال شد."
+
+#. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/core/common/message_patch.js:0
+msgid "The message has been successfully delivered."
+msgstr "پیام با موفقیت تحویل داده شد."
+
+#. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/core/common/message_patch.js:0
+msgid "The message has been successfully received."
+msgstr "پیام با موفقیت دریافت شد."
+
+#. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/core/common/message_patch.js:0
+msgid "The message is being processed."
+msgstr "پیام در حال پردازش است."
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_form
+msgid "The phone number set in \"Buttons\" does not look correct."
+msgstr "شمارهٔ تلفن واردشده در «دکمه‌ها» درست به نظر نمی‌رسد."
+
+#. module: unimsg
+#: model:ir.model.constraint,message:unimsg.constraint_unimsg_platform_key_unique
+msgid "The platform key is unique."
+msgstr "کلید پلتفرم یکتا است."
+
+#. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/core/common/message_patch.js:0
+msgid "The recipient has replied to the message."
+msgstr "گیرنده به پیام پاسخ داد."
+
+#. module: unimsg
+#: model:ir.model.constraint,message:unimsg.constraint_unimsg_account_phone_uid_unique
+msgid "The same phone number ID already exists"
+msgstr "شناسهٔ شمارهٔ تلفن تکراری است"
+
+#. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/core/common/message_patch.js:0
+msgid "The status of this message is currently unknown."
+msgstr "وضعیت این پیام در حال حاضر نامشخص است."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/wizard/unimsg_composer.py:0
+msgid "The template %(template)s does not belong to the account %(account)s."
+msgstr "قالب %(template)s متعلق به حساب %(account)s نیست."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid ""
+"The template name may only contain lowercase letters, digits and "
+"underscores."
+msgstr "نام قالب فقط می‌تواند شامل حروف کوچک لاتین، ارقام و زیرخط باشد."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/tools/unimsg_exception.py:0
+msgid "The unimsg Graph API could not be reached or the query was malformed."
+msgstr "دسترسی به Graph API در unimsg ممکن نبود یا پرس‌وجو ایراد داشت."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/tools/unimsg_exception.py:0
+msgid "The unimsg account is misconfigured."
+msgstr "حساب unimsg درست پیکربندی نشده است."
+
+#. module: unimsg
+#: model:ir.model.constraint,message:unimsg.constraint_unimsg_account_verify_token_unique
+msgid "The webhook verify token must be unique."
+msgstr "توکن تأیید وب‌هوک باید یکتا باشد."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_account.py:0
+msgid "The window must be at least one hour."
+msgstr "پنجره باید دست‌کم یک ساعت باشد."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid "There is no record for preparing demo pdf in model %(model)s"
+msgstr "رکوردی برای آماده‌سازی PDF نمونه در مدل %(model)s وجود ندارد"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_form
+msgid "There might be other templates that still need the Multi"
+msgstr "ممکن است قالب‌های دیگری هنوز به گزینهٔ «چندگانه» نیاز داشته باشند"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid "There should be at most 1 variable in the header of the template."
+msgstr "سرصفحهٔ قالب حداکثر می‌تواند ۱ متغیر داشته باشد."
+
+#. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/core/common/message_patch.js:0
+msgid "There was an issue sending this message."
+msgstr "هنگام ارسال این پیام مشکلی پیش آمد."
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_unimsg_account__callback_url
+msgid ""
+"This account's own callback URL (it carries an opaque routing key). Register"
+" it again after upgrading; the shared /unimsg/webhook URL keeps working for "
+"accounts registered earlier."
+msgstr ""
+"نشانی بازگشت اختصاصی این حساب (شامل یک کلید مسیریابی مبهم). پس از ارتقا "
+"دوباره آن را ثبت کنید؛ نشانی مشترک /unimsg/webhook برای حساب‌هایی که قبلاً "
+"ثبت شده‌اند همچنان کار می‌کند."
+
+#. module: unimsg
+#: model:ir.model.constraint,message:unimsg.constraint_unimsg_webhook_event_account_body_hash_unique
+msgid "This callback was already received."
+msgstr "این بازخوانی قبلاً دریافت شده است."
+
+#. module: unimsg
+#: model:ir.model.constraint,message:unimsg.constraint_unimsg_contact_identity_account_identifier_unique
+msgid "This identifier already exists on the account."
+msgstr "این شناسه قبلاً در حساب وجود دارد."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/discuss_channel.py:0
+msgid "This join method is not possible for regular channels."
+msgstr "این روش پیوستن برای کانال‌های عادی ممکن نیست."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/tools/unimsg_api.py:0
+msgid "To use unimsg configure an account first"
+msgstr "برای استفاده از unimsg ابتدا یک حساب پیکربندی کنید"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__tr
+msgid "Turkish"
+msgstr "ترکیه‌ای"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_ir_actions_server__state
+#: model:ir.model.fields,field_description:unimsg.field_ir_cron__state
+#: model:ir.model.fields,field_description:unimsg.field_mail_mail__message_type
+#: model:ir.model.fields,field_description:unimsg.field_mail_message__message_type
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template_button__button_type
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template_variable__field_type
+msgid "Type"
+msgstr "نوع"
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_ir_actions_server__state
+#: model:ir.model.fields,help:unimsg.field_ir_cron__state
+msgid ""
+"Type of server action. The following values are available:\n"
+"- 'Update a Record': update the values of a record\n"
+"- 'Create Activity': create an activity (Discuss)\n"
+"- 'Send Email': post a message, a note or send an email (Discuss)\n"
+"- 'Send SMS': send SMS, log them on documents (SMS)- 'Add/Remove Followers': add or remove followers to a record (Discuss)\n"
+"- 'Create Record': create a new record with new values\n"
+"- 'Execute Code': a block of Python code that will be executed\n"
+"- 'Send Webhook Notification': send a POST request to an external system, also known as a Webhook\n"
+"- 'Execute Existing Actions': define an action that triggers several other server actions\n"
+msgstr ""
+"نوع عملکرد سرور مقادیر زیر در دسترس هستند:\n"
+"- 'به روز رسانی یک رکورد': مقادیر یک رکورد را به روز کنید\n"
+"- \"ایجاد فعالیت\": ایجاد یک فعالیت (بحث)\n"
+"- \"ارسال ایمیل\": ارسال پیام، یادداشت یا ارسال ایمیل (بحث)\n"
+"- \"ارسال پیامک\": پیامک ارسال کنید، آنها را در اسناد ثبت کنید (پیامک) - \"افزودن/حذف دنبال کنندگان\": اضافه کردن یا حذف دنبال کنندگان به یک رکورد (بحث)\n"
+"- \"ایجاد رکورد\": یک رکورد جدید با مقادیر جدید ایجاد کنید\n"
+"- \"Execute Code\": بلوکی از کد پایتون که اجرا خواهد شد\n"
+"- 'Send Webhook Notification': ارسال یک درخواست POST به یک سیستم خارجی، که به عنوان Webhook نیز شناخته می شود.\n"
+"- \"اجرای اقدامات موجود\": عملی را تعریف کنید که چندین عمل دیگر سرور را راه اندازی کند\n"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__uk
+msgid "Ukrainian"
+msgstr "اوکراینی"
+
+#. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/chatter/web/chatter_patch.xml:0
+#: code:addons/unimsg/static/src/components/unimsg_button/unimsg_button.xml:0
+#: code:addons/unimsg/static/src/core/public_web/discuss_app_model_patch.js:0
+#: code:addons/unimsg/static/src/core/public_web/messaging_menu_patch.js:0
+#: model:ir.model.fields.selection,name:unimsg.selection__mail_message__message_type__unimsg_message
+#: model:ir.ui.menu,name:unimsg.unimsg_menu_main
+#: model_terms:ir.ui.view,arch_db:unimsg.res_config_settings_view_form
+msgid "Unimsg"
+msgstr "Unimsg"
+
+#. module: unimsg
+#: model:ir.actions.server,name:unimsg.ir_cron_gc_previous_secret_ir_actions_server
+msgid "Unimsg : Clear Previous App Secrets"
+msgstr "Unimsg : پاک‌سازی کلیدهای محرمانهٔ قبلی برنامه"
+
+#. module: unimsg
+#: model:ir.actions.server,name:unimsg.ir_cron_poll_pending_templates_ir_actions_server
+msgid "Unimsg : Poll Pending Templates"
+msgstr "Unimsg : پایش قالب‌های در انتظار"
+
+#. module: unimsg
+#: model:ir.actions.server,name:unimsg.ir_cron_process_webhook_events_ir_actions_server
+msgid "Unimsg : Process Webhook Events"
+msgstr "Unimsg : پردازش رویدادهای وب‌هوک"
+
+#. module: unimsg
+#: model:ir.actions.server,name:unimsg.ir_cron_refresh_account_health_ir_actions_server
+msgid "Unimsg : Refresh Account Health"
+msgstr "Unimsg : به‌روزرسانی سلامت حساب"
+
+#. module: unimsg
+#: model:ir.actions.server,name:unimsg.ir_actions_server_resend_unimsg_queue
+msgid "Unimsg : Resend failed Messages"
+msgstr "Unimsg : ارسال مجدد پیام‌های ناموفق"
+
+#. module: unimsg
+#: model:ir.actions.server,name:unimsg.ir_actions_server_retry_webhook_events
+msgid "Unimsg : Retry Webhook Events"
+msgstr "Unimsg : تلاش مجدد رویدادهای وب‌هوک"
+
+#. module: unimsg
+#: model:ir.actions.server,name:unimsg.ir_cron_send_unimsg_queue_ir_actions_server
+msgid "Unimsg : Send In Queue Messages"
+msgstr "Unimsg : ارسال پیام‌های صف"
+
+#. module: unimsg
+#: model:ir.model,name:unimsg.model_unimsg_account
+#: model:ir.model.fields,field_description:unimsg.field_discuss_channel__unimsg_account_id
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid "Unimsg Account"
+msgstr "حساب Unimsg"
+
+#. module: unimsg
+#: model:ir.actions.act_window,name:unimsg.unimsg_account_action
+msgid "Unimsg Accounts"
+msgstr "حساب‌های Unimsg"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_res_users_settings__is_discuss_sidebar_category_unimsg_open
+msgid "Unimsg Category Open"
+msgstr "دستهٔ Unimsg باز است"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_discuss_channel__unimsg_channel_active
+msgid "Unimsg Channel Active"
+msgstr "کانال Unimsg فعال است"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_res_partner__unimsg_channel_count
+#: model:ir.model.fields,field_description:unimsg.field_res_users__unimsg_channel_count
+msgid "Unimsg Channel Count"
+msgstr "تعداد کانال‌های Unimsg"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_discuss_channel__unimsg_channel_valid_until
+msgid "Unimsg Channel Valid Until"
+msgstr "اعتبار کانال Unimsg تا"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/res_partner.py:0
+#: model_terms:ir.ui.view,arch_db:unimsg.discuss_channel_view_list_unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.view_partner_form
+msgid "Unimsg Chats"
+msgstr "گفت‌وگوهای Unimsg"
+
+#. module: unimsg
+#: model:ir.model,name:unimsg.model_unimsg_contact_identity
+msgid "Unimsg Contact Identity"
+msgstr "هویت مخاطب Unimsg"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__discuss_channel__channel_type__unimsg
+msgid "Unimsg Conversation"
+msgstr "گفت‌وگوی Unimsg"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_res_partner__unimsg_identity_ids
+#: model:ir.model.fields,field_description:unimsg.field_res_users__unimsg_identity_ids
+msgid "Unimsg Identities"
+msgstr "هویت‌های Unimsg"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid "Unimsg Message"
+msgstr "پیام Unimsg"
+
+#. module: unimsg
+#: model:ir.actions.act_window,name:unimsg.unimsg_message_action
+#: model:ir.model,name:unimsg.model_unimsg_message
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_message_view_form
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_message_view_graph
+msgid "Unimsg Messages"
+msgstr "پیام‌های Unimsg"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_discuss_channel__unimsg_partner_id
+msgid "Unimsg Partner"
+msgstr "شریک تجاری Unimsg"
+
+#. module: unimsg
+#: model:ir.model,name:unimsg.model_unimsg_platform
+msgid "Unimsg Platform"
+msgstr "پلتفرم Unimsg"
+
+#. module: unimsg
+#: model:ir.actions.act_window,name:unimsg.unimsg_template_action
+#: model:ir.model,name:unimsg.model_unimsg_template
+#: model:ir.model.fields,field_description:unimsg.field_ir_actions_server__unimsg_template_id
+#: model:ir.model.fields,field_description:unimsg.field_ir_cron__unimsg_template_id
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_form
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_tree
+msgid "Unimsg Template"
+msgstr "قالب Unimsg"
+
+#. module: unimsg
+#: model:ir.model,name:unimsg.model_unimsg_template_button
+msgid "Unimsg Template Button"
+msgstr "دکمهٔ قالب Unimsg"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__template_uid
+msgid "Unimsg Template ID"
+msgstr "شناسهٔ قالب Unimsg"
+
+#. module: unimsg
+#: model:ir.model,name:unimsg.model_unimsg_template_variable
+msgid "Unimsg Template Variable"
+msgstr "متغیر قالب Unimsg"
+
+#. module: unimsg
+#: model:ir.model,name:unimsg.model_unimsg_webhook_event
+msgid "Unimsg Webhook Event"
+msgstr "رویداد وب‌هوک Unimsg"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_discuss_channel__unimsg_window_enforced
+msgid "Unimsg Window Enforced"
+msgstr "پنجرهٔ Unimsg اجباری است"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_account__connection_state__unknown
+msgid "Unknown"
+msgstr "ناشناخته"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__failure_type__unknown
+msgid "Unknown Error"
+msgstr "خطای نامشخص"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/tools/unimsg_exception.py:0
+msgid "Unknown error when processing a unimsg request."
+msgstr "خطای ناشناخته هنگام پردازش درخواست unimsg."
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__failure_type__unsupported_type
+msgid "Unsupported Message Type"
+msgstr "نوع پیام پشتیبانی‌نشده"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__ur
+msgid "Urdu"
+msgstr "اردو"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template_button__url_type
+msgid "Url Type"
+msgstr "نوع نشانی"
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_mail_mail__message_type
+#: model:ir.model.fields,help:unimsg.field_mail_message__message_type
+msgid ""
+"Used to categorize message generator\n"
+"'email': generated by an incoming email e.g. mailgateway\n"
+"'comment': generated by user input e.g. through discuss or composer\n"
+"'email_outgoing': generated by a mailing\n"
+"'notification': generated by system e.g. tracking messages\n"
+"'auto_comment': generated by automated notification mechanism e.g. acknowledgment\n"
+"'user_notification': generated for a specific recipient"
+msgstr ""
+"برای دسته‌بندی تولیدکننده‌ی پیام مورد استفاده قرار می‌گیرد\n"
+"ایمیل: ایجاد شده با یک ایمیل ورودی مانند درگاه ایمیل\n"
+"نظر: ایجاد شده با اطلاعات ورودی کاربر، به طورمثال از طریق بحث یا سازنده‌ی ایمیل\n"
+"ایمیل -خروجی: ایجاد شده بوسیله‌ی ارسال یک ایمیل\n"
+"اعلان: ایجاد شده بوسیله‌ی سیستم، به طورمثال پیام‌های پیگیری\n"
+"ثبت نظر خودکار: ایجاد شده بوسیله‌ی مکانیسم اعلان خودکار\n"
+"به طورمثال: تقدبر و تشکر\n"
+"کاربر- اعلان: ایجاد شده برای یک گیرنده‌ی خاص"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template_variable__field_type__user_mobile
+msgid "User Mobile"
+msgstr "موبایل کاربر"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template_variable__field_type__user_name
+msgid "User Name"
+msgstr "نام کاربر"
+
+#. module: unimsg
+#: model:ir.model,name:unimsg.model_res_users_settings
+msgid "User Settings"
+msgstr "تنظیمات کاربر"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_message.py:0
+msgid "User has been opt out of receiving unimsg messages"
+msgstr "کاربر دریافت پیام‌های unimsg را لغو کرده است"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_message.py:0
+msgid "User has opted in to receiving unimsg messages"
+msgstr "کاربر دریافت پیام‌های unimsg را پذیرفته است"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_contact_identity__identifier_kind__user_id
+msgid "User id"
+msgstr "شناسهٔ کاربر"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/wizard/unimsg_composer.py:0
+msgid ""
+"User mobile number required in template but no value set on user profile."
+msgstr ""
+"شمارهٔ موبایل کاربر در قالب لازم است اما در نمایهٔ کاربر مقداری ثبت نشده "
+"است."
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_contact_identity__identifier_kind__username
+msgid "Username"
+msgstr "نام کاربری"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_platform__recipient_kind__username
+msgid "Username / identifier"
+msgstr "نام کاربری / شناسه"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__allowed_user_ids
+msgid "Users"
+msgstr "کاربران"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_account.py:0
+msgid "Users to notify is required"
+msgstr "کاربران برای اطلاع‌رسانی الزامی است"
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_unimsg_account__notify_user_ids
+msgid ""
+"Users to notify when a message is received and there is no template sent in "
+"the last 15 days"
+msgstr ""
+"کاربرانی که هنگام دریافت پیام بدون ارسال قالب در ۱۵ روز گذشته باید مطلع شوند"
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_unimsg_message__failure_reason
+msgid "Usually an error message from unimsg"
+msgstr "معمولاً پیام خطا از unimsg"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__template_type__utility
+msgid "Utility"
+msgstr "خدماتی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__uz
+msgid "Uzbek"
+msgstr "ازبکی"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template_button__variable_ids
+msgid "Variable"
+msgstr "متغیر"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template_variable__line_type
+msgid "Variable location"
+msgstr "مکان متغیر"
+
+#. module: unimsg
+#: model:ir.model.constraint,message:unimsg.constraint_unimsg_template_variable_name_type_template_unique
+msgid "Variable names must be unique for a given template"
+msgstr "نام متغیرها در یک قالب باید یکتا باشند"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template_variable.py:0
+msgid ""
+"Variables %(field_names)s do not seem to be valid field path for model "
+"%(model_name)s."
+msgstr ""
+"به نظر می‌رسد متغیرهای %(field_names)s مسیر فیلد معتبری برای مدل "
+"%(model_name)s نیستند."
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__header_type__video
+msgid "Video"
+msgstr "ویدئو"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__vi
+msgid "Vietnamese"
+msgstr "ویتنامی"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template_button__button_type__url
+msgid "Visit Website"
+msgstr "بازدید از وب‌سایت"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_account__window_policy__warn
+msgid "Warn"
+msgstr "هشدار"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_webhook_event_view_form
+msgid "Webhook Event"
+msgstr "رویداد وب‌هوک"
+
+#. module: unimsg
+#: model:ir.actions.act_window,name:unimsg.unimsg_webhook_event_action
+#: model:ir.ui.menu,name:unimsg.unimsg_webhook_event_menu
+msgid "Webhook Events"
+msgstr "رویدادهای وب‌هوک"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__webhook_state
+msgid "Webhook State"
+msgstr "وضعیت وب‌هوک"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__webhook_verify_token
+msgid "Webhook Verify Token"
+msgstr "توکن تأیید وب‌هوک"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_account.py:0
+msgid "Webhook registered."
+msgstr "وب‌هوک ثبت شد."
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__website_message_ids
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__website_message_ids
+msgid "Website Messages"
+msgstr "پیام های وب سایت"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template_button__website_url
+msgid "Website URL"
+msgstr "URL وبسایت"
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_unimsg_account__website_message_ids
+#: model:ir.model.fields,help:unimsg.field_unimsg_template__website_message_ids
+msgid "Website communication history"
+msgstr "تاریخچه ارتباط با وبسایت"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_account__platform__whatsapp
+#: model:unimsg.platform,name:unimsg.platform_whatsapp
+msgid "WhatsApp"
+msgstr "واتس‌اَپ"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid ""
+"When using a \"location\" header, there should 4 location variables not "
+"%(count)d."
+msgstr ""
+"هنگام استفاده از سرصفحهٔ «مکان» باید ۴ متغیر مکان وجود داشته باشد، نه "
+"%(count)d."
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__window_hours
+msgid "Window (hours)"
+msgstr "پنجره (ساعت)"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__failure_type__phone_invalid
+msgid "Wrong Number Format"
+msgstr "فرمت اشتباه شماره"
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__quality__yellow
+msgid "Yellow"
+msgstr "زرد"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid ""
+"You are not allowed to use %(field)s in phone field, contact your "
+"administrator to configure it."
+msgstr ""
+"شما مجاز به استفاده از %(field)s در فیلد تلفن نیستید؛ برای پیکربندی آن با "
+"مدیر سیستم تماس بگیرید."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template_variable.py:0
+msgid ""
+"You are not allowed to use field %(field)s, contact your administrator."
+msgstr ""
+"شما مجاز به استفاده از فیلد %(field)s نیستید؛ با مدیر سیستم تماس بگیرید."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_message.py:0
+msgid "You can not resend message which is not in failed state."
+msgstr "فقط پیام‌های ناموفق را می‌توان دوباره ارسال کرد."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+#: code:addons/unimsg/models/unimsg_template_variable.py:0
+msgid "You can not select field of %(model)s."
+msgstr "نمی‌توانید فیلد %(model)s را انتخاب کنید."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_message.py:0
+msgid "You can only cancel messages which are in the queue."
+msgstr "فقط پیام‌هایی را که در صف هستند می‌توان لغو کرد."
+
+#. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/components/unimsg_variables_text_field/unimsg_variables_text_field.js:0
+msgid "You can set a maximum of %s variables."
+msgstr "حداکثر می‌توانید %s متغیر تعیین کنید."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/discuss_channel.py:0
+msgid ""
+"You can't leave this channel. As you are the owner of this conversation, you"
+" can only delete it."
+msgstr ""
+"نمی‌توانید این کانال را ترک کنید. چون مالک این گفت‌وگو هستید، فقط می‌توانید "
+"آن را حذف کنید."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid ""
+"You cannot modify a template model when it is linked to server actions."
+msgstr ""
+"تا زمانی که قالب به اقدام‌های سرور متصل است، نمی‌توانید مدل آن را تغییر "
+"دهید."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/wizard/unimsg_composer.py:0
+msgid "You cannot send messages from the selected account."
+msgstr "نمی‌توانید از حساب انتخاب‌شده پیام ارسال کنید."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid "You may only use one header attachment for each template"
+msgstr "برای هر قالب فقط می‌توانید از یک پیوست سرصفحه استفاده کنید"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/wizard/unimsg_composer.py:0
+msgid "You must replace the placeholder in dynamic urls: %(input_url)s"
+msgstr "باید جای‌نگهدار را در نشانی‌های پویا جایگزین کنید: %(input_url)s"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid "Your Template has been rejected."
+msgstr "قالب شما رد شد."
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__zu
+msgid "Zulu"
+msgstr "ناتالی"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_account.py:0
+msgid "[attachment unavailable]"
+msgstr "[پیوست در دسترس نیست]"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_account.py:0
+msgid "[unsupported message type]"
+msgstr "[نوع پیام پشتیبانی نمی‌شود]"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_message.py:0
+msgid "another document"
+msgstr "سند دیگر"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid "e.g. \"Acme Inc. Support\""
+msgstr "مثلاً «پشتیبانی شرکت Acme»"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_form
+msgid "e.g. \"Send Order Document\""
+msgstr "مثلاً «ارسال سند سفارش»"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid "e.g. 00112233445566778899aabbccddeeff"
+msgstr "مثلاً 00112233445566778899aabbccddeeff"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid "e.g. 123456789012345"
+msgstr ""
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_form
+msgid "e.g. Invitation for {{1}}"
+msgstr "مثلاً دعوت‌نامه برای {{1}}"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_form
+msgid "e.g. https://www.example.com"
+msgstr "مثلاً https://www.example.com"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid "e.g. umk_app_..."
+msgstr "مثلاً umk_app_..."
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid "https://graph.unimsg.ir"
+msgstr "https://graph.unimsg.ir"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/discuss_channel.py:0
+msgid "joined the channel"
+msgstr "به کانال پیوست."
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_composer_view_form
+msgid "recipients have an invalid phone number and will be skipped."
+msgstr "گیرندگان شمارهٔ تلفن نامعتبر دارند و رد خواهند شد."
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_unimsg_message__degraded
+msgid "unimsg delivered the message in a simplified form on this channel."
+msgstr "unimsg پیام را در این کانال به شکل ساده‌شده تحویل داد."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_account.py:0
+msgid ""
+"unimsg only accepts HTTPS callback URLs, but this database builds %(url)s. "
+"Set the system parameter web.base.url to the public https:// address of this"
+" Odoo (reachable from the internet), then register again."
+msgstr ""
+"unimsg فقط نشانی‌های بازگشت HTTPS می‌پذیرد، اما این پایگاه‌داده %(url)s را "
+"می‌سازد. پارامتر سیستمی web.base.url را روی نشانی عمومی https:// این Odoo "
+"(قابل دسترسی از اینترنت) تنظیم کنید و دوباره ثبت کنید."
+
+#. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/components/unimsg_variables_text_field/unimsg_variables_text_field.xml:0
+msgid "variable"
+msgstr "متغیر"

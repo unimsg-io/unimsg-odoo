@@ -2,6 +2,10 @@
 
 ## 18.0.1.0.0
 
+- Translations: `.pot` files for every module and `.po` files for ar, de, es, fa, fr, he,
+  id, it, ja, nl, pl, pt, pt_BR, ru, tr, uk, vi and zh_CN. Persian, French and Arabic are
+  complete; the other languages reuse the terms Odoo already translates.
+
 - Bale: the sender id unimsg reports (`from`/`wa_id`) is the customer's phone in
   digits, so it is stored as a phone and replies are addressed to it.
 - Error `131026` with `recipient_not_on_platform` (number has no account on the

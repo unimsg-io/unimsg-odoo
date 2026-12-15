@@ -1,0 +1,447 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* unimsg_marketing_automation
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 16:39+0000\n"
+"PO-Revision-Date: 2026-12-15 16:39+0000\n"
+"Last-Translator: \n"
+"Language-Team: Persian\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_activity_summary_template_unimsg
+msgid "\" <strong>bounces</strong>,"
+msgstr "\" <strong>برگشت می‌خورد</strong>،"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_activity_summary_template_unimsg
+msgid "\" is <strong>not read</strong>,"
+msgstr "\" <strong>خوانده نشود</strong>،"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_activity_summary_template_unimsg
+msgid "\" is <strong>not replied to</strong>,"
+msgstr "\" <strong>پاسخ داده نشود</strong>،"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_activity_summary_template_unimsg
+msgid "\" is clicked,"
+msgstr "\" کلیک شود،"
+
+#. module: unimsg_marketing_automation
+#: model:ir.model.fields,field_description:unimsg_marketing_automation.field_marketing_campaign__unimsg_template_count
+msgid "# Unimsg"
+msgstr "# Unimsg"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_campaign_view_form_unimsg
+msgid "<i class=\"fa fa-exclamation-circle\"/> Bounced after"
+msgstr "<i class=\"fa fa-exclamation-circle\"/> برگشت‌خورده پس از"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_campaign_view_form_unimsg
+msgid "<i class=\"fa fa-exclamation-circle\"/> Clicked within"
+msgstr "<i class=\"fa fa-exclamation-circle\"/> کلیک شده طی"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_campaign_view_form_unimsg
+msgid "<i class=\"fa fa-exclamation-circle\"/> Not clicked within"
+msgstr "<i class=\"fa fa-exclamation-circle\"/> کلیک نشده طی"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_campaign_view_form_unimsg
+msgid "<i class=\"fa fa-exclamation-circle\"/> Not read after"
+msgstr "<i class=\"fa fa-exclamation-circle\"/> خوانده نشده پس از"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_campaign_view_form_unimsg
+msgid "<i class=\"fa fa-exclamation-circle\"/> Not replied within"
+msgstr "<i class=\"fa fa-exclamation-circle\"/> بدون پاسخ طی"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_campaign_view_form_unimsg
+msgid "<i class=\"fa fa-exclamation-circle\"/> Read after"
+msgstr "<i class=\"fa fa-exclamation-circle\"/> خوانده‌شده پس از"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_campaign_view_form_unimsg
+msgid "<i class=\"fa fa-exclamation-circle\"/> Replied within"
+msgstr "<i class=\"fa fa-exclamation-circle\"/> پاسخ داده‌شده طی"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_campaign_view_form_unimsg
+msgid "<i class=\"fa fa-pie-chart\"/> Details"
+msgstr "<i class=\"fa fa-pie-chart\"/> جزئیات"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_campaign_view_form_unimsg
+msgid ""
+"<i data-trigger-type=\"unimsg_read\" class=\"fa fa-check-circle o_ma_text_read o_add_child_activity text-info\" title=\"Read\" role=\"img\" aria-label=\"Read\"/>\n"
+"                        <i data-trigger-type=\"unimsg_not_read\" class=\"fa fa-check-circle o_ma_text_read o_add_child_activity text-danger\" title=\"Not Read\" role=\"img\" aria-label=\"Not Read\"/>"
+msgstr ""
+"<i data-trigger-type=\"unimsg_read\" class=\"fa fa-check-circle o_ma_text_read o_add_child_activity text-info\" title=\"خوانده‌شده\" role=\"img\" aria-label=\"خوانده‌شده\"/>\n"
+"                        <i data-trigger-type=\"unimsg_not_read\" class=\"fa fa-check-circle o_ma_text_read o_add_child_activity text-danger\" title=\"خوانده‌نشده\" role=\"img\" aria-label=\"خوانده‌نشده\"/>"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_campaign_view_form_unimsg
+msgid ""
+"<i data-trigger-type=\"unimsg_replied\" class=\"fa fa-reply o_ma_text_replied o_add_child_activity text-success\" title=\"Replied\" role=\"img\" aria-label=\"Replied\"/>\n"
+"                    <i data-trigger-type=\"unimsg_not_replied\" class=\"fa fa-reply o_ma_text_replied o_add_child_activity text-danger\" title=\"Not Replied\" role=\"img\" aria-label=\"Not Replied\"/>\n"
+"                    <i data-trigger-type=\"unimsg_click\" class=\"fa fa-hand-pointer-o o_ma_text_processed o_add_child_activity text-success\" title=\"Clicked\" role=\"img\" aria-label=\"Clicked\"/>\n"
+"                    <i data-trigger-type=\"unimsg_not_click\" class=\"fa fa-hand-pointer-o o_ma_text_rejected o_add_child_activity text-danger\" title=\"Not Clicked\" role=\"img\" aria-label=\"Not Clicked\"/>\n"
+"                    <i data-trigger-type=\"unimsg_bounced\" class=\"fa fa-exclamation-circle o_ma_text_error o_add_child_activity text-danger\" title=\"Bounced\" role=\"img\" aria-label=\"Bounced\"/>"
+msgstr ""
+"<i data-trigger-type=\"unimsg_replied\" class=\"fa fa-reply o_ma_text_replied o_add_child_activity text-success\" title=\"پاسخ داده شد\" role=\"img\" aria-label=\"پاسخ داده شد\"/>\n"
+"                    <i data-trigger-type=\"unimsg_not_replied\" class=\"fa fa-reply o_ma_text_replied o_add_child_activity text-danger\" title=\"بدون پاسخ\" role=\"img\" aria-label=\"بدون پاسخ\"/>\n"
+"                    <i data-trigger-type=\"unimsg_click\" class=\"fa fa-hand-pointer-o o_ma_text_processed o_add_child_activity text-success\" title=\"کلیک شد\" role=\"img\" aria-label=\"کلیک شد\"/>\n"
+"                    <i data-trigger-type=\"unimsg_not_click\" class=\"fa fa-hand-pointer-o o_ma_text_rejected o_add_child_activity text-danger\" title=\"کلیک نشده\" role=\"img\" aria-label=\"کلیک نشده\"/>\n"
+"                    <i data-trigger-type=\"unimsg_bounced\" class=\"fa fa-exclamation-circle o_ma_text_error o_add_child_activity text-danger\" title=\"بازگشت‌خورده\" role=\"img\" aria-label=\"بازگشت‌خورده\"/>"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_participant_view_form_unimsg
+msgid ""
+"<span class=\"text-primary\"><i class=\"fa fa-check-circle\"/> Not read "
+"yet</span>"
+msgstr ""
+"<span class=\"text-primary\"><i class=\"fa fa-check-circle\"/> هنوز خوانده "
+"نشده</span>"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_participant_view_form_unimsg
+msgid ""
+"<span class=\"text-primary\"><i class=\"fa fa-exclamation-circle\"/> Not "
+"bounced yet</span>"
+msgstr ""
+"<span class=\"text-primary\"><i class=\"fa fa-exclamation-circle\"/> هنوز "
+"برگشت نخورده</span>"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_participant_view_form_unimsg
+msgid ""
+"<span class=\"text-primary\"><i class=\"fa fa-hand-pointer-o\"/> Not clicked"
+" yet</span>"
+msgstr ""
+"<span class=\"text-primary\"><i class=\"fa fa-hand-pointer-o\"/> هنوز کلیک "
+"نشده</span>"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_participant_view_form_unimsg
+msgid "<span class=\"text-primary\"><i class=\"fa fa-reply\"/> Not replied yet</span>"
+msgstr ""
+"<span class=\"text-primary\"><i class=\"fa fa-reply\"/> هنوز پاسخ داده "
+"نشده</span>"
+
+#. module: unimsg_marketing_automation
+#: model:ir.model.fields,field_description:unimsg_marketing_automation.field_marketing_activity__activity_type
+msgid "Activity Type"
+msgstr "نوع فعالیت"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_campaign_view_form_unimsg
+msgid "Clicked"
+msgstr "کلیک شده"
+
+#. module: unimsg_marketing_automation
+#: model:ir.model.fields,field_description:unimsg_marketing_automation.field_unimsg_message__links_click_datetime
+msgid "Clicked On"
+msgstr "کلیک شده در"
+
+#. module: unimsg_marketing_automation
+#: model:ir.model,name:unimsg_marketing_automation.model_discuss_channel
+msgid "Discussion Channel"
+msgstr "کانال گفتگو"
+
+#. module: unimsg_marketing_automation
+#. odoo-python
+#: code:addons/unimsg_marketing_automation/models/marketing_activity.py:0
+msgid "Exception in Unimsg Marketing: %s"
+msgstr "استثنا در بازاریابی Unimsg: %s"
+
+#. module: unimsg_marketing_automation
+#: model:ir.model,name:unimsg_marketing_automation.model_link_tracker_click
+msgid "Link Tracker Click"
+msgstr "کلیک ردیاب لینک"
+
+#. module: unimsg_marketing_automation
+#: model:ir.model,name:unimsg_marketing_automation.model_marketing_activity
+msgid "Marketing Activity"
+msgstr "فعالیت بازاریابی"
+
+#. module: unimsg_marketing_automation
+#: model:ir.actions.act_window,name:unimsg_marketing_automation.unimsg_template_action_marketing_automation
+msgid "Marketing Automation Unimsg Templates"
+msgstr "قالب‌های Unimsg اتوماسیون بازاریابی"
+
+#. module: unimsg_marketing_automation
+#: model:ir.model,name:unimsg_marketing_automation.model_marketing_campaign
+msgid "Marketing Campaign"
+msgstr "کمپین بازاریابی"
+
+#. module: unimsg_marketing_automation
+#: model:ir.model,name:unimsg_marketing_automation.model_marketing_trace
+msgid "Marketing Trace"
+msgstr "ردپای بازاریابی"
+
+#. module: unimsg_marketing_automation
+#: model:ir.model.fields,field_description:unimsg_marketing_automation.field_unimsg_message__marketing_trace_ids
+msgid "Marketing Traces"
+msgstr "ردپاهای بازاریابی"
+
+#. module: unimsg_marketing_automation
+#. odoo-python
+#: code:addons/unimsg_marketing_automation/models/marketing_activity.py:0
+#: code:addons/unimsg_marketing_automation/models/unimsg_message.py:0
+msgid "Message canceled"
+msgstr "پیام لغو شد"
+
+#. module: unimsg_marketing_automation
+#. odoo-python
+#: code:addons/unimsg_marketing_automation/models/marketing_activity.py:0
+msgid "Message failed"
+msgstr "ارسال پیام ناموفق بود"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_campaign_view_form_unimsg
+msgid "Messages Clicked"
+msgstr "پیام‌های کلیک‌شده"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_campaign_view_form_unimsg
+msgid "Messages Read"
+msgstr "پیام‌های خوانده‌شده"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_campaign_view_form_unimsg
+msgid "Messages Replied"
+msgstr "پیام‌های پاسخ داده‌شده"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_campaign_view_form_unimsg
+msgid "Messages Sent"
+msgstr "ارسال شده‌ها پیام‌ها"
+
+#. module: unimsg_marketing_automation
+#. odoo-python
+#: code:addons/unimsg_marketing_automation/models/marketing_trace.py:0
+msgid "Parent message was bounced"
+msgstr "پیام اصلی برگشت خورده بود"
+
+#. module: unimsg_marketing_automation
+#. odoo-python
+#: code:addons/unimsg_marketing_automation/models/marketing_trace.py:0
+msgid "Parent message was clicked"
+msgstr "روی پیام اصلی کلیک شده بود"
+
+#. module: unimsg_marketing_automation
+#. odoo-python
+#: code:addons/unimsg_marketing_automation/models/marketing_trace.py:0
+msgid "Parent message was read"
+msgstr "پیام اصلی خوانده شده بود"
+
+#. module: unimsg_marketing_automation
+#. odoo-python
+#: code:addons/unimsg_marketing_automation/models/marketing_trace.py:0
+msgid "Parent message was replied to"
+msgstr "پیام اصلی پاسخ داده شده بود"
+
+#. module: unimsg_marketing_automation
+#. odoo-python
+#: code:addons/unimsg_marketing_automation/models/marketing_activity.py:0
+msgid "Participants of %(name)s (%(filter)s)"
+msgstr "شرکت‌کنندگان %(name)s (%(filter)s)"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_activity_view_form_unimsg
+msgid "Pick a Template..."
+msgstr "یک قالب انتخاب کنید..."
+
+#. module: unimsg_marketing_automation
+#: model:ir.model.fields,field_description:unimsg_marketing_automation.field_marketing_activity__unimsg_read_receipts
+msgid "Platform Reports Read Receipts"
+msgstr "پلتفرم رسید خواندن را گزارش می‌کند"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_campaign_view_form_unimsg
+msgid "Read"
+msgstr "خوانده شده"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_campaign_view_form_unimsg
+msgid "Replied"
+msgstr "پاسخ داده شده"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_campaign_view_form_unimsg
+msgid "Sent"
+msgstr "ارسال"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_activity_view_form_unimsg
+msgid ""
+"Set the url buttons of this template to \"Tracked\", otherwise\n"
+"                    their clicks are not counted."
+msgstr ""
+"دکمه‌های نشانی این قالب را روی «ردیابی‌شده» تنظیم کنید، وگرنه\n"
+"                    کلیک‌های آن‌ها شمارش نمی‌شود."
+
+#. module: unimsg_marketing_automation
+#: model:ir.model.fields,help:unimsg_marketing_automation.field_unimsg_message__links_click_datetime
+msgid "Stores last click datetime in case of multi clicks."
+msgstr "زمان و تاریخ آخرین کلیک را در صورت چند کلیک ذخیره می‌کند."
+
+#. module: unimsg_marketing_automation
+#. odoo-python
+#: code:addons/unimsg_marketing_automation/models/marketing_activity.py:0
+msgid ""
+"The platform of the template of '%(parent)s' does not report read receipts, "
+"so it cannot trigger '%(activity)s'."
+msgstr ""
+"پلتفرم قالب «%(parent)s» رسید خواندن را گزارش نمی‌کند، بنابراین نمی‌تواند "
+"«%(activity)s» را فعال کند."
+
+#. module: unimsg_marketing_automation
+#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__unimsg_template_button__url_type__tracked
+msgid "Tracked"
+msgstr "ردیابی شد"
+
+#. module: unimsg_marketing_automation
+#: model:ir.model.fields,field_description:unimsg_marketing_automation.field_marketing_activity__trigger_category
+msgid "Trigger Category"
+msgstr "دستهٔ محرک"
+
+#. module: unimsg_marketing_automation
+#: model:ir.model.fields,field_description:unimsg_marketing_automation.field_marketing_activity__trigger_type
+msgid "Trigger Type"
+msgstr "نوع ماشه"
+
+#. module: unimsg_marketing_automation
+#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_category__unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_campaign_view_form_unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_participant_view_form_unimsg
+msgid "Unimsg"
+msgstr "Unimsg"
+
+#. module: unimsg_marketing_automation
+#: model:ir.model.fields,field_description:unimsg_marketing_automation.field_marketing_activity__unimsg_error
+msgid "Unimsg Error"
+msgstr "خطای Unimsg"
+
+#. module: unimsg_marketing_automation
+#: model:ir.model.fields,field_description:unimsg_marketing_automation.field_link_tracker_click__unimsg_message_id
+#: model:ir.model.fields,field_description:unimsg_marketing_automation.field_marketing_trace__unimsg_message_id
+#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__activity_type__unimsg
+msgid "Unimsg Message"
+msgstr "پیام Unimsg"
+
+#. module: unimsg_marketing_automation
+#: model:ir.model,name:unimsg_marketing_automation.model_unimsg_message
+msgid "Unimsg Messages"
+msgstr "پیام‌های Unimsg"
+
+#. module: unimsg_marketing_automation
+#: model:ir.model,name:unimsg_marketing_automation.model_unimsg_template
+#: model:ir.model.fields,field_description:unimsg_marketing_automation.field_marketing_activity__unimsg_template_id
+msgid "Unimsg Template"
+msgstr "قالب Unimsg"
+
+#. module: unimsg_marketing_automation
+#: model:ir.model,name:unimsg_marketing_automation.model_unimsg_template_button
+msgid "Unimsg Template Button"
+msgstr "دکمهٔ قالب Unimsg"
+
+#. module: unimsg_marketing_automation
+#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_type__unimsg_click
+msgid "Unimsg: clicked"
+msgstr "Unimsg: کلیک شد"
+
+#. module: unimsg_marketing_automation
+#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_type__unimsg_bounced
+msgid "Unimsg: message bounced"
+msgstr "Unimsg: پیام برگشت خورد"
+
+#. module: unimsg_marketing_automation
+#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_type__unimsg_not_click
+msgid "Unimsg: not clicked"
+msgstr "Unimsg: کلیک نشد"
+
+#. module: unimsg_marketing_automation
+#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_type__unimsg_not_read
+msgid "Unimsg: not read"
+msgstr "Unimsg: خوانده نشد"
+
+#. module: unimsg_marketing_automation
+#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_type__unimsg_not_replied
+msgid "Unimsg: not replied"
+msgstr "Unimsg: پاسخ داده نشد"
+
+#. module: unimsg_marketing_automation
+#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_type__unimsg_read
+msgid "Unimsg: read"
+msgstr "Unimsg: خوانده شد"
+
+#. module: unimsg_marketing_automation
+#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_type__unimsg_replied
+msgid "Unimsg: replied"
+msgstr "Unimsg: پاسخ داده شد"
+
+#. module: unimsg_marketing_automation
+#: model:ir.model.fields,field_description:unimsg_marketing_automation.field_unimsg_template_button__url_type
+msgid "Url Type"
+msgstr "نوع نشانی"
+
+#. module: unimsg_marketing_automation
+#: model:ir.model.fields,help:unimsg_marketing_automation.field_marketing_activity__unimsg_read_receipts
+msgid "Whether the platform of the template reports delivered/read states."
+msgstr "آیا پلتفرم قالب وضعیت‌های تحویل/خواندن را گزارش می‌کند."
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_activity_summary_template_unimsg
+msgid "after the <strong>unimsg message</strong> sent by the Activity \""
+msgstr "پس از <strong>پیام unimsg</strong> ارسال‌شده توسط فعالیت «"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_activity_summary_template_unimsg
+msgid ""
+"after the Participant <strong>clicks</strong> a link of the <strong>unimsg "
+"message</strong> sent by the Activity \""
+msgstr ""
+"پس از آنکه شرکت‌کننده روی پیوند <strong>پیام unimsg</strong> کلیک "
+"<strong>کند</strong>، ارسال‌شده توسط فعالیت «"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_activity_summary_template_unimsg
+msgid ""
+"after the Participant <strong>reads the unimsg message</strong> sent by the "
+"Activity \""
+msgstr ""
+"پس از آنکه شرکت‌کننده <strong>پیام unimsg را بخواند</strong>، ارسال‌شده توسط"
+" فعالیت «"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_activity_summary_template_unimsg
+msgid ""
+"after the Participant <strong>replies to the unimsg message</strong> sent by"
+" the Activity \""
+msgstr ""
+"پس از آنکه شرکت‌کننده <strong>به پیام unimsg پاسخ دهد</strong>، ارسال‌شده "
+"توسط فعالیت «"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_activity_summary_template_unimsg
+msgid ""
+"if no link of the <strong>unimsg message</strong> sent by the Activity \""
+msgstr ""
+"اگر هیچ پیوندی از <strong>پیام unimsg</strong> ارسال‌شده توسط فعالیت «"
+
+#. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_activity_summary_template_unimsg
+msgid "if the <strong>unimsg message</strong> sent by the Activity \""
+msgstr "اگر <strong>پیام unimsg</strong> ارسال‌شده توسط فعالیت «"

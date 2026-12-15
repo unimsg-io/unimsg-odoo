@@ -1,0 +1,355 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* test_unimsg
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 16:39+0000\n"
+"PO-Revision-Date: 2026-12-15 16:39+0000\n"
+"Last-Translator: \n"
+"Language-Team: Indonesian\n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: test_unimsg
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_base__message_needaction
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_responsible__message_needaction
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_timezone__message_needaction
+msgid "Action Needed"
+msgstr "Tindakan Diperluka"
+
+#. module: test_unimsg
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_base__message_attachment_count
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_responsible__message_attachment_count
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_timezone__message_attachment_count
+msgid "Attachment Count"
+msgstr "Hitungan Lampiran"
+
+#. module: test_unimsg
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_base__country_id
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_nothread__country_id
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_nothread_noname__country_id
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_responsible__country_id
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_timezone__country_id
+msgid "Country"
+msgstr "Negara"
+
+#. module: test_unimsg
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_base__create_uid
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_nothread__create_uid
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_nothread_noname__create_uid
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_responsible__create_uid
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_selection__create_uid
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_timezone__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: test_unimsg
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_base__create_date
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_nothread__create_date
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_nothread_noname__create_date
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_responsible__create_date
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_selection__create_date
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_timezone__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: test_unimsg
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_base__customer_id
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_nothread__customer_id
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_nothread_noname__customer_id
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_responsible__customer_id
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_timezone__customer_id
+msgid "Customer"
+msgstr "Pelanggan"
+
+#. module: test_unimsg
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_base__datetime
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_responsible__datetime
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_timezone__datetime
+msgid "Datetime"
+msgstr "Datetime"
+
+#. module: test_unimsg
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_base__display_name
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_nothread__display_name
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_nothread_noname__display_name
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_responsible__display_name
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_selection__display_name
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_timezone__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: test_unimsg
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_base__message_follower_ids
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_responsible__message_follower_ids
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_timezone__message_follower_ids
+msgid "Followers"
+msgstr "Follower"
+
+#. module: test_unimsg
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_base__message_partner_ids
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_responsible__message_partner_ids
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_timezone__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Follower (Mitra)"
+
+#. module: test_unimsg
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_base__guest_ids
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_responsible__guest_ids
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_timezone__guest_ids
+msgid "Guest"
+msgstr "Tamu"
+
+#. module: test_unimsg
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_base__has_message
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_responsible__has_message
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_timezone__has_message
+msgid "Has Message"
+msgstr "Memiliki Pesan"
+
+#. module: test_unimsg
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_base__id
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_nothread__id
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_nothread_noname__id
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_responsible__id
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_selection__id
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_timezone__id
+msgid "ID"
+msgstr "ID"
+
+#. module: test_unimsg
+#: model:ir.model.fields,help:test_unimsg.field_unimsg_test_base__message_needaction
+#: model:ir.model.fields,help:test_unimsg.field_unimsg_test_responsible__message_needaction
+#: model:ir.model.fields,help:test_unimsg.field_unimsg_test_timezone__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Jika dicentang, pesan baru memerlukan penanganan dan perhatian Anda."
+
+#. module: test_unimsg
+#: model:ir.model.fields,help:test_unimsg.field_unimsg_test_base__message_has_error
+#: model:ir.model.fields,help:test_unimsg.field_unimsg_test_base__message_has_sms_error
+#: model:ir.model.fields,help:test_unimsg.field_unimsg_test_responsible__message_has_error
+#: model:ir.model.fields,help:test_unimsg.field_unimsg_test_responsible__message_has_sms_error
+#: model:ir.model.fields,help:test_unimsg.field_unimsg_test_timezone__message_has_error
+#: model:ir.model.fields,help:test_unimsg.field_unimsg_test_timezone__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Jika dicentang, beberapa pesan mempunyai kesalahan dalam pengiriman."
+
+#. module: test_unimsg
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_base__message_is_follower
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_responsible__message_is_follower
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_timezone__message_is_follower
+msgid "Is Follower"
+msgstr "Adalah Follower"
+
+#. module: test_unimsg
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_base__write_uid
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_nothread__write_uid
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_nothread_noname__write_uid
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_responsible__write_uid
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_selection__write_uid
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_timezone__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: test_unimsg
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_base__write_date
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_nothread__write_date
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_nothread_noname__write_date
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_responsible__write_date
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_selection__write_date
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_timezone__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: test_unimsg
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_base__message_has_error
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_responsible__message_has_error
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_timezone__message_has_error
+msgid "Message Delivery error"
+msgstr "Kesalahan Pengiriman Pesan"
+
+#. module: test_unimsg
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_base__message_ids
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_responsible__message_ids
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_timezone__message_ids
+msgid "Messages"
+msgstr "Pesan"
+
+#. module: test_unimsg
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_base__name
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_nothread__name
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_responsible__name
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_timezone__name
+msgid "Name"
+msgstr "Nama"
+
+#. module: test_unimsg
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_base__message_needaction_counter
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_responsible__message_needaction_counter
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_timezone__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Jumlah Action"
+
+#. module: test_unimsg
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_base__message_has_error_counter
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_responsible__message_has_error_counter
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_timezone__message_has_error_counter
+msgid "Number of errors"
+msgstr "Jumlah kesalahan"
+
+#. module: test_unimsg
+#: model:ir.model.fields,help:test_unimsg.field_unimsg_test_base__message_needaction_counter
+#: model:ir.model.fields,help:test_unimsg.field_unimsg_test_responsible__message_needaction_counter
+#: model:ir.model.fields,help:test_unimsg.field_unimsg_test_timezone__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Jumlah pesan yang membutuhkan tindakan"
+
+#. module: test_unimsg
+#: model:ir.model.fields,help:test_unimsg.field_unimsg_test_base__message_has_error_counter
+#: model:ir.model.fields,help:test_unimsg.field_unimsg_test_responsible__message_has_error_counter
+#: model:ir.model.fields,help:test_unimsg.field_unimsg_test_timezone__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Jumlah pesan dengan kesalahan pengiriman"
+
+#. module: test_unimsg
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_base__phone
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_nothread__phone
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_nothread_noname__phone
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_responsible__phone
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_timezone__phone
+msgid "Phone"
+msgstr "Telepon"
+
+#. module: test_unimsg
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_base__rating_ids
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_responsible__rating_ids
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_timezone__rating_ids
+msgid "Ratings"
+msgstr "Rating"
+
+#. module: test_unimsg
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_base__message_has_sms_error
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_responsible__message_has_sms_error
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_timezone__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Kesalahan Pengiriman SMS`"
+
+#. module: test_unimsg
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_base__user_id
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_nothread__user_id
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_nothread_noname__user_id
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_responsible__user_id
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_timezone__user_id
+msgid "Salesperson"
+msgstr "Penjual"
+
+#. module: test_unimsg
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_responsible__user_ids
+msgid "Salespersons"
+msgstr "Salesperson"
+
+#. module: test_unimsg
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_base__selection_id
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_responsible__selection_id
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_timezone__selection_id
+msgid "Selection"
+msgstr "Seleksi"
+
+#. module: test_unimsg
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_base__selection_field
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_responsible__selection_field
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_selection__selection_field
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_timezone__selection_field
+msgid "Selection Field"
+msgstr ""
+
+#. module: test_unimsg
+#: model:ir.model.fields.selection,name:test_unimsg.selection__unimsg_test_base__selection_field__selection_key_1
+#: model:ir.model.fields.selection,name:test_unimsg.selection__unimsg_test_responsible__selection_field__selection_key_1
+#: model:ir.model.fields.selection,name:test_unimsg.selection__unimsg_test_timezone__selection_field__selection_key_1
+msgid "Selection Value 1"
+msgstr ""
+
+#. module: test_unimsg
+#: model:ir.model.fields.selection,name:test_unimsg.selection__unimsg_test_base__selection_field__selection_key_2
+#: model:ir.model.fields.selection,name:test_unimsg.selection__unimsg_test_responsible__selection_field__selection_key_2
+#: model:ir.model.fields.selection,name:test_unimsg.selection__unimsg_test_timezone__selection_field__selection_key_2
+msgid "Selection Value 2"
+msgstr ""
+
+#. module: test_unimsg
+#: model:ir.model.fields.selection,name:test_unimsg.selection__unimsg_test_base__selection_field__selection_key_3
+#: model:ir.model.fields.selection,name:test_unimsg.selection__unimsg_test_responsible__selection_field__selection_key_3
+#: model:ir.model.fields.selection,name:test_unimsg.selection__unimsg_test_timezone__selection_field__selection_key_3
+msgid "Selection Value 3"
+msgstr ""
+
+#. module: test_unimsg
+#: model:ir.model.fields.selection,name:test_unimsg.selection__unimsg_test_selection__selection_field__selection_key_4
+msgid "Selection Value 4"
+msgstr ""
+
+#. module: test_unimsg
+#: model:ir.model.fields.selection,name:test_unimsg.selection__unimsg_test_selection__selection_field__selection_key_5
+msgid "Selection Value 5"
+msgstr ""
+
+#. module: test_unimsg
+#: model:ir.model.fields.selection,name:test_unimsg.selection__unimsg_test_selection__selection_field__selection_key_6
+msgid "Selection Value 6"
+msgstr ""
+
+#. module: test_unimsg
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_timezone__tz
+msgid "Timezone"
+msgstr "Zona Waktu"
+
+#. module: test_unimsg
+#: model:ir.model,name:test_unimsg.model_unimsg_test_base
+msgid "Unimsg Base Test"
+msgstr ""
+
+#. module: test_unimsg
+#: model:ir.model,name:test_unimsg.model_unimsg_test_nothread
+msgid "Unimsg NoThread / NoResponsible"
+msgstr ""
+
+#. module: test_unimsg
+#: model:ir.model,name:test_unimsg.model_unimsg_test_nothread_noname
+msgid "Unimsg NoThread / NoResponsible /NoName"
+msgstr ""
+
+#. module: test_unimsg
+#: model:ir.model,name:test_unimsg.model_unimsg_test_responsible
+msgid "Unimsg Responsible Test"
+msgstr ""
+
+#. module: test_unimsg
+#: model:ir.model,name:test_unimsg.model_unimsg_test_selection
+msgid "Unimsg Selection Test"
+msgstr ""
+
+#. module: test_unimsg
+#: model:ir.model,name:test_unimsg.model_unimsg_test_timezone
+msgid "Unimsg Timezone Test"
+msgstr ""
+
+#. module: test_unimsg
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_base__website_message_ids
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_responsible__website_message_ids
+#: model:ir.model.fields,field_description:test_unimsg.field_unimsg_test_timezone__website_message_ids
+msgid "Website Messages"
+msgstr "Pesan situs"
+
+#. module: test_unimsg
+#: model:ir.model.fields,help:test_unimsg.field_unimsg_test_base__website_message_ids
+#: model:ir.model.fields,help:test_unimsg.field_unimsg_test_responsible__website_message_ids
+#: model:ir.model.fields,help:test_unimsg.field_unimsg_test_timezone__website_message_ids
+msgid "Website communication history"
+msgstr "Sejarah komunikasi situs"

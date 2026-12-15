@@ -1,0 +1,27 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* unimsg_sale
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 16:38+0000\n"
+"PO-Revision-Date: 2026-12-15 16:38+0000\n"
+"Last-Translator: \n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: unimsg_sale
+#: model:ir.model,name:unimsg_sale.model_sale_order
+msgid "Sales Order"
+msgstr "Pedido de venta"
+
+#. module: unimsg_sale
+#: model:ir.actions.server,name:unimsg_sale.ir_actions_server_unimsg_sale_setup_templates
+msgid "Unimsg: set up unimsg_sale demo templates"
+msgstr ""

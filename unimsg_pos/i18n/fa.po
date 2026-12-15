@@ -1,0 +1,100 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* unimsg_pos
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 16:39+0000\n"
+"PO-Revision-Date: 2026-12-15 16:39+0000\n"
+"Last-Translator: \n"
+"Language-Team: Persian\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: unimsg_pos
+#: model:ir.model,name:unimsg_pos.model_res_config_settings
+msgid "Config Settings"
+msgstr "تنظیمات پیکربندی"
+
+#. module: unimsg_pos
+#: model:ir.model.fields,field_description:unimsg_pos.field_pos_config__unimsg_invoice_template_id
+#: model:ir.model.fields,field_description:unimsg_pos.field_res_config_settings__pos_unimsg_invoice_template_id
+msgid "Invoice template"
+msgstr "قالب فاکتور"
+
+#. module: unimsg_pos
+#: model:ir.model,name:unimsg_pos.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr "پیکربندی پایانه فروش"
+
+#. module: unimsg_pos
+#: model:ir.model,name:unimsg_pos.model_pos_order
+msgid "Point of Sale Orders"
+msgstr "سفارشات پایانه فروش"
+
+#. module: unimsg_pos
+#: model:ir.model.fields,field_description:unimsg_pos.field_pos_config__unimsg_receipt_template_id
+#: model:ir.model.fields,field_description:unimsg_pos.field_res_config_settings__pos_unimsg_receipt_template_id
+msgid "Receipt template"
+msgstr "قالب رسید"
+
+#. module: unimsg_pos
+#. odoo-python
+#: code:addons/unimsg_pos/models/pos_order.py:0
+msgid "Send Unimsg"
+msgstr "ارسال Unimsg"
+
+#. module: unimsg_pos
+#: model:ir.model,name:unimsg_pos.model_unimsg_composer
+msgid "Send Unimsg Wizard"
+msgstr "ویزارد ارسال Unimsg"
+
+#. module: unimsg_pos
+#: model_terms:ir.ui.view,arch_db:unimsg_pos.unimsg_pos_res_config_settings_form
+msgid "Send receipts using unimsg"
+msgstr "ارسال رسید با unimsg"
+
+#. module: unimsg_pos
+#. odoo-python
+#: code:addons/unimsg_pos/models/res_config_settings.py:0
+msgid "The invoice template must have a phone field."
+msgstr "قالب فاکتور باید فیلد تلفن داشته باشد."
+
+#. module: unimsg_pos
+#. odoo-python
+#: code:addons/unimsg_pos/models/res_config_settings.py:0
+msgid "The receipt template must have a phone field."
+msgstr "قالب رسید باید فیلد تلفن داشته باشد."
+
+#. module: unimsg_pos
+#. odoo-python
+#: code:addons/unimsg_pos/models/res_config_settings.py:0
+msgid "The receipt template must have an Image header type."
+msgstr "قالب رسید باید سرصفحه از نوع تصویر داشته باشد."
+
+#. module: unimsg_pos
+#: model_terms:ir.ui.view,arch_db:unimsg_pos.unimsg_pos_order_form
+msgid "Unimsg"
+msgstr "Unimsg"
+
+#. module: unimsg_pos
+#: model:ir.model.fields,field_description:unimsg_pos.field_pos_config__unimsg_enabled
+#: model:ir.model.fields,field_description:unimsg_pos.field_res_config_settings__pos_unimsg_enabled
+msgid "Unimsg Enabled"
+msgstr "Unimsg فعال است"
+
+#. module: unimsg_pos
+#: model:ir.model,name:unimsg_pos.model_unimsg_template
+msgid "Unimsg Template"
+msgstr "قالب Unimsg"
+
+#. module: unimsg_pos
+#. odoo-python
+#: code:addons/unimsg_pos/models/unimsg_composer.py:0
+msgid "Unimsg messages triggered successfully!"
+msgstr "پیام‌های Unimsg با موفقیت ارسال شدند!"
