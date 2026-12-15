@@ -1,0 +1,19 @@
+{
+    "name": "Unimsg Tests",
+    "version": "18.0.1.0.0",
+    "category": "Hidden",
+    "sequence": 9898,
+    "author": "OdooPro",
+    "website": "https://www.odoopro.ae/modules/test_unimsg",
+    "license": "AGPL-3",
+    "summary": "Test-only models and behaviour tests of the unimsg module",
+    "description": """
+Test-only module: it holds models used to exercise unimsg independently of any
+real application (composer, discuss channels, server actions, webhook flow).
+Never install it in production.
+""",
+    "depends": ["contacts", "mail", "portal", "phone_validation", "unimsg"],
+    "data": ["security/ir.model.access.csv"],
+    "installable": True,
+    "auto_install": False,
+}

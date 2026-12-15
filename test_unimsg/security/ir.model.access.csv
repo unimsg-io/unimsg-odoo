@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_unimsg_test_base_all,unimsg.test.base.all,model_unimsg_test_base,,0,0,0,0
+access_unimsg_test_base_user,unimsg.test.base.user,model_unimsg_test_base,base.group_user,1,1,1,1
+access_unimsg_test_nothread_all,unimsg.test.nothread.all,model_unimsg_test_nothread,,0,0,0,0
+access_unimsg_test_nothread_user,unimsg.test.nothread.user,model_unimsg_test_nothread,base.group_user,1,1,1,1
+access_unimsg_test_nothread_noname_all,unimsg.test.nothread.noname.all,model_unimsg_test_nothread_noname,,0,0,0,0
+access_unimsg_test_nothread_noname_user,unimsg.test.nothread.noname.user,model_unimsg_test_nothread_noname,base.group_user,1,1,1,1
+access_unimsg_test_responsible_all,unimsg.test.responsible.all,model_unimsg_test_responsible,,0,0,0,0
+access_unimsg_test_responsible_user,unimsg.test.responsible.user,model_unimsg_test_responsible,base.group_user,1,1,1,1
+access_unimsg_test_timezone_all,unimsg.test.timezone.all,model_unimsg_test_timezone,,0,0,0,0
+access_unimsg_test_timezone_user,unimsg.test.timezone.user,model_unimsg_test_timezone,base.group_user,1,1,1,1
+access_unimsg_test_selection_user,unimsg.test.selection.user,model_unimsg_test_selection,base.group_user,1,1,1,1
