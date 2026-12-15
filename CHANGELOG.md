@@ -1,3 +1,9 @@
+## [1.1.0](https://git.owti.ir/odoo/modules/unimsg/compare/18.0.1.0.0...18.0.1.1.0) (2026-12-15)
+
+### Features
+
+* **i18n:** add translation templates and 18 languages for every module ([0a94d2f](https://git.owti.ir/odoo/modules/unimsg/commit/0a94d2fca8de71f9b63ca94779b151166c4f80a7))
+
 ## 1.0.0 (2026-12-15)
 
 ### Features
