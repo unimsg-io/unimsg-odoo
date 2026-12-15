@@ -1,3 +1,18 @@
+## 1.0.0 (2026-12-15)
+
+### Features
+
+* **unimsg_account:** send invoices and payment receipts through unimsg ([eb5cc0d](https://git.owti.ir/odoo/modules/unimsg/commit/eb5cc0d83faf2b0e37d9a27b056a96d772567bab))
+* **unimsg_delivery:** send delivery orders through unimsg ([543fbc4](https://git.owti.ir/odoo/modules/unimsg/commit/543fbc4a3370892c4746e20c17f0756c72dbcfb0))
+* **unimsg_event:** send event ticket and reminder messages through unimsg ([a71cb3a](https://git.owti.ir/odoo/modules/unimsg/commit/a71cb3af3a001e858b4dd950c6a696e695df0ae0))
+* **unimsg_hr_referral:** share job referral links through unimsg ([a264d8e](https://git.owti.ir/odoo/modules/unimsg/commit/a264d8e8d2e593174862a6094a69de59f5cf660d))
+* **unimsg_marketing_automation:** add unimsg activities to marketing automation ([28f7baf](https://git.owti.ir/odoo/modules/unimsg/commit/28f7bafb092014e01660ec5717f6e26fef9d42bd))
+* **unimsg_payment:** send payment links through unimsg ([2524a7a](https://git.owti.ir/odoo/modules/unimsg/commit/2524a7a94b3749de30849d00710083b93cc6c4bb))
+* **unimsg_pos:** send POS receipts through unimsg ([4d81efc](https://git.owti.ir/odoo/modules/unimsg/commit/4d81efc3be8a69bb468a436927944f700fc9b57c))
+* **unimsg_sale:** send sale orders through unimsg ([24ced7a](https://git.owti.ir/odoo/modules/unimsg/commit/24ced7a5ca171f76eccd9cd30caeaf3dea934411))
+* **unimsg_website_sale:** send order details on website order confirmation ([ae83989](https://git.owti.ir/odoo/modules/unimsg/commit/ae8398922463bc937af1e44607d6bc958e048c70))
+* **unimsg:** add the core unimsg module ([282ca80](https://git.owti.ir/odoo/modules/unimsg/commit/282ca808032b67a70986a98a71f1d507538012aa))
+
 # Changelog
 
 ## 18.0.1.0.0
