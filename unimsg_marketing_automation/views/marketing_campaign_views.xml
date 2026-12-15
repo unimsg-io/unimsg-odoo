@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="marketing_campaign_view_form_unimsg" model="ir.ui.view">
+        <field name="name">marketing.campaign.view.form.unimsg</field>
+        <field name="model">marketing.campaign</field>
+        <field name="inherit_id" ref="marketing_automation.marketing_campaign_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="inside">
+                <field name="total_sent"/>
+                <field name="total_open"/>
+                <field name="total_reply"/>
+                <field name="total_click"/>
+                <field name="unimsg_read_receipts"/>
+            </xpath>
+
+            <xpath expr="//div[@name='mail_details']" position="after">
+                <div t-if="record.activity_type.raw_value == 'unimsg'" name="unimsg_details" class="row o_ma_email_details text-center">
+                    <div class="col text-uppercase">
+                        <i class="fa fa-pie-chart"/> Details
+                    </div>
+                    <div class="col" title="Messages Sent">
+                        <a name="action_view_sent_unimsg" type="object" role="button">
+                            <strong><t t-esc="record.total_sent.raw_value or 0"/></strong> Sent
+                        </a>
+                    </div>
+                    <div class="col" t-if="record.unimsg_read_receipts.raw_value" title="Messages Read">
+                        <a name="action_view_read_unimsg" type="object" role="button">
+                            <strong><t t-esc="Math.round((record.total_open.raw_value / (record.total_sent.raw_value or 1)) * 100) or 0"/>%</strong> Read
+                        </a>
+                    </div>
+                    <div class="col" title="Messages Clicked">
+                        <a name="action_view_clicked_unimsg" type="object" role="button">
+                            <strong><t t-esc="Math.round((record.total_click.raw_value / (record.total_sent.raw_value or 1)) * 100) or 0"/>%</strong> Clicked
+                        </a>
+                    </div>
+                    <div class="col" title="Messages Replied">
+                        <a name="action_view_replied_unimsg" type="object" role="button">
+                            <strong><t t-esc="Math.round((record.total_reply.raw_value / (record.total_sent.raw_value or 1)) * 100) or 0"/>%</strong> Replied
+                        </a>
+                    </div>
+                </div>
+            </xpath>
+
+            <xpath expr="//div[hasclass('o_ma_child_activity_buttons')]" position="inside">
+                <t t-if="record.activity_type.raw_value == 'unimsg'">
+                    <t t-if="record.unimsg_read_receipts.raw_value">
+                        <i data-trigger-type="unimsg_read" class="fa fa-check-circle o_ma_text_read o_add_child_activity text-info" title="Read" role="img" aria-label="Read"/>
+                        <i data-trigger-type="unimsg_not_read" class="fa fa-check-circle o_ma_text_read o_add_child_activity text-danger" title="Not Read" role="img" aria-label="Not Read"/>
+                    </t>
+                    <i data-trigger-type="unimsg_replied" class="fa fa-reply o_ma_text_replied o_add_child_activity text-success" title="Replied" role="img" aria-label="Replied"/>
+                    <i data-trigger-type="unimsg_not_replied" class="fa fa-reply o_ma_text_replied o_add_child_activity text-danger" title="Not Replied" role="img" aria-label="Not Replied"/>
+                    <i data-trigger-type="unimsg_click" class="fa fa-hand-pointer-o o_ma_text_processed o_add_child_activity text-success" title="Clicked" role="img" aria-label="Clicked"/>
+                    <i data-trigger-type="unimsg_not_click" class="fa fa-hand-pointer-o o_ma_text_rejected o_add_child_activity text-danger" title="Not Clicked" role="img" aria-label="Not Clicked"/>
+                    <i data-trigger-type="unimsg_bounced" class="fa fa-exclamation-circle o_ma_text_error o_add_child_activity text-danger" title="Bounced" role="img" aria-label="Bounced"/>
+                </t>
+            </xpath>
+
+            <xpath expr="//div[hasclass('o_ma_interval') and hasclass('fw-bolder')]" position="before">
+                <div t-if="record.trigger_type.raw_value == 'unimsg_read'" class="o_ma_text_rejected text-success"><i class="fa fa-exclamation-circle"/> Read after</div>
+                <div t-elif="record.trigger_type.raw_value == 'unimsg_not_read'" class="o_ma_text_rejected text-danger"><i class="fa fa-exclamation-circle"/> Not read after</div>
+                <div t-elif="record.trigger_type.raw_value == 'unimsg_replied'" class="o_ma_text_rejected text-success"><i class="fa fa-exclamation-circle"/> Replied within</div>
+                <div t-elif="record.trigger_type.raw_value == 'unimsg_not_replied'" class="o_ma_text_rejected text-danger"><i class="fa fa-exclamation-circle"/> Not replied within</div>
+                <div t-elif="record.trigger_type.raw_value == 'unimsg_click'" class="o_ma_text_rejected text-success"><i class="fa fa-exclamation-circle"/> Clicked within</div>
+                <div t-elif="record.trigger_type.raw_value == 'unimsg_not_click'" class="o_ma_text_rejected text-danger"><i class="fa fa-exclamation-circle"/> Not clicked within</div>
+                <div t-elif="record.trigger_type.raw_value == 'unimsg_bounced'" class="o_ma_text_rejected text-danger"><i class="fa fa-exclamation-circle"/> Bounced after</div>
+            </xpath>
+
+            <xpath expr="//div[hasclass('o_ma_icon')]/span" position="after">
+                <span class="fa fa-comments" t-elif="record.activity_type.raw_value == 'unimsg'" title="Unimsg" role="img" aria-label="Unimsg"/>
+            </xpath>
+
+            <xpath expr="//button[@name='action_view_mailings']" position="after">
+                <button name="action_view_unimsg_templates" type="object" icon="fa-comments" class="oe_stat_button"
+                        invisible="unimsg_template_count == 0">
+                    <field name="unimsg_template_count" widget="statinfo" string="Unimsg"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

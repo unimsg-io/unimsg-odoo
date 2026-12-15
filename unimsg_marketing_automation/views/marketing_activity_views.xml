@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="marketing_activity_view_form_unimsg" model="ir.ui.view">
+        <field name="name">marketing.activity.view.form.unimsg</field>
+        <field name="model">marketing.activity</field>
+        <field name="inherit_id" ref="marketing_automation.marketing_activity_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//label[@for='mass_mailing_id']" position="after">
+                <field name="unimsg_error" invisible="1"/>
+                <field name="unimsg_read_receipts" invisible="1"/>
+                <div invisible="not unimsg_error or activity_type != 'unimsg'"
+                     class="oe_clear oe_edit_only o_ma_text_error">
+                    Set the url buttons of this template to "Tracked", otherwise
+                    their clicks are not counted.
+                </div>
+                <field name="unimsg_template_id"
+                       domain="[('model', '=', model_name), ('status', '=', 'approved')]"
+                       invisible="activity_type != 'unimsg'"
+                       placeholder="Pick a Template..."
+                       context="{'default_model_id': model_id}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
