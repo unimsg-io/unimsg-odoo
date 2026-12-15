@@ -1,3 +1,9 @@
+## [1.1.1](https://git.owti.ir/odoo/modules/unimsg/compare/18.0.1.1.0...18.0.1.1.1) (2026-12-15)
+
+### Bug Fixes
+
+* **unimsg:** use the correct Persian names for WhatsApp, Telegram and Bale ([e1afe5d](https://git.owti.ir/odoo/modules/unimsg/commit/e1afe5d3135af73a3c4bb98240dc16dbf890b9ac))
+
 ## [1.1.0](https://git.owti.ir/odoo/modules/unimsg/compare/18.0.1.0.0...18.0.1.1.0) (2026-12-15)
 
 ### Features
