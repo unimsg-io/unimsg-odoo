@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="unimsg_payment_link_wizard_view_form" model="ir.ui.view">
+        <field name="name">payment.link.wizard.form.inherit.unimsg.payment</field>
+        <field name="model">payment.link.wizard</field>
+        <field name="inherit_id" ref="payment.payment_link_wizard_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//footer/button[@special='cancel']" position="before">
+                <field name="can_send_unimsg" invisible="1"/>
+                <button name="action_send_unimsg"
+                    string="Send by Unimsg"
+                    class="btn btn-secondary"
+                    type="object"
+                    invisible="not can_send_unimsg or warning_message"/>
+                <button string="Send by Unimsg"
+                    class="btn btn-secondary disabled"
+                    invisible="not can_send_unimsg or not warning_message"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
