@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="point_of_sale.pos_config_main" model="pos.config" forcecreate="0">
+        <field name="unimsg_enabled">True</field>
+        <field name="unimsg_receipt_template_id" ref="unimsg_pos.unimsg_template_pos_receipt"/>
+    </record>
+</odoo>

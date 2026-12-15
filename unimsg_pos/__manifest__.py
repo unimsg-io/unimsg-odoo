@@ -1,0 +1,20 @@
+{
+    "name": "Unimsg - Point of Sale",
+    "version": "18.0.1.0.0",
+    "category": "Marketing/Unimsg",
+    "author": "OdooPro",
+    "website": "https://www.odoopro.ae/modules/unimsg_pos",
+    "license": "AGPL-3",
+    "summary": "Send Point of Sale receipts and invoices through unimsg",
+    "depends": ["unimsg", "point_of_sale"],
+    "data": [
+        "data/unimsg_template_data.xml",
+        "views/res_config_settings_views.xml",
+        "views/pos_order_views.xml",
+    ],
+    "demo": ["data/point_of_sale_demo.xml"],
+    "assets": {
+        "point_of_sale._assets_pos": ["unimsg_pos/static/src/overrides/*"],
+    },
+    "auto_install": True,
+}
