@@ -32,3 +32,9 @@ class TestPhoneFormat(TransactionCase):
 
     def test_identifier_kind(self):
         self.assertEqual(identifier_kind("whatsapp", "32456998877"), "phone")
+
+    def test_bale_sender_is_a_phone(self):
+        self.assertEqual(identifier_kind("bale", "989921267228"), "phone")
+        self.assertEqual(identifier_kind("bale", "some_user"), "username")
+        # other channels keep treating bare numbers as ids
+        self.assertEqual(identifier_kind("telegram", "989921267228"), "user_id")

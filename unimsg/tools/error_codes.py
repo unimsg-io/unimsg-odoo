@@ -29,6 +29,8 @@ class Classification(NamedTuple):
 # Reasons carried in ``error_data.details`` of a ``131026`` failure.
 DETAILS_CLASSIFICATION = {
     "recipient_unreachable": Classification("phone_invalid", "bounced", False),
+    # the number has no account on this channel (e.g. a phone that is not on Bale)
+    "recipient_not_on_platform": Classification("phone_invalid", "bounced", False),
     "expired": Classification("outdated_channel", "cancel", False),
     "cold_cap_reached": Classification("rate_limited", "outgoing", True),
     "channel_restricted": Classification("channel_restricted", "error", False),

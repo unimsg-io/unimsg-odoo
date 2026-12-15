@@ -51,3 +51,10 @@ class TestErrorCodes(TransactionCase):
 
     def test_attempt_cap(self):
         self.assertGreaterEqual(MAX_AUTOMATIC_ATTEMPTS, 1)
+
+    def test_recipient_not_on_platform_bounces(self):
+        result = classify(131026, "recipient_not_on_platform")
+        self.assertEqual(
+            (result.failure_type, result.state), ("phone_invalid", "bounced")
+        )
+        self.assertFalse(result.retry)

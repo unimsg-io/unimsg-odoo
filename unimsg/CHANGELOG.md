@@ -2,6 +2,11 @@
 
 ## 18.0.1.0.0
 
+- Bale: the sender id unimsg reports (`from`/`wa_id`) is the customer's phone in
+  digits, so it is stored as a phone and replies are addressed to it.
+- Error `131026` with `recipient_not_on_platform` (number has no account on the
+  channel) is classified as a bounce to an invalid number.
+
 - Message previews (template Preview and the sending form) follow the selected channel:
   background, bubble shape/tail, colours and button style for WhatsApp, Telegram,
   Instagram, Bale, Rubika, Eitaa and live chat, with dark-mode variants. In the sending

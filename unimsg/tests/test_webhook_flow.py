@@ -91,3 +91,25 @@ class TestWebhookFlow(UnimsgCommon, MockIncomingUnimsg):
         self.assertTrue(
             self.env["unimsg.message"].search([("msg_uid", "=", "wamid.retry1")])
         )
+
+    def test_bale_inbound_uses_the_phone_for_replies(self):
+        bale = self.env["unimsg.account"].create(
+            {
+                "name": "Bale",
+                "platform": "bale",
+                "app_uid": "b1",
+                "app_secret": "balesecret" * 3,
+                "account_uid": "bw",
+                "phone_uid": "bp",
+                "token": "tok",
+                "notify_user_ids": [(6, 0, self.user_admin_unimsg.ids)],
+            }
+        )
+        bale._process_webhook_event(
+            "messages", self._text_value("989921267228", "salam", "wamid.bale1")
+        )
+        channel = self.env["discuss.channel"].search(
+            [("unimsg_account_id", "=", bale.id)]
+        )
+        self.assertEqual(channel.unimsg_identifier, "989921267228")
+        self.assertEqual(channel.unimsg_platform, "bale")

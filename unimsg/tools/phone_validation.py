@@ -121,9 +121,16 @@ def identifier_kind(platform: str, raw: str) -> str:
     digits = re.sub(r"[\s+()\-]", "", normalize_digits(raw))
     if platform == "whatsapp":
         return "phone" if digits.isdigit() else "username"
-    if platform in ("telegram", "bale", "rubika"):
+    if platform == "bale":
+        # unimsg reports the customer's phone (digits only) as ``from``/``wa_id``
+        # on Bale, and replies must be addressed to it.
+        if digits.isdigit():
+            return "phone"
+        return "username"
+    if platform in ("telegram", "rubika"):
         # numeric ids and phones look alike: only an explicit ``+`` makes it a
         # phone, the identity record is the source of truth otherwise.
+        # [VERIFY] whether these channels also report phones in wa_id.
         if raw.startswith("+") and digits.isdigit():
             return "phone"
         return "user_id" if digits.isdigit() else "username"
