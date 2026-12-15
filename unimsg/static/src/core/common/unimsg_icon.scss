@@ -1,0 +1,32 @@
+// Brand-coloured platform icon (thread list, header, member status).
+.o-unimsg-platformIcon {
+    display: inline-block;
+    inline-size: 1em;
+    block-size: 1em;
+    flex: 0 0 auto;
+    vertical-align: -0.125em;
+    object-fit: contain;
+}
+
+// The unimsg logo as an icon: replaces the generic speech bubble everywhere a
+// Discuss "unimsg" entry is drawn (sidebar category, messaging menu, buttons).
+.o-unimsg-logoIcon {
+    display: inline-block;
+    inline-size: 1em;
+    block-size: 1em;
+    vertical-align: -0.125em;
+    background: url("/unimsg/static/img/logo/unimsg.svg") center / contain no-repeat;
+}
+
+// Smart buttons: the logo is a compact 20px mark, not a full-size stat icon.
+.o_stat_button .o_button_icon.o-unimsg-logoIcon {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin-inline-end: 0.5rem;
+}
+
+// Header of a chatter message: the platform glyph matches the 12px author line.
+.o-mail-Message-header .o-unimsg-platformIcon {
+    inline-size: 0.95em;
+    block-size: 0.95em;
+}

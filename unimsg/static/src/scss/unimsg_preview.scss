@@ -1,0 +1,234 @@
+// Message preview drawn like the channel it will be sent on.
+// Every channel sets a handful of custom properties (`--um-*`) and a few layout
+// switches; the dark file only overrides the colours.
+
+$um-chat-pattern: linear-gradient(135deg, rgba($black, 0.03) 25%, transparent 25%, transparent 50%, rgba($black, 0.03) 50%, rgba($black, 0.03) 75%, transparent 75%);
+
+.o_unimsg_preview {
+    // default look (also used for channels without a dedicated style)
+    --um-bg: #e6ddd4;
+    --um-bg-image: #{$um-chat-pattern};
+    --um-bubble-bg: #{$white};
+    --um-bubble-fg: #{$gray-900};
+    --um-meta: #{$gray-600};
+    --um-link: #{$blue-500};
+    --um-radius: 8px;
+    --um-btn-bg: #{$white};
+    --um-btn-fg: #{$blue-400};
+    --um-btn-radius: 8px;
+    --um-line: #{$gray-200};
+    --um-shadow: 0 1px 1px rgba(0, 0, 0, 0.13);
+
+    background-color: var(--um-bg);
+    background-image: var(--um-bg-image);
+    background-size: 24px 24px;
+    max-inline-size: 320px;
+
+    .o_unimsg_message {
+        position: relative;
+        color: var(--um-bubble-fg);
+        max-inline-size: 100%;
+    }
+
+    // bubble = the core block; buttons may live inside or below it
+    .o_unimsg_message_core {
+        position: relative;
+        border-radius: var(--um-radius);
+        background-color: var(--um-bubble-bg);
+        box-shadow: var(--um-shadow);
+        overflow-wrap: anywhere;
+    }
+
+    .o_unimsg_message_header {
+        font-weight: bold;
+    }
+
+    .o_unimsg_message_body {
+        white-space: pre-wrap;
+    }
+
+    .o_unimsg_message_footer,
+    .o_unimsg_message_time {
+        color: var(--um-meta);
+        font-size: 11px;
+    }
+
+    .o-unimsg-font-11 {
+        font-size: 11px;
+    }
+
+    .o-unimsg-font-9 {
+        font-size: 9px;
+    }
+
+    // tail: top (default) / bottom / none, on the start side of the bubble
+    .o_unimsg_message_core::after {
+        content: "";
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-start: -8px;
+        inline-size: 0;
+        block-size: 0;
+        border-style: solid;
+        border-width: 0 10px 10px 0;
+        border-color: transparent var(--um-bubble-bg) transparent transparent;
+    }
+
+    &:dir(rtl) .o_unimsg_message_core::after,
+    [dir="rtl"] & .o_unimsg_message_core::after {
+        border-width: 0 0 10px 10px;
+        border-color: transparent transparent transparent var(--um-bubble-bg);
+    }
+
+    // buttons inside the bubble (default)
+    .o_unimsg_message_links {
+        border-block-start: 1px solid var(--um-line);
+    }
+
+    .o_unimsg_message_link {
+        color: var(--um-link);
+    }
+
+    .o_unimsg_btn {
+        color: var(--um-btn-fg);
+        min-inline-size: calc(50% - 4px);
+        background-color: var(--um-btn-bg);
+        box-shadow: var(--um-shadow);
+        border-radius: var(--um-btn-radius);
+    }
+
+    .o_unimsg_location_footer {
+        background-color: $gray-100;
+        border: 1px solid $gray-300;
+        border-block-start: 0;
+    }
+
+    // ----- layout switches -----------------------------------------------
+    // buttons drawn as separate rows under the bubble (Telegram-like)
+    &.o_unimsg_preview_telegram,
+    &.o_unimsg_preview_bale,
+    &.o_unimsg_preview_rubika,
+    &.o_unimsg_preview_eitaa,
+    &.o_unimsg_preview_instagram {
+        .o_unimsg_message_links {
+            border: 0;
+            padding: 0 !important;
+            margin-block-start: 4px;
+        }
+
+        .o_unimsg_message_link {
+            background-color: var(--um-btn-bg);
+            color: var(--um-btn-fg);
+            border-radius: var(--um-btn-radius);
+            margin-block: 2px !important;
+            padding-block: 0.35rem;
+            box-shadow: var(--um-shadow);
+        }
+    }
+
+    &.o_unimsg_preview_telegram .o_unimsg_message_core::after,
+    &.o_unimsg_preview_bale .o_unimsg_message_core::after {
+        inset-block-start: auto;
+        inset-block-end: 0;
+        border-width: 10px 10px 0 0;
+        border-color: transparent var(--um-bubble-bg) transparent transparent;
+    }
+
+    &.o_unimsg_preview_telegram:dir(rtl) .o_unimsg_message_core::after,
+    &.o_unimsg_preview_bale:dir(rtl) .o_unimsg_message_core::after,
+    [dir="rtl"] &.o_unimsg_preview_telegram .o_unimsg_message_core::after,
+    [dir="rtl"] &.o_unimsg_preview_bale .o_unimsg_message_core::after {
+        border-width: 10px 0 0 10px;
+        border-color: transparent transparent transparent var(--um-bubble-bg);
+    }
+
+    &.o_unimsg_preview_instagram .o_unimsg_message_core::after,
+    &.o_unimsg_preview_webchat .o_unimsg_message_core::after {
+        display: none;
+    }
+
+    &.o_unimsg_preview_instagram .o_unimsg_message_link {
+        text-align: center;
+        box-shadow: none;
+        border: 1px solid var(--um-line);
+    }
+
+    // ----- per channel palettes ------------------------------------------
+    &.o_unimsg_preview_whatsapp {
+        // the default look above
+        --um-radius: 8px;
+    }
+
+    &.o_unimsg_preview_telegram {
+        --um-bg: #8fb3c9;
+        --um-bg-image: linear-gradient(160deg, #8fb3c9 0%, #a9c8b5 100%);
+        --um-radius: 14px;
+        --um-meta: #7a8a95;
+        --um-link: #2b88c7;
+        --um-btn-bg: rgba(0, 0, 0, 0.3);
+        --um-btn-fg: #{$white};
+        --um-btn-radius: 10px;
+        --um-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+    }
+
+    &.o_unimsg_preview_instagram {
+        --um-bg: #{$white};
+        --um-bg-image: none;
+        --um-bubble-bg: #efefef;
+        --um-bubble-fg: #262626;
+        --um-radius: 22px;
+        --um-meta: #8e8e8e;
+        --um-link: #0095f6;
+        --um-btn-bg: #{$white};
+        --um-btn-fg: #262626;
+        --um-btn-radius: 18px;
+        --um-line: #dbdbdb;
+        --um-shadow: none;
+    }
+
+    &.o_unimsg_preview_bale {
+        --um-bg: #dff3ec;
+        --um-bg-image: linear-gradient(160deg, #dff3ec 0%, #e9e6f7 100%);
+        --um-radius: 14px;
+        --um-meta: #6d7f8c;
+        --um-link: #2e2e74;
+        --um-btn-bg: rgba(46, 46, 116, 0.1);
+        --um-btn-fg: #2e2e74;
+        --um-btn-radius: 10px;
+    }
+
+    &.o_unimsg_preview_rubika {
+        --um-bg: #ece6f6;
+        --um-bg-image: linear-gradient(160deg, #ece6f6 0%, #e3f3f0 100%);
+        --um-radius: 14px;
+        --um-meta: #7b6f8e;
+        --um-link: #4d3884;
+        --um-btn-bg: #{$white};
+        --um-btn-fg: #4d3884;
+        --um-btn-radius: 10px;
+    }
+
+    &.o_unimsg_preview_eitaa {
+        --um-bg: #fbe9d3;
+        --um-bg-image: linear-gradient(160deg, #fbe9d3 0%, #fdf4e7 100%);
+        --um-radius: 12px;
+        --um-meta: #9a7b57;
+        --um-link: #c76500;
+        --um-btn-bg: #{$white};
+        --um-btn-fg: #c76500;
+        --um-btn-radius: 10px;
+    }
+
+    &.o_unimsg_preview_webchat {
+        --um-bg: #f1f3f6;
+        --um-bg-image: none;
+        --um-radius: 18px;
+        --um-meta: #8a94a3;
+        --um-link: #d98a00;
+        --um-btn-bg: #fff6df;
+        --um-btn-fg: #a86a00;
+        --um-btn-radius: 16px;
+        --um-line: #e4e7ec;
+        --um-shadow: 0 1px 3px rgba(16, 24, 40, 0.12);
+    }
+}

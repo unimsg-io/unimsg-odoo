@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="unimsg.ImStatus" t-inherit="mail.ImStatus" t-inherit-mode="extension">
+        <xpath expr="//i[@title='Bot']" position="after">
+            <t t-elif="props.member?.eq(props.member.thread.unimsgMember)">
+                <t t-set="platform" t-value="props.member.thread.unimsgPlatform"/>
+                <img t-if="platform.smallSrc" class="o-unimsg-platformIcon" t-att-src="platform.smallSrc"
+                    t-att-title="platform.label + ' User'" t-att-alt="platform.label + ' User'"/>
+                <i t-else="" t-att-class="platform.icon + ' ' + platform.color"
+                    t-att-title="platform.label + ' User'" role="img" t-att-aria-label="platform.label + ' User'"/>
+            </t>
+        </xpath>
+    </t>
+
+</templates>

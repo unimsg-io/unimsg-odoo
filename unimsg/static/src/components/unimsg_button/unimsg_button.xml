@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="unimsg.SendUnimsgButton">
+        <a
+            t-att-title="title"
+            t-att-aria-label="title"
+            href="#"
+            t-on-click.prevent.stop="onClick"
+            class="ms-3 d-inline-flex align-items-center o_field_phone_unimsg"
+        >
+            <i class="o-unimsg-logoIcon" role="img" aria-hidden="true"/>
+            <small class="fw-bold ms-1">Unimsg</small>
+        </a>
+    </t>
+
+</templates>

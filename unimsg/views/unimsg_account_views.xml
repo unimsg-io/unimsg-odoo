@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="unimsg_account_view_tree" model="ir.ui.view">
+        <field name="name">unimsg.account.view.list</field>
+        <field name="model">unimsg.account</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="platform_icon_url" widget="image_url" options="{'size': [16, 16]}" string=""/>
+                <field name="name"/>
+                <field name="platform" widget="badge"/>
+                <field name="phone_uid"/>
+                <field name="account_uid"/>
+                <field name="app_uid"/>
+                <field name="connection_state" widget="badge"
+                       decoration-success="connection_state == 'connected'"
+                       decoration-danger="connection_state in ('error', 'disconnected')"/>
+                <field name="webhook_state" widget="badge" optional="hide"
+                       decoration-success="webhook_state == 'verified'"
+                       decoration-danger="webhook_state == 'error'"/>
+                <field name="allowed_company_ids" widget="many2many_tags" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="unimsg_account_view_form" model="ir.ui.view">
+        <field name="name">unimsg.account.view.form</field>
+        <field name="model">unimsg.account</field>
+        <field name="arch" type="xml">
+            <form string="Unimsg Account">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button type="object" name="action_open_templates" class="oe_stat_button" icon="fa-comments">
+                            <field name="templates_count" string="Templates" widget="statinfo"/>
+                        </button>
+                        <button type="object" name="action_open_messages" class="oe_stat_button" icon="fa-envelope-o">
+                            <field name="messages_count" string="Messages" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="platform_icon_url" widget="image_url" class="oe_avatar" options="{'size': [40, 40]}"/>
+                    <div class="oe_title" id="title">
+                        <label for="name" string="Name"/>
+                        <h1 id="name"><field name="name" required="1" placeholder='e.g. "Acme Inc. Support"'/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="platform"/>
+                            <field name="graph_base_url" placeholder="https://graph.unimsg.ir"/>
+                        </group>
+                        <group invisible="not last_health_at">
+                            <field name="connection_state" widget="badge"
+                                   decoration-success="connection_state == 'connected'"
+                                   decoration-danger="connection_state in ('error', 'disconnected')"/>
+                            <field name="display_identifier"/>
+                            <field name="quality_rating"/>
+                            <field name="messaging_limit_tier"/>
+                            <field name="last_health_at"/>
+                            <field name="connection_error" invisible="not connection_error"/>
+                        </group>
+                    </group>
+                    <div class="o_horizontal_separator mt-4 mb-3 text-uppercase fw-bolder small">Sending Messages</div>
+                    <field name="active" invisible="1"/>
+                    <div class="row mt16 o_settings_container" id="app_setup">
+                        <setting>
+                            <field name="app_uid" placeholder="e.g. 123456789012345"/>
+                        </setting>
+                        <setting>
+                            <field name="app_secret" password="True" placeholder="e.g. 00112233445566778899aabbccddeeff"/>
+                        </setting>
+                    </div>
+                    <div class="row mt16 o_settings_container" id="api_setup">
+                        <setting>
+                            <field name="phone_uid" required="1" placeholder="e.g. 123456789012345"/>
+                        </setting>
+                        <setting>
+                            <field name="account_uid" placeholder="e.g. 123456789012345" string="Business Account ID"/>
+                        </setting>
+                        <setting>
+                            <field name="token" password="True" placeholder="e.g. umk_app_..."/>
+                        </setting>
+                        <div class="content-group">
+                            <button name="button_test_connection" type="object" string="Test Credentials" icon="fa-key" class="btn-link p-1"/><br/>
+                            <button name="button_sync_unimsg_account_templates" type="object" string="Synchronize Templates" class="btn-link p-1" icon="fa-refresh"/>
+                        </div>
+                    </div>
+                    <div class="o_horizontal_separator mt-4 mb-3 text-uppercase fw-bolder small">Receiving Messages</div>
+                    <div class="row mt16 o_settings_container" id="toreceive_msg">
+                        <setting>
+                            <field name="callback_url" widget="CopyClipboardURL"/>
+                        </setting>
+                        <setting>
+                            <field name="webhook_verify_token" widget="CopyClipboardChar"/>
+                        </setting>
+                        <div class="content-group">
+                            <button name="button_register_webhook" type="object" string="Register Webhook" icon="fa-plug" class="btn-link p-1"/><br/>
+                            <field name="webhook_state" widget="badge"
+                                   decoration-success="webhook_state == 'verified'"
+                                   decoration-danger="webhook_state == 'error'"/>
+                            <field name="last_webhook_at" invisible="not last_webhook_at"/>
+                        </div>
+                    </div>
+                    <div class="o_horizontal_separator mt-4 mb-3 text-uppercase fw-bolder small">Conversation window</div>
+                    <div class="row mt16 o_settings_container" id="window_setup">
+                        <setting>
+                            <field name="window_policy"/>
+                        </setting>
+                        <setting invisible="window_policy == 'off'">
+                            <field name="window_hours"/>
+                        </setting>
+                    </div>
+                    <div class="o_horizontal_separator mt-4 mb-3 text-uppercase fw-bolder small">Notifications</div>
+                    <div class="row mt16 o_settings_container" id="tocontrol">
+                        <setting>
+                            <field name="notify_user_ids" string="Default Users" widget="many2many_tags" placeholder="Pick users to notify..."/>
+                        </setting>
+                        <setting>
+                            <field name="allowed_company_ids" string="Allowed companies" widget="many2many_tags" groups="base.group_multi_company" required="1"/>
+                        </setting>
+                    </div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="unimsg_account_view_search" model="ir.ui.view">
+        <field name="name">unimsg.account.view.search</field>
+        <field name="model">unimsg.account</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="phone_uid"/>
+                <field name="account_uid"/>
+                <field name="app_uid"/>
+                <separator/>
+                <filter string="Archived" name="filter_archived" domain="[('active', '=', False)]"/>
+                <group string="Group By">
+                    <filter string="Platform" name="groupby_platform" context="{'group_by': 'platform'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="unimsg_account_action" model="ir.actions.act_window">
+        <field name="name">Unimsg Accounts</field>
+        <field name="res_model">unimsg.account</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No Account Configured yet!
+            </p>
+            <p>
+                Create an App in unimsg (Settings → Apps), then connect it to your Odoo database here.
+            </p>
+        </field>
+    </record>
+</odoo>

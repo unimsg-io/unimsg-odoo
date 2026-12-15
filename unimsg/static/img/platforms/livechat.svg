@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="livechat-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD000"/>
+      <stop offset="100%" style="stop-color:#FF7A00"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#livechat-gradient)" d="M40 6H8a4 4 0 00-4 4v22a4 4 0 004 4h6v8l10-8h16a4 4 0 004-4V10a4 4 0 00-4-4z"/>
+  <circle cx="16" cy="21" r="3" fill="#fff"/>
+  <circle cx="24" cy="21" r="3" fill="#fff"/>
+  <circle cx="32" cy="21" r="3" fill="#fff"/>
+</svg>

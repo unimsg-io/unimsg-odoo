@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="base.module_category_marketing_unimsg" model="ir.module.category">
+            <field name="name">Unimsg</field>
+            <field name="description">User access levels for the Unimsg module</field>
+            <field name="sequence">111</field>
+        </record>
+    </data>
+</odoo>

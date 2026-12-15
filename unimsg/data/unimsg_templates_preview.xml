@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="template_message_preview" name="Unimsg Preview">
+        <div t-attf-class="o_unimsg_preview o_unimsg_preview_#{platform or 'other'} overflow-hidden ps-3 pe-5">
+            <div class="o_unimsg_message mt-2 mb-1 fs-6 lh-1 float-start text-break position-relative">
+                <div class="o_unimsg_message_core p-2 position-relative">
+                    <div class="o_unimsg_message_header bg-opacity-50" t-if="header_type != 'none' and header_type != 'text'">
+                        <div t-attf-class="d-block bg-400 p-4 text-center {{ 'rounded-top-2' if header_type == 'location' else 'rounded-2' }}">
+                            <img class="m-2 img-fluid" t-attf-src="/unimsg/static/img/{{header_type}}.png" t-att-alt="header_type"/>
+                        </div>
+                        <div t-if="header_type == 'location'" class="o_unimsg_location_footer d-flex p-2 rounded-bottom-2 flex-column">
+                            <span class="o-unimsg-font-11">{{Location name}}</span><br/>
+                            <span class="text-600 o-unimsg-font-9">{{Address}}</span>
+                        </div>
+                    </div>
+                    <div class="o_unimsg_message_body px-1 mt-2" dir="auto" t-attf-style="direction:{{language_direction}};">
+                        <t t-out="body"/>
+                    </div>
+                    <div t-if="footer_text" class="o_unimsg_message_footer px-1">
+                        <span class="fs-6" t-out="footer_text"/>
+                        <span class="me-5 d-inline-block"/>
+                    </div>
+                    <span class="o_unimsg_message_time position-absolute bottom-0 end-0 o-unimsg-font-11 py-1 px-2" aria-hidden="true">
+                        06:00
+                    </span>
+                </div>
+                <div class="o_unimsg_message_links cursor-default px-2" t-if="buttons">
+                    <t t-set="filtered_buttons" t-value="buttons[:3] if len(buttons) &lt; 4 else buttons[:2]"/>
+                    <t t-set="show_all_options_button" t-value="len(buttons) &gt;= 4"/>
+                    <t t-foreach="filtered_buttons" t-as="button">
+                        <span class="o_unimsg_message_link d-block text-center my-3">
+                            <i t-if="button.button_type == 'phone_number'" class="fa fs-5 fa-phone" role="img" aria-hidden="true"/>
+                            <i t-elif="button.button_type == 'url'" class="fa fs-5 fa-external-link" role="img" aria-hidden="true"/>
+                            <i t-else="" class="fa fs-5 fa-reply" role="img" aria-hidden="true"/>
+                            <t t-out="button.name"/>
+                        </span>
+                    </t>
+                    <span t-if="show_all_options_button" class="o_unimsg_message_link d-block text-center my-3">
+                        <i class="fa fs-5 fa-list-ul" role="img" aria-hidden="true"/> See all options
+                    </span>
+                </div>
+            </div>
+        </div>
+    </template>
+</odoo>

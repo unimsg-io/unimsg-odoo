@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="discuss_channel_view_form" model="ir.ui.view">
+        <field name="name">discuss.channel.view.form.inherit.unimsg</field>
+        <field name="model">discuss.channel</field>
+        <field name="inherit_id" ref="mail.discuss_channel_view_form"/>
+        <field name="priority" eval="11"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/div[hasclass('oe_title')]/h1/field" position="attributes">
+                <attribute name="readonly">channel_type == 'unimsg'</attribute>
+            </xpath>
+            <xpath expr="//sheet/group[hasclass('o_label_nowrap')]" position="after">
+                <group class="o_label_nowrap" invisible="channel_type != 'unimsg'">
+                    <field name="unimsg_account_id" readonly="1"/>
+                    <field name="unimsg_platform" readonly="1"/>
+                    <field name="unimsg_identifier" readonly="1"/>
+                    <field name="last_unimsg_mail_message_id" readonly="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="discuss_channel_view_list_unimsg" model="ir.ui.view">
+        <field name="name">discuss.channel.view.list.unimsg</field>
+        <field name="model">discuss.channel</field>
+        <field name="arch" type="xml">
+            <list string="Unimsg Chats"
+                decoration-muted="not unimsg_channel_active"
+                default_order="last_unimsg_mail_message_id asc"
+                js_class="unimsg.discuss_channel_list">
+                <field name="unimsg_channel_active" column_invisible="1"/>
+                <field name="create_date" string="Created On"/>
+                <field name="name"/>
+                <field name="unimsg_platform" widget="badge"/>
+                <field name="channel_partner_ids" widget="many2many_tags" string="Members"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="discuss_channel_action_unimsg" model="ir.actions.act_window">
+        <field name="name">Conversations</field>
+        <field name="res_model">discuss.channel</field>
+        <field name="domain">[('channel_type', '=', 'unimsg')]</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('discuss_channel_view_list_unimsg')})]"/>
+    </record>
+</odoo>

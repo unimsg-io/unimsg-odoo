@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <menuitem name="Unimsg"
+        id="unimsg_menu_main"
+        web_icon="unimsg,static/description/icon.png"
+        sequence="261"/>
+
+    <menuitem name="Conversations"
+        id="unimsg_conversation_menu"
+        parent="unimsg_menu_main"
+        sequence="2"
+        action="discuss_channel_action_unimsg"/>
+
+    <menuitem name="Messages"
+        id="unimsg_message_menu"
+        parent="unimsg_menu_main"
+        sequence="1"
+        action="unimsg_message_action"
+        groups="unimsg.group_unimsg_admin"/>
+
+    <menuitem name="Configuration"
+        id="unimsg_configuration_menu"
+        parent="unimsg_menu_main"
+        sequence="10"
+        groups="unimsg.group_unimsg_admin"/>
+    <menuitem name="Accounts"
+        id="unimsg_account_menu"
+        parent="unimsg_configuration_menu"
+        sequence="1"
+        action="unimsg_account_action"/>
+    <menuitem name="Webhook Events"
+        id="unimsg_webhook_event_menu"
+        parent="unimsg_configuration_menu"
+        sequence="9"
+        action="unimsg_webhook_event_action"
+        groups="base.group_no_one"/>
+
+    <menuitem name="Templates"
+        id="unimsg_template_menu"
+        parent="unimsg_menu_main"
+        sequence="0"
+        action="unimsg_template_action"
+        groups="unimsg.group_unimsg_admin"/>
+</odoo>

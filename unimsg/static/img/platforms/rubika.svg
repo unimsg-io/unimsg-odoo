@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Official Rubika logo, redrawn as vector geometry (regular pointy-top hexagon,
+     18 triangular facets + isometric white cube) from the official raster icon.
+     Original artwork license: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+     Facet colors sampled from the original. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080">
+  <defs>
+    <!-- Rounded-corner hexagon (R=534, corner radius 60) clipping the facets -->
+    <clipPath id="rubika-hex">
+      <path d="M570 23.3 L972.5 255.7 A60 60 0 0 1 1002.5 307.6 L1002.5 772.4 A60 60 0 0 1 972.5 824.3 L570 1056.7 A60 60 0 0 1 510 1056.7 L107.5 824.3 A60 60 0 0 1 77.5 772.4 L77.5 307.6 A60 60 0 0 1 107.5 255.7 L510 23.3 A60 60 0 0 1 570 23.3 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#rubika-hex)">
+    <!-- underlay to prevent transparent antialiasing seams between facets -->
+    <path d="M540 6 L1002.5 273 L1002.5 807 L540 1074 L77.5 807 L77.5 273 Z" fill="#7A4587"/>
+    <!-- outer ring: 18 triangular facets (2 per fill, 180deg rotational symmetry) -->
+    <path d="M540 6 L771.2 139.5 L540 273 Z M540 1074 L308.8 940.5 L540 807 Z" fill="#7EB427"/>
+    <path d="M771.2 139.5 L771.2 406.5 L540 273 Z M308.8 940.5 L308.8 673.5 L540 807 Z" fill="#38AD9C"/>
+    <path d="M771.2 139.5 L1002.5 273 L771.2 406.5 Z M308.8 940.5 L77.5 807 L308.8 673.5 Z" fill="#5BD5BD"/>
+    <path d="M1002.5 273 L1002.5 540 L771.2 406.5 Z M77.5 540 L308.8 406.5 L308.8 673.5 Z" fill="#7A4587"/>
+    <path d="M1002.5 540 L771.2 673.5 L771.2 406.5 Z M77.5 807 L77.5 540 L308.8 673.5 Z" fill="#4D3884"/>
+    <path d="M1002.5 540 L1002.5 807 L771.2 673.5 Z M77.5 540 L77.5 273 L308.8 406.5 Z" fill="#E54D52"/>
+    <path d="M1002.5 807 L771.2 940.5 L771.2 673.5 Z M77.5 273 L308.8 139.5 L308.8 406.5 Z" fill="#EE7617"/>
+    <path d="M771.2 940.5 L540 807 L771.2 673.5 Z M308.8 139.5 L540 273 L308.8 406.5 Z" fill="#F4A926"/>
+    <path d="M771.2 940.5 L540 1074 L540 807 Z M308.8 139.5 L540 6 L540 273 Z" fill="#B8CD06"/>
+    <!-- center cube: underlay + three isometric faces -->
+    <path d="M540 273 L771.2 406.5 L771.2 673.5 L540 807 L308.8 673.5 L308.8 406.5 Z" fill="#EFEEEF"/>
+    <path d="M540 273 L771.2 406.5 L540 540 L308.8 406.5 Z" fill="#FDFDFD"/>
+    <path d="M771.2 406.5 L771.2 673.5 L540 807 L540 540 Z" fill="#EFEEEF"/>
+    <path d="M308.8 406.5 L540 540 L540 807 L308.8 673.5 Z" fill="#E3E3E3"/>
+  </g>
+</svg>

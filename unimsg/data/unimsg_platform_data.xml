@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="platform_whatsapp" model="unimsg.platform">
+            <field name="key">whatsapp</field>
+            <field name="name">WhatsApp</field>
+            <field name="sequence">10</field>
+            <field name="icon">fa-whatsapp</field>
+            <field name="recipient_kind">phone</field>
+            <field name="max_text">65536</field>
+            <field name="max_file_mb">64</field>
+            <field name="interactive" eval="True"/>
+            <field name="reactions" eval="True"/>
+            <field name="read_receipts" eval="True"/>
+            <field name="formatting" eval="True"/>
+            <field name="window_default" eval="True"/>
+        </record>
+        <record id="platform_telegram" model="unimsg.platform">
+            <field name="key">telegram</field>
+            <field name="name">Telegram</field>
+            <field name="sequence">20</field>
+            <field name="icon">fa-telegram</field>
+            <field name="recipient_kind">mixed</field>
+            <field name="max_text">4096</field>
+            <field name="max_file_mb">2048</field>
+            <field name="reactions" eval="True"/>
+            <field name="read_receipts" eval="True"/>
+        </record>
+        <record id="platform_instagram" model="unimsg.platform">
+            <field name="key">instagram</field>
+            <field name="name">Instagram</field>
+            <field name="sequence">30</field>
+            <field name="icon">fa-instagram</field>
+            <field name="recipient_kind">username</field>
+            <field name="max_text">1000</field>
+            <field name="max_file_mb">25</field>
+            <field name="reactions" eval="True"/>
+        </record>
+        <record id="platform_bale" model="unimsg.platform">
+            <field name="key">bale</field>
+            <field name="name">Bale</field>
+            <field name="sequence">40</field>
+            <field name="recipient_kind">mixed</field>
+            <field name="max_text">4096</field>
+            <field name="max_file_mb">1024</field>
+            <field name="reactions" eval="True"/>
+        </record>
+        <record id="platform_rubika" model="unimsg.platform">
+            <field name="key">rubika</field>
+            <field name="name">Rubika</field>
+            <field name="sequence">50</field>
+            <field name="recipient_kind">mixed</field>
+            <field name="max_text">4200</field>
+            <field name="max_file_mb">1024</field>
+            <field name="reactions" eval="True"/>
+        </record>
+        <record id="platform_eitaa" model="unimsg.platform">
+            <field name="key">eitaa</field>
+            <field name="name">Eitaa</field>
+            <field name="sequence">60</field>
+            <field name="recipient_kind">username</field>
+            <field name="max_text">4096</field>
+            <field name="max_file_mb">2048</field>
+        </record>
+        <record id="platform_webchat" model="unimsg.platform">
+            <field name="key">webchat</field>
+            <field name="name">Live chat</field>
+            <field name="sequence">70</field>
+            <field name="icon">fa-comments</field>
+            <field name="recipient_kind">username</field>
+            <field name="max_text">4000</field>
+            <field name="max_file_mb">10</field>
+        </record>
+        <record id="platform_other" model="unimsg.platform">
+            <field name="key">other</field>
+            <field name="name">Other</field>
+            <field name="sequence">99</field>
+            <field name="recipient_kind">username</field>
+            <field name="max_text">4000</field>
+            <field name="max_file_mb">10</field>
+        </record>
+    </data>
+</odoo>

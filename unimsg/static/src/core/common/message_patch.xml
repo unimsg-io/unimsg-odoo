@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Odoo draws the delivery icon of a message (the envelope of an email) in
+         the header, right after the author name and before the date. unimsg
+         messages use that very slot: channel glyph + delivery status. -->
+    <t t-name="unimsg.Message.notification" t-inherit="mail.Message.notification" t-inherit-mode="extension">
+        <xpath expr="." position="inside">
+            <div t-if="message.message_type === 'unimsg_message' and message.thread?.eq(props.thread)" class="mx-1 o-unimsg-notification">
+                <t t-set="platform" t-value="unimsgPlatform"/>
+                <span class="o-unimsg-notificationIcons d-inline-flex align-items-center"
+                    t-att-class="message.unimsgStatus === 'error' ? 'text-danger opacity-75' : 'opacity-50'">
+                    <img t-if="platform.smallSrc" class="o-unimsg-platformIcon"
+                        t-att-src="platform.smallSrc" t-att-title="platform.label" t-att-alt="platform.label"/>
+                    <i t-else="" role="img" t-att-class="platform.icon"
+                        t-att-title="platform.label" t-att-aria-label="platform.label"/>
+                    <i role="img" class="o-unimsg-status fa ms-1"
+                        t-att-class="getUnimsgStatusIcon() + ' ' + getUnimsgStatusClass()"
+                        t-att-title="getUnimsgStatusTitle()" t-att-aria-label="getUnimsgStatusTitle()"/>
+                    <i t-if="message.unimsgDegraded" role="img"
+                        class="o-unimsg-degraded fa fa-exclamation-triangle text-warning ms-1"
+                        t-att-title="unimsgDegradedTitle" t-att-aria-label="unimsgDegradedTitle"/>
+                </span>
+            </div>
+        </xpath>
+    </t>
+
+    <t t-name="unimsg.Message" t-inherit="mail.Message" t-inherit-mode="extension">
+        <!-- direction follows the text (Persian vs Latin) on the text only: putting
+             it on the flex row that holds the bubble and the actions would flip
+             their order message by message. -->
+        <xpath expr="//div[contains(@class, 'o-mail-Message-richBody')]" position="attributes">
+            <attribute name="t-att-dir">message.message_type === 'unimsg_message' ? 'auto' : false</attribute>
+        </xpath>
+    </t>
+
+</templates>

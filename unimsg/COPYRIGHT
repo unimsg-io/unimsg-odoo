@@ -1,0 +1,14 @@
+Copyright (c) OdooPro. Licensed under AGPL-3 (see ../LICENSE).
+Written independently; contains no code from Odoo Enterprise modules.
+
+Artwork: static/img/platforms/*.svg and static/img/logo/*.png, and
+static/description/icon.png, are copied unchanged from the unimsg project
+(frontend/ui/public/img). Platform names and logos remain the property of their
+respective owners.
+
+static/img/logo/unimsg.svg is a vector trace of static/img/logo/logo-300x300.png
+(unimsg project artwork), generated with potrace.
+
+static/img/platforms/small/{whatsapp,telegram,instagram}.svg are the Simple Icons
+glyphs (https://github.com/simple-icons/simple-icons, CC0 1.0), coloured with the
+brand colour. Brand names and logos remain the property of their owners.

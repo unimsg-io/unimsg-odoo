@@ -1,0 +1,72 @@
+// Dark mode: only the colours change, the layout switches live in the light file.
+.o_unimsg_preview {
+    --um-bg: #0b141a;
+    --um-bg-image: none;
+    --um-bubble-bg: #19222a;
+    --um-bubble-fg: #{$white};
+    --um-meta: #{$gray-500};
+    --um-link: #{$blue-300};
+    --um-btn-bg: #19222a;
+    --um-btn-fg: #{$blue-300};
+    --um-line: #2d3a40;
+
+    .o_unimsg_location_footer {
+        background-color: #202930;
+        border-color: #2d3a40;
+    }
+
+    &.o_unimsg_preview_telegram {
+        --um-bg: #17212b;
+        --um-bg-image: linear-gradient(160deg, #17212b 0%, #1d2b2a 100%);
+        --um-bubble-bg: #182533;
+        --um-link: #6ab3f3;
+        --um-btn-bg: rgba(255, 255, 255, 0.12);
+        --um-btn-fg: #{$white};
+    }
+
+    &.o_unimsg_preview_instagram {
+        --um-bg: #000;
+        --um-bubble-bg: #262626;
+        --um-bubble-fg: #f5f5f5;
+        --um-link: #4cb5f9;
+        --um-btn-bg: #000;
+        --um-btn-fg: #f5f5f5;
+        --um-line: #363636;
+    }
+
+    &.o_unimsg_preview_bale {
+        --um-bg: #10201c;
+        --um-bg-image: linear-gradient(160deg, #10201c 0%, #171833 100%);
+        --um-bubble-bg: #1a2a26;
+        --um-link: #4cebb4;
+        --um-btn-bg: rgba(76, 235, 180, 0.14);
+        --um-btn-fg: #4cebb4;
+    }
+
+    &.o_unimsg_preview_rubika {
+        --um-bg: #1a1526;
+        --um-bg-image: linear-gradient(160deg, #1a1526 0%, #12231f 100%);
+        --um-bubble-bg: #261f38;
+        --um-link: #b79ae8;
+        --um-btn-bg: #261f38;
+        --um-btn-fg: #b79ae8;
+    }
+
+    &.o_unimsg_preview_eitaa {
+        --um-bg: #231a10;
+        --um-bg-image: none;
+        --um-bubble-bg: #30241a;
+        --um-link: #ffa940;
+        --um-btn-bg: #30241a;
+        --um-btn-fg: #ffa940;
+    }
+
+    &.o_unimsg_preview_webchat {
+        --um-bg: #14171c;
+        --um-bubble-bg: #21262e;
+        --um-link: #ffc233;
+        --um-btn-bg: #2d2a1b;
+        --um-btn-fg: #ffc233;
+        --um-line: #2b313a;
+    }
+}

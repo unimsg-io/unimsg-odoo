@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="unimsg_message_view_tree" model="ir.ui.view">
+        <field name="name">unimsg.message.view.list</field>
+        <field name="model">unimsg.message</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="create_date"/>
+                <field name="create_uid" widget="many2one_avatar"/>
+                <field name="recipient" string="Sent to"/>
+                <field name="platform" optional="show"/>
+                <field name="template_id" optional="hide"/>
+                <field name="body" optional="hide"/>
+                <field name="state"
+                       decoration-info="state == 'sent'"
+                       decoration-success="state in ['delivered', 'read']"
+                       decoration-danger="state in ['error', 'cancel']"
+                       widget="badge"/>
+                <field name="degraded" optional="hide"/>
+                <field name="failure_type" optional="hide"/>
+                <field name="failure_reason" optional="hide"/>
+                <button name="button_resend" string="Retry" type="object" icon="fa-repeat" invisible="state not in ['error', 'cancel']"/>
+                <button name="button_cancel_send" string="Cancel" type="object" icon="fa-times-circle" invisible="state != 'outgoing'"/>
+            </list>
+        </field>
+    </record>
+    <record id="unimsg_message_view_graph" model="ir.ui.view">
+        <field name="name">unimsg.message.view.graph</field>
+        <field name="model">unimsg.message</field>
+        <field name="arch" type="xml">
+            <graph string="Unimsg Messages" type="line" sample="1">
+                <field name="create_date" interval="day"/>
+                <field name="state"/>
+            </graph>
+        </field>
+    </record>
+    <record id="unimsg_message_view_form" model="ir.ui.view">
+        <field name="name">unimsg.message.view.form</field>
+        <field name="model">unimsg.message</field>
+        <field name="arch" type="xml">
+            <form string="Unimsg Messages">
+                <header>
+                    <field name="state" widget="statusbar" readonly="1"/>
+                    <button name="button_cancel_send" type="object" string="Cancel" invisible="state != 'outgoing'"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="recipient" readonly="1"/>
+                            <field name="body" readonly="1"/>
+                            <field name="mail_message_id" readonly="1"/>
+                            <field name="free_text_json" readonly="1"/>
+                            <field name="failure_type" readonly="1"/>
+                            <field name="failure_reason" readonly="1"/>
+                            <field name="error_code" readonly="1" invisible="not error_code"/>
+                            <field name="error_details" readonly="1" invisible="not error_details"/>
+                        </group>
+                        <group>
+                            <field name="create_date" readonly="1"/>
+                            <field name="account_id" readonly="1"/>
+                            <field name="platform" readonly="1"/>
+                            <field name="template_id" readonly="1"/>
+                            <field name="msg_uid" readonly="1"/>
+                            <field name="degraded" readonly="1"/>
+                            <field name="degraded_note" readonly="1" invisible="not degraded"/>
+                            <field name="retry_not_before" readonly="1" invisible="not retry_not_before"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="unimsg_message_view_search" model="ir.ui.view">
+        <field name="name">unimsg.message.view.search</field>
+        <field name="model">unimsg.message</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="create_date"/>
+                <field name="recipient"/>
+                <field name="body"/>
+                <field name="state"/>
+                <filter string="Sent Messages" name="filter_state_sent" domain="[('state', '=', 'sent')]"/>
+                <filter string="Delivered Messages" name="filter_state_delivered" domain="[('state', '=', 'delivered')]"/>
+                <filter string="Read Messages" name="filter_state_read" domain="[('state', '=', 'read')]"/>
+                <filter string="Failed Messages" name="filter_state_error" domain="[('state', '=', 'error')]"/>
+                <filter string="Degraded" name="filter_degraded" domain="[('degraded', '=', True)]"/>
+                <separator/>
+                <filter string="Last Week" name="last_week" domain="[('create_date', '&gt;=', (context_today() - datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Last Month" name="last_month" domain="[('create_date', '&gt;=', (context_today() - datetime.timedelta(days=30)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Last Year" name="last_year" domain="[('create_date', '&gt;=', (context_today() - datetime.timedelta(days=365)).strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter string="Create Date" name="filter_create_date" date="create_date"/>
+                <group string="Group By">
+                    <filter string="Sent To" name="groupby_recipient" context="{'group_by': 'recipient'}"/>
+                    <filter string="State" name="groupby_state" context="{'group_by': 'state'}"/>
+                    <filter string="Template" name="groupby_template_id" context="{'group_by': 'template_id'}"/>
+                    <filter string="Platform" name="groupby_platform" context="{'group_by': 'platform'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="unimsg_message_action" model="ir.actions.act_window">
+        <field name="name">Unimsg Messages</field>
+        <field name="res_model">unimsg.message</field>
+        <field name="view_mode">list,graph</field>
+        <field name="context">{'search_default_last_week': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No Unimsg Messages found
+            </p>
+            <p>
+                Monitor all recent outgoing and incoming messages
+            </p>
+        </field>
+    </record>
+</odoo>
