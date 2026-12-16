@@ -15,7 +15,6 @@
                     <span title="Send by Unimsg">Send Unimsg</span>
                 </a>
             </xpath>
-            <xpath expr="//div[hasclass('flex-shrink-1')]" position="replace"/>
         </field>
     </record>
 </odoo>
