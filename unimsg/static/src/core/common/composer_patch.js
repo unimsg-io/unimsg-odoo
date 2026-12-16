@@ -59,7 +59,14 @@ patch(Composer.prototype, {
     },
 
     get areAllActionsDisabled() {
-        return super.areAllActionsDisabled || this.isUnimsgInactive;
+        return (
+            super.areAllActionsDisabled || (this.isUnimsgInactive && !this.isRevivingUnimsg)
+        );
+    },
+
+    /** Overridden where the revive wizard can be opened (backend). */
+    get isRevivingUnimsg() {
+        return false;
     },
 
     get allowUpload() {

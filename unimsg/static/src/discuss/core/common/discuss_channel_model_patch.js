@@ -26,6 +26,7 @@ const discussChannelPatch = {
         this.window_hours = undefined;
         this.unimsg_channel_valid_until = fields.Datetime();
         this.unimsg_partner_id = fields.One("res.partner");
+        this.unimsg_account_id = fields.One("unimsg.account");
         this.unimsgMember = this.computed(() => {
             if (this.channel_type !== "unimsg") {
                 return;
@@ -57,6 +58,9 @@ const discussChannelPatch = {
     },
     get memberListTypes() {
         return [...super.memberListTypes, "unimsg"];
+    },
+    get allowedToRenameChannelTypes() {
+        return [...super.allowedToRenameChannelTypes, "unimsg"];
     },
     get allowedToLeaveChannelTypes() {
         return [...super.allowedToLeaveChannelTypes, "unimsg"];

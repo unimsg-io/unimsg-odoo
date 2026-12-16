@@ -1,8 +1,13 @@
 declare module "models" {
+    export interface UnimsgAccount {
+        id: number;
+        name: string;
+    }
     export interface Composer {
         threadExpired: boolean;
     }
     export interface DiscussChannel {
+        unimsg_account_id: UnimsgAccount;
         unimsg_channel_valid_until: import("luxon").DateTime;
         unimsg_partner_id: ResPartner;
         unimsg_platform: string | undefined;

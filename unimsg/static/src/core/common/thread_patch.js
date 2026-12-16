@@ -8,4 +8,11 @@ patch(Thread.prototype, {
         }
         return super.isSquashed(msg, prevMsg);
     },
+
+    get isUnimsgThreadDisabled() {
+        return Boolean(
+            this.channel?.channel_type === "unimsg" &&
+                this.props.thread.composer?.threadExpired
+        );
+    },
 });
