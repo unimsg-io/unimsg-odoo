@@ -1,0 +1,106 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* unimsg_account_followup
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 13:53+0000\n"
+"PO-Revision-Date: 2026-12-16 13:53+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: unimsg_account_followup
+#: model:ir.module.module,description:base.module_unimsg_account_followup
+msgid ""
+"# Unimsg Follow-Up\n"
+"\n"
+"Send payment follow-ups through unimsg.\n"
+"\n"
+"Adds a *Unimsg* option and template to the follow-up levels. Demo template\n"
+"*Payment Reminder* ships without an account; run the *Unimsg: set up\n"
+"unimsg_account_followup demo templates* action on an account to bind it.\n"
+msgstr ""
+
+#. module: unimsg_account_followup
+#. odoo-python
+#: code:addons/unimsg_account_followup/models/account_followup_report.py:0
+msgid "A phone number is required to use Unimsg"
+msgstr ""
+
+#. module: unimsg_account_followup
+#. odoo-python
+#: code:addons/unimsg_account_followup/models/account_followup_report.py:0
+msgid "A template is required to use Unimsg"
+msgstr ""
+
+#. module: unimsg_account_followup
+#: model:ir.model,name:unimsg_account_followup.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: unimsg_account_followup
+#: model:ir.model,website_form_label:unimsg_account_followup.model_res_partner
+msgid "Create a Customer"
+msgstr ""
+
+#. module: unimsg_account_followup
+#: model:ir.model.fields,field_description:unimsg_account_followup.field_account_followup_followup_line__display_name
+#: model:ir.model.fields,field_description:unimsg_account_followup.field_account_followup_report__display_name
+#: model:ir.model.fields,field_description:unimsg_account_followup.field_res_partner__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: unimsg_account_followup
+#: model:ir.model,name:unimsg_account_followup.model_account_followup_followup_line
+msgid "Follow-up Criteria"
+msgstr ""
+
+#. module: unimsg_account_followup
+#: model:ir.model,name:unimsg_account_followup.model_account_followup_report
+msgid "Follow-up Report"
+msgstr ""
+
+#. module: unimsg_account_followup
+#: model:ir.model.fields,field_description:unimsg_account_followup.field_account_followup_followup_line__id
+#: model:ir.model.fields,field_description:unimsg_account_followup.field_account_followup_report__id
+#: model:ir.model.fields,field_description:unimsg_account_followup.field_res_partner__id
+msgid "ID"
+msgstr ""
+
+#. module: unimsg_account_followup
+#: model:ir.module.module,summary:base.module_unimsg_account_followup
+msgid "Send follow-up reminders to your contacts through unimsg."
+msgstr ""
+
+#. module: unimsg_account_followup
+#: model:ir.model.fields,field_description:unimsg_account_followup.field_account_followup_followup_line__send_unimsg
+msgid "Unimsg"
+msgstr ""
+
+#. module: unimsg_account_followup
+#: model:ir.module.module,shortdesc:base.module_unimsg_account_followup
+msgid "Unimsg Follow-Up"
+msgstr ""
+
+#. module: unimsg_account_followup
+#: model:ir.model.fields,field_description:unimsg_account_followup.field_account_followup_followup_line__unimsg_template_id
+#: model_terms:ir.ui.view,arch_db:unimsg_account_followup.view_account_followup_followup_line_form_inherit_unimsg
+msgid "Unimsg Template"
+msgstr ""
+
+#. module: unimsg_account_followup
+#: model:ir.actions.server,name:unimsg_account_followup.ir_actions_server_unimsg_account_followup_setup_templates
+msgid "Unimsg: set up unimsg_account_followup demo templates"
+msgstr ""
+
+#. module: unimsg_account_followup
+#. odoo-python
+#: code:addons/unimsg_account_followup/models/account_followup_report.py:0
+msgid "unimsg_composer and followup_line cannot both be None"
+msgstr ""
