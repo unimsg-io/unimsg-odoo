@@ -4,7 +4,7 @@
     <t t-name="unimsg.UnimsgVariablesTextField" t-inherit="web.TextField" t-inherit-mode="primary">
         <xpath expr="//textarea" position="after">
             <div class="position-relative d-inline">
-                <button class="btn position-absolute end-0 text-primary py-0" t-custom-ref="variablesButton" t-on-click="_onClickAddVariables">
+                <button class="btn position-absolute end-0 text-primary py-0" t-ref="this.variablesButtonRef" t-on-click="this._onClickAddVariables">
                     <div class="d-flex align-items-center gap-1 lh-1">
                         <i class="oi" data-icon="add" role="img" title="Insert variable" aria-label="Insert variable"/>
                         <span>variable</span>

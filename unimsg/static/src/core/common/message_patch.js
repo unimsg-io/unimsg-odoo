@@ -5,9 +5,6 @@ import { patch } from "@web/core/utils/patch";
 import { getPlatform } from "./platforms";
 
 patch(Message.prototype, {
-    get showSeenIndicator() {
-        return super.showSeenIndicator && this.message.unimsgStatus !== "error";
-    },
     /**
      * @param {MouseEvent} ev
      */
@@ -15,14 +12,15 @@ patch(Message.prototype, {
         const id = Number(ev.target.dataset.oeId);
         if (ev.target.closest(".o_unimsg_channel_redirect")) {
             ev.preventDefault();
-            let thread = await this.store.Thread.getOrFetch({ model: "discuss.channel", id });
-            if (!thread?.hasSelfAsMember) {
-                await this.env.services.orm.call("discuss.channel", "add_members", [[id]], {
-                    partner_ids: [this.store.self.id],
+            let channel = await this.store["discuss.channel"].getOrFetch(id);
+            if (!channel?.self_member_id) {
+                await this.store.fetchStoreData("/discuss/channel/add_members", {
+                    channel_id: id,
+                    user_ids: [this.store.self_user.id],
                 });
-                thread = await this.store.Thread.getOrFetch({ model: "discuss.channel", id });
+                channel = await this.store["discuss.channel"].getOrFetch(id);
             }
-            thread.open();
+            channel.open();
             return;
         }
         super.onClick(ev);
@@ -32,23 +30,23 @@ patch(Message.prototype, {
         // the platform of the account that sent/received the message, so the
         // chatter of a record (no Discuss channel) shows the right channel icon
         return getPlatform(
-            this.message.unimsgPlatformKey || this.message.thread?.unimsg_platform
+            this.message.unimsgPlatformKey || this.message.channel_id?.unimsg_platform
         );
     },
 
     getUnimsgStatusIcon() {
         const statusIcons = {
-            outgoing: "fa-clock-o",
-            sent: "fa-check",
-            delivered: "fa-check-circle-o",
-            read: "fa-check-circle",
-            replied: "fa-reply",
-            received: "fa-check",
-            error: "fa-exclamation-circle",
-            bounced: "fa-ban",
-            cancel: "fa-times-circle",
+            outgoing: "schedule",
+            sent: "check",
+            delivered: "check_circle",
+            read: "check_circle",
+            replied: "reply",
+            received: "check",
+            error: "error",
+            bounced: "block",
+            cancel: "cancel",
         };
-        return statusIcons[this.message.unimsgStatus] || "fa-question-circle-o";
+        return statusIcons[this.message.unimsgStatus] || "help";
     },
 
     getUnimsgStatusClass() {
@@ -56,7 +54,7 @@ patch(Message.prototype, {
             outgoing: "text-warning",
             sent: "text-success",
             delivered: "text-success",
-            read: "text-success",
+            read: "oi-filled text-success",
             replied: "text-success",
             received: "text-success",
             error: "text-danger",

@@ -1,21 +1,16 @@
-import { proxy } from "@odoo/owl";
-
 import { ListController } from "@web/views/list/list_controller";
 import { useService } from "@web/core/utils/hooks";
 
 export class UnimsgChannelListController extends ListController {
     setup() {
         super.setup(...arguments);
-        this.store = proxy(useService("mail.store"));
+        this.store = useService("mail.store");
     }
 
     async openRecord(record) {
-        const thread = await this.store.Thread.getOrFetch({
-            model: "discuss.channel",
-            id: record.resId,
-        });
-        if (thread) {
-            return thread.open();
+        const channel = await this.store["discuss.channel"].getOrFetch(record.resId);
+        if (channel) {
+            return channel.open();
         }
         return super.openRecord(record);
     }

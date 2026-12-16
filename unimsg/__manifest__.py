@@ -60,7 +60,6 @@ its WhatsApp-Cloud compatible Graph API.
         "web.assets_backend": [
             "unimsg/static/src/scss/*.scss",
             "unimsg/static/src/core/common/**/*",
-            "unimsg/static/src/core/web/**/*",
             "unimsg/static/src/core/public_web/**/*",
             "unimsg/static/src/**/common/**/*",
             "unimsg/static/src/**/web/**/*",

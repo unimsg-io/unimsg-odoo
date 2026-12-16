@@ -6,11 +6,6 @@ from odoo.addons.mail.tools.discuss import Store
 class ResUsersSettings(models.Model):
     _inherit = "res.users.settings"
 
-    is_discuss_sidebar_category_unimsg_open = fields.Boolean(
-        string="Unimsg Category Open",
-        default=True,
-        help="If checked, the Unimsg category is open in the discuss sidebar",
-    )
     unimsg_auto_open_chat_window = fields.Boolean(
         string="Open Unimsg Chats Automatically",
         default=True,

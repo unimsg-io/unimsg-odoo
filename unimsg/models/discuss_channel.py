@@ -489,23 +489,6 @@ class DiscussChannel(models.Model):
                 subtype_xmlid="mail.mt_note",
             )
 
-    def unimsg_channel_join_and_pin(self):
-        """Join the channel as the current user and pin it."""
-        self.ensure_one()
-        if self.channel_type != "unimsg":
-            raise ValidationError(
-                _("This join method is not possible for regular channels.")
-            )
-        self.check_access("write")
-        member = self.self_member_id
-        if member:
-            member.filtered(lambda m: not m.is_pinned).unpin_dt = False
-        else:
-            self.with_context(tools.clean_context(self.env.context)).sudo()._add_members(
-                users=self.env.user
-            )
-        return Store().add(self, "_store_channel_fields")
-
     # ------------------------------------------------------------
     # OVERRIDES
     # ------------------------------------------------------------
