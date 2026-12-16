@@ -1,3 +1,14 @@
+## [1.2.0](https://git.owti.ir/odoo/modules/unimsg/compare/18.0.1.1.1...18.0.1.2.0) (2026-12-16)
+
+### Features
+
+* **unimsg_base_automation:** refuse the Unimsg action on deletion automations ([780275a](https://git.owti.ir/odoo/modules/unimsg/commit/780275a0b7853673b986c4946e57449a4aa357ad))
+* **unimsg:** send asynchronously and harden the send, webhook and API paths ([6b04223](https://git.owti.ir/odoo/modules/unimsg/commit/6b04223afda6a9736db0cb3200e49c998f937ba0))
+
+### Bug Fixes
+
+* **unimsg_hr_referral:** install next to whatsapp_hr_referral ([5431d5c](https://git.owti.ir/odoo/modules/unimsg/commit/5431d5c730bde8e7ae1b7ab696fa9e00fcc5d030))
+
 ## [1.1.1](https://git.owti.ir/odoo/modules/unimsg/compare/18.0.1.1.0...18.0.1.1.1) (2026-12-15)
 
 ### Bug Fixes

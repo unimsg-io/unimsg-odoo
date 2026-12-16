@@ -1,6 +1,6 @@
 {
     "name": "Unimsg - Point of Sale",
-    "version": "18.0.1.1.0",
+    "version": "18.0.1.1.1",
     "category": "Marketing/Unimsg",
     "author": "OdooPro",
     "website": "https://www.odoopro.ae/modules/unimsg_pos",
