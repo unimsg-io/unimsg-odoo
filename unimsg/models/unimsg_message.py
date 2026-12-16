@@ -158,13 +158,10 @@ class UnimsgMessage(models.Model):
         related="mail_message_id.body", string="Body", related_sudo=False
     )
 
-    _sql_constraints = [
-        (
-            "unique_msg_uid",
-            "unique(msg_uid)",
-            "Each unimsg message should correspond to a single message uuid.",
-        )
-    ]
+    _unique_msg_uid = models.Constraint(
+        'unique(msg_uid)',
+        "Each unimsg message should correspond to a single message uuid.",
+    )
 
     # ------------------------------------------------------------
     # COMPUTES
@@ -779,7 +776,7 @@ class UnimsgMessage(models.Model):
                         if message_type == "template":
                             message._send_header_media_apart(api)
             if with_commit:
-                self._cr.commit()
+                self.env.cr.commit()
 
     def _send_header_media_apart(self, api):
         """Send the media header of a template as a message of its own (D15).

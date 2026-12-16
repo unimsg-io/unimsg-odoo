@@ -3,10 +3,10 @@
 
     <t t-name="unimsg.SendUnimsgButton">
         <a
-            t-att-title="title"
-            t-att-aria-label="title"
+            t-att-title="this.title"
+            t-att-aria-label="this.title"
             href="#"
-            t-on-click.prevent.stop="onClick"
+            t-on-click.prevent.stop="this.onClick"
             class="ms-3 d-inline-flex align-items-center o_field_phone_unimsg"
         >
             <i class="o-unimsg-logoIcon" role="img" aria-hidden="true"/>

@@ -16,12 +16,12 @@ class TestChannelConstraint(TransactionCase):
         self.assertEqual(DiscussChannel._unimsg_widen_group_check(widened), widened)
 
     def test_registry_constraint_allows_unimsg(self):
-        definitions = dict(
-            (key, definition)
-            for key, definition, _msg in self.env["discuss.channel"]._sql_constraints
-        )
-        self.assertIn("'unimsg'", definitions["group_public_id_check"])
-        self.assertIn("'channel'", definitions["group_public_id_check"])
+        constraint = self.env["discuss.channel"]._table_objects[
+            "discuss_channel_group_public_id_check"
+        ]
+        definition = constraint.get_definition(self.env.registry)
+        self.assertIn("'unimsg'", definition)
+        self.assertIn("'channel'", definition)
 
     def test_database_constraint_allows_unimsg(self):
         self.env.cr.execute(

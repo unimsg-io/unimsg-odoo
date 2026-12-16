@@ -1,11 +1,11 @@
 import { _t } from "@web/core/l10n/translation";
 import { browser } from "@web/core/browser/browser";
 import { registry } from "@web/core/registry";
+import { useRef } from "@web/owl2/utils";
 import { TextField, textField } from "@web/views/fields/text/text_field";
 import { Tooltip } from "@web/core/tooltip/tooltip";
 import { usePopover } from "@web/core/popover/popover_hook";
 
-import { useRef } from "@odoo/owl";
 
 import { PLATFORMS } from "@unimsg/core/common/platforms";
 

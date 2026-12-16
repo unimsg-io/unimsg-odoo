@@ -1,15 +1,15 @@
 import { _t } from "@web/core/l10n/translation";
 import { user } from "@web/core/user";
-import { useService } from "@web/core/utils/hooks";
 
-import { Component } from "@odoo/owl";
+import { Component, usePlugin } from "@odoo/owl";
+import { ActionManagerPlugin } from "@web/webclient/actions/action_plugin";
 
 export class SendUnimsgButton extends Component {
     static template = "unimsg.SendUnimsgButton";
     static props = ["*"];
 
     setup() {
-        this.action = useService("action");
+        this.action = usePlugin(ActionManagerPlugin);
         this.title = _t("Send Unimsg Message");
     }
 

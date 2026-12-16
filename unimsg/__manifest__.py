@@ -1,6 +1,6 @@
 {
     "name": "Unimsg",
-    "version": "18.0.1.2.1",
+    "version": "20.0.1.1.1",
     "category": "Marketing/Unimsg",
     "author": "OdooPro",
     "website": "https://www.odoopro.ae/modules/unimsg",
@@ -29,8 +29,6 @@ its WhatsApp-Cloud compatible Graph API.
         "data/ir_module_category_data.xml",
         # security
         "security/res_groups.xml",
-        "security/ir.model.access.csv",
-        "security/ir_rules.xml",
         # data
         "data/unimsg_platform_data.xml",
         "data/ir_cron_data.xml",
@@ -53,6 +51,7 @@ its WhatsApp-Cloud compatible Graph API.
         "views/res_users_views.xml",
         # menus
         "views/unimsg_menus.xml",
+        'security/ir.access.csv',
     ],
     "demo": [
         "data/unimsg_demo.xml",

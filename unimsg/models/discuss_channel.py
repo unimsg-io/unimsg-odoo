@@ -49,15 +49,12 @@ class DiscussChannel(models.Model):
     unimsg_channel_valid_until = fields.Datetime(compute="_compute_unimsg_window")
     unimsg_channel_active = fields.Boolean(compute="_compute_unimsg_window")
 
-    _sql_constraints = [
-        (
-            "group_public_id_check",
-            "CHECK (channel_type = 'channel' OR channel_type = 'unimsg' "
-            "OR group_public_id IS NULL)",
-            "Group authorization and group auto-subscription are only supported "
-            "on channels and unimsg conversations.",
-        ),
-    ]
+    _group_public_id_check = models.Constraint(
+        "CHECK (channel_type = 'channel' OR channel_type = 'unimsg' "
+        "OR group_public_id IS NULL)",
+        "Group authorization and group auto-subscription are only supported "
+        "on channels and unimsg conversations.",
+    )
 
     @staticmethod
     def _unimsg_widen_group_check(definition: str) -> str:
@@ -76,18 +73,14 @@ class DiscussChannel(models.Model):
 
     def _add_sql_constraints(self):
         cls = type(self)
-        cls._sql_constraints = [
-            (
-                key,
-                (
-                    self._unimsg_widen_group_check(definition)
-                    if key == "group_public_id_check"
-                    else definition
-                ),
-                message,
-            )
-            for key, definition, message in cls._sql_constraints
-        ]
+        key = f"{self._table}_group_public_id_check"
+        current = cls._table_objects[key]
+        widened = models.Constraint(
+            self._unimsg_widen_group_check(current.get_definition(self.pool)),
+            current.message,
+        )
+        widened.name, widened._module = current.name, current._module
+        cls._table_objects = tools.frozendict({**cls._table_objects, key: widened})
         return super()._add_sql_constraints()
 
     # ------------------------------------------------------------

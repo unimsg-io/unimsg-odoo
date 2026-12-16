@@ -199,10 +199,10 @@ class ResPartner(models.Model):
             if operator == "=like":
                 term = f"%{term}"
             params = (pattern, term) * len(phone_fields)
-        self._cr.execute(
+        self.env.cr.execute(
             f"SELECT partner.id FROM {self._table} partner WHERE {where};", params
         )
-        return self.browse([row[0] for row in self._cr.fetchall()])
+        return self.browse([row[0] for row in self.env.cr.fetchall()])
 
     def action_open_partner_unimsg_channels(self):
         return {

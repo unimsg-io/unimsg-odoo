@@ -202,13 +202,10 @@ class UnimsgTemplate(models.Model):
     )
     has_action = fields.Boolean(string="Has Action", compute="_compute_has_action")
 
-    _sql_constraints = [
-        (
-            "unique_name_account_template",
-            "unique(template_name, lang_code, account_id)",
-            "Duplicate template is not allowed for one unimsg account.",
-        )
-    ]
+    _unique_name_account_template = models.Constraint(
+        'unique(template_name, lang_code, account_id)',
+        "Duplicate template is not allowed for one unimsg account.",
+    )
 
     # ------------------------------------------------------------
     # CONSTRAINTS

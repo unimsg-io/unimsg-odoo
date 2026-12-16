@@ -1,6 +1,6 @@
 {
     "name": "Unimsg - Employee Referral",
-    "version": "18.0.1.1.1",
+    "version": "20.0.1.1.0",
     "category": "Marketing/Unimsg",
     "author": "OdooPro",
     "website": "https://www.odoopro.ae/modules/unimsg_hr_referral",

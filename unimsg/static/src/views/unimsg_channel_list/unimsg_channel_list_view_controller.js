@@ -1,4 +1,4 @@
-import { useState } from "@odoo/owl";
+import { proxy } from "@odoo/owl";
 
 import { ListController } from "@web/views/list/list_controller";
 import { useService } from "@web/core/utils/hooks";
@@ -6,7 +6,7 @@ import { useService } from "@web/core/utils/hooks";
 export class UnimsgChannelListController extends ListController {
     setup() {
         super.setup(...arguments);
-        this.store = useState(useService("mail.store"));
+        this.store = proxy(useService("mail.store"));
     }
 
     async openRecord(record) {
