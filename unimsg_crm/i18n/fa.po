@@ -1,0 +1,97 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* unimsg_crm
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 13:53+0000\n"
+"PO-Revision-Date: 2026-12-16 13:53+0000\n"
+"Last-Translator: \n"
+"Language-Team: Persian\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: unimsg_crm
+#: model:ir.module.module,description:base.module_unimsg_crm
+msgid ""
+"# Unimsg CRM\n"
+"\n"
+"Continue unimsg conversations directly from CRM leads.\n"
+"\n"
+"Auto-installs with `unimsg` and `crm`.\n"
+"\n"
+"- A *Unimsg* smart button on the lead opens the conversations of its customer.\n"
+"- Leads created from a unimsg conversation get the *Unimsg* source, the\n"
+"  *Messaging* medium and the unimsg account as UTM reference.\n"
+"- The *Create Lead* conversation action is offered on unimsg conversations when\n"
+"  `crm_livechat` (which provides the action and the `/lead` command) is installed.\n"
+msgstr ""
+"# Unimsg CRM\n"
+"\n"
+"ادامهٔ گفت‌وگوهای unimsg مستقیم از سرنخ‌های CRM.\n"
+"\n"
+"همراه با `unimsg` و `crm` به‌طور خودکار نصب می‌شود.\n"
+"\n"
+"- دکمهٔ هوشمند *Unimsg* روی سرنخ، گفت‌وگوهای مشتری آن را باز می‌کند.\n"
+"- سرنخ‌هایی که از یک گفت‌وگوی unimsg ایجاد شوند، منبع *Unimsg*، رسانهٔ\n"
+"  *Messaging* و حساب unimsg را به‌عنوان مرجع UTM می‌گیرند.\n"
+"- اقدام گفت‌وگوی *Create Lead* در گفت‌وگوهای unimsg ارائه می‌شود، به شرطی که\n"
+"  `crm_livechat` (که اقدام و فرمان `/lead` را فراهم می‌کند) نصب شده باشد.\n"
+
+#. module: unimsg_crm
+#: model:ir.model.fields,field_description:unimsg_crm.field_crm_lead__unimsg_channel_count
+msgid "# Unimsg Chats"
+msgstr "تعداد گفت‌وگوهای Unimsg"
+
+#. module: unimsg_crm
+#: model_terms:ir.ui.view,arch_db:unimsg_crm.crm_lead_view_form
+msgid "<span class=\"o_stat_text\">Unimsg</span>"
+msgstr "<span class=\"o_stat_text\">Unimsg</span>"
+
+#. module: unimsg_crm
+#: model:ir.module.module,summary:base.module_unimsg_crm
+msgid "Continue unimsg conversations directly from CRM leads."
+msgstr "ادامهٔ گفت‌وگوهای unimsg مستقیم از سرنخ‌های CRM."
+
+#. module: unimsg_crm
+#: model:ir.model,website_form_label:unimsg_crm.model_crm_lead
+msgid "Create an Opportunity"
+msgstr "ایجاد فرصت"
+
+#. module: unimsg_crm
+#: model:ir.model,name:unimsg_crm.model_discuss_channel
+msgid "Discussion Channel"
+msgstr "کانال گفتگو"
+
+#. module: unimsg_crm
+#: model:ir.model.fields,field_description:unimsg_crm.field_crm_lead__display_name
+#: model:ir.model.fields,field_description:unimsg_crm.field_discuss_channel__display_name
+msgid "Display Name"
+msgstr "نام نمایشی"
+
+#. module: unimsg_crm
+#: model:ir.model.fields,field_description:unimsg_crm.field_crm_lead__id
+#: model:ir.model.fields,field_description:unimsg_crm.field_discuss_channel__id
+msgid "ID"
+msgstr "شناسه"
+
+#. module: unimsg_crm
+#: model:ir.model,name:unimsg_crm.model_crm_lead
+msgid "Lead"
+msgstr "سرنخ"
+
+#. module: unimsg_crm
+#: model:ir.module.module,shortdesc:base.module_unimsg_crm
+msgid "Unimsg CRM"
+msgstr "CRM Unimsg"
+
+#. module: unimsg_crm
+#. odoo-python
+#: code:addons/unimsg_crm/models/crm_lead.py:0
+msgid "Unimsg Chats"
+msgstr "گفت‌وگوهای Unimsg"
