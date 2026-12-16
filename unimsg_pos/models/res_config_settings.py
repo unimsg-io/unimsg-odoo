@@ -28,16 +28,22 @@ class ResConfigSettings(models.TransientModel):
                     raise ValidationError(
                         _("The receipt template must have an Image header type.")
                     )
-                if not template.phone_field:
+                if not (template.phone_field or template.use_default_recipient):
                     raise ValidationError(
-                        _("The receipt template must have a phone field.")
+                        _(
+                            "The receipt template must use the default recipient "
+                            "or have a phone field."
+                        )
                     )
 
     @api.constrains("pos_unimsg_invoice_template_id")
     def _check_unimsg_invoice_template(self):
         for record in self:
             template = record.pos_unimsg_invoice_template_id
-            if template and not template.phone_field:
+            if template and not (template.phone_field or template.use_default_recipient):
                 raise ValidationError(
-                    _("The invoice template must have a phone field.")
+                    _(
+                        "The invoice template must use the default recipient "
+                        "or have a phone field."
+                    )
                 )

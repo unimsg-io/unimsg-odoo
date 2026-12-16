@@ -13,8 +13,7 @@
         <field name="lang_code">en</field>
         <field name="template_type">utility</field>
         <field name="header_type">image</field>
-        <field name="header_attachment_ids" eval="[(4, ref('unimsg_pos.unimsg_template_pos_attach'))]"/>
-        <field name="phone_field">partner_id.phone</field>
+        <field name="header_attachment_id" ref="unimsg_pos.unimsg_template_pos_attach"/>
         <field name="model_id" ref="point_of_sale.model_pos_order"/>
         <field name="body">Dear {{1}}, here is the receipt for your order {{2}} from {{3}}. Thank you for shopping with us.</field>
         <field name="variable_ids" eval="[
@@ -29,7 +28,6 @@
         <field name="template_name">pos_marketing</field>
         <field name="lang_code">en</field>
         <field name="template_type">marketing</field>
-        <field name="phone_field">mobile</field>
         <field name="model_id" ref="point_of_sale.model_pos_order"/>
         <field name="body">Dear customer, we have a special offer only for you: {{1}}. Thank you for choosing {{2}}.</field>
         <field name="variable_ids" eval="[

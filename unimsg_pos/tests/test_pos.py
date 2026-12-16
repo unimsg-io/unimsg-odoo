@@ -23,7 +23,6 @@ class TestUnimsgPos(UnimsgCommon):
             template_name="pos_rcpt",
             template_type="utility",
             header_type="image",
-            phone_field="partner_id.phone",
         )
         self.marketing_tmpl = self._make_pos_template(
             template_name="pos_mkt", template_type="marketing"
@@ -37,21 +36,25 @@ class TestUnimsgPos(UnimsgCommon):
         )
 
     def _make_pos_template(self, **kwargs):
-        vals = {"model_id": self.pos_model, "phone_field": "mobile"}
+        vals = {
+            "model_id": self.pos_model,
+            "phone_field": False,
+            "use_default_recipient": True,
+        }
         vals.update(kwargs)
         if vals.get("header_type") == "image":
-            vals["header_attachment_ids"] = [
-                (
-                    0,
-                    0,
+            vals["header_attachment_id"] = (
+                self.env["ir.attachment"]
+                .create(
                     {
                         "name": "r.png",
                         "raw": self.png,
                         "mimetype": "image/png",
                         "res_model": "unimsg.template",
-                    },
+                    }
                 )
-            ]
+                .id
+            )
         return self._make_template(**vals)
 
     def _make_order(self):
@@ -115,7 +118,8 @@ class TestUnimsgPos(UnimsgCommon):
         invoice_ok = self._make_template(
             template_name="inv_phone",
             model_id=self.move_model,
-            phone_field="partner_id.phone",
+            phone_field=False,
+            use_default_recipient=True,
         )
         settings = self.env["res.config.settings"].new(
             {"pos_config_id": False, "pos_unimsg_invoice_template_id": invoice_ok.id}
@@ -124,7 +128,7 @@ class TestUnimsgPos(UnimsgCommon):
         settings._check_unimsg_invoice_template()
         # an invoice template without phone field: must raise (the column is
         # required in DB, so use an unsaved record)
-        invoice_bad = Template.new({"phone_field": False})
+        invoice_bad = Template.new({"phone_field": False, "use_default_recipient": False})
         settings = self.env["res.config.settings"].new(
             {
                 "pos_config_id": False,
@@ -153,6 +157,31 @@ class TestUnimsgPos(UnimsgCommon):
             [("name", "=", f"Receipt-{order.name}.jpg")]
         )
         self.assertEqual(len(attachment), 1)
+
+    def test_send_receipt_explicit_template_skips_invoice(self):
+        order = self._make_order()
+        order.to_invoice = True
+        other = self._make_pos_template(
+            template_name="pos_rcpt2", template_type="utility", header_type="image"
+        )
+        self.config.unimsg_enabled = False
+        with (
+            patch.object(
+                type(order), "order_receipt_generate_image", return_value=self.png
+            ),
+            self.mockUnimsgGateway(),
+        ):
+            order.action_sent_receipt_on_unimsg("+32456998877", template=other)
+        self.assertEqual(
+            len(self.env["unimsg.message"].search([("template_id", "=", other.id)])),
+            1,
+        )
+
+    def test_receipt_template_getter(self):
+        order = self._make_order()
+        self.assertEqual(order._get_unimsg_receipt_template(), self.receipt_tmpl)
+        self.config.unimsg_enabled = False
+        self.assertFalse(order._get_unimsg_receipt_template())
 
     def test_send_receipt_noop(self):
         order = self._make_order()

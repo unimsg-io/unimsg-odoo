@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 23:51+0000\n"
+"POT-Creation-Date: 2026-12-16 13:53+0000\n"
 "PO-Revision-Date: 2026-12-15 23:51+0000\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
@@ -17,9 +17,52 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #. module: unimsg_pos
+#: model:ir.module.module,description:base.module_unimsg_pos
+msgid ""
+"# Unimsg - Point of Sale\n"
+"\n"
+"Bridge between `unimsg` and `point_of_sale`.\n"
+"\n"
+"- POS settings: enable unimsg, receipt template (image header + phone "
+"field),\n"
+"  optional invoice template (must have a phone field).\n"
+"- Receipt screen: a button sends the receipt image to the typed phone "
+"number;\n"
+"  invoiced orders also queue the invoice template by cron.\n"
+"- POS order form: button to send a marketing template to the order's "
+"mobile.\n"
+"\n"
+"## Follow-up\n"
+"Decision D15 (send the receipt image as a separate media message on "
+"platforms\n"
+"that degrade template media headers) is **not implemented**: core exposes "
+"only\n"
+"the `degraded` flag on the message after sending, not a hook to react to "
+"it.\n"
+msgstr ""
+
+#. module: unimsg_pos
 #: model:ir.model,name:unimsg_pos.model_res_config_settings
 msgid "Config Settings"
 msgstr "Paramètres de configuration"
+
+#. module: unimsg_pos
+#: model:ir.model.fields,field_description:unimsg_pos.field_pos_config__display_name
+#: model:ir.model.fields,field_description:unimsg_pos.field_pos_order__display_name
+#: model:ir.model.fields,field_description:unimsg_pos.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:unimsg_pos.field_unimsg_composer__display_name
+#: model:ir.model.fields,field_description:unimsg_pos.field_unimsg_template__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: unimsg_pos
+#: model:ir.model.fields,field_description:unimsg_pos.field_pos_config__id
+#: model:ir.model.fields,field_description:unimsg_pos.field_pos_order__id
+#: model:ir.model.fields,field_description:unimsg_pos.field_res_config_settings__id
+#: model:ir.model.fields,field_description:unimsg_pos.field_unimsg_composer__id
+#: model:ir.model.fields,field_description:unimsg_pos.field_unimsg_template__id
+msgid "ID"
+msgstr ""
 
 #. module: unimsg_pos
 #: model:ir.model.fields,field_description:unimsg_pos.field_pos_config__unimsg_invoice_template_id
@@ -34,14 +77,19 @@ msgstr "Configuration du point de vente"
 
 #. module: unimsg_pos
 #: model:ir.model,name:unimsg_pos.model_pos_order
-msgid "Point of Sale Orders"
-msgstr "Commandes du point de vente"
+msgid "Point of Sale Order"
+msgstr ""
 
 #. module: unimsg_pos
 #: model:ir.model.fields,field_description:unimsg_pos.field_pos_config__unimsg_receipt_template_id
 #: model:ir.model.fields,field_description:unimsg_pos.field_res_config_settings__pos_unimsg_receipt_template_id
 msgid "Receipt template"
 msgstr "Modèle de reçu"
+
+#. module: unimsg_pos
+#: model:ir.module.module,summary:base.module_unimsg_pos
+msgid "Send Point of Sale receipts and invoices through unimsg"
+msgstr ""
 
 #. module: unimsg_pos
 #. odoo-python
@@ -62,14 +110,9 @@ msgstr "Envoyer des reçus via unimsg"
 #. module: unimsg_pos
 #. odoo-python
 #: code:addons/unimsg_pos/models/res_config_settings.py:0
-msgid "The invoice template must have a phone field."
-msgstr "Le modèle de facture doit avoir un champ téléphone."
-
-#. module: unimsg_pos
-#. odoo-python
-#: code:addons/unimsg_pos/models/res_config_settings.py:0
-msgid "The receipt template must have a phone field."
-msgstr "Le modèle de reçu doit avoir un champ téléphone."
+msgid ""
+"The invoice template must use the default recipient or have a phone field."
+msgstr ""
 
 #. module: unimsg_pos
 #. odoo-python
@@ -78,9 +121,21 @@ msgid "The receipt template must have an Image header type."
 msgstr "Le modèle de reçu doit avoir un type d’en-tête Image."
 
 #. module: unimsg_pos
+#. odoo-python
+#: code:addons/unimsg_pos/models/res_config_settings.py:0
+msgid ""
+"The receipt template must use the default recipient or have a phone field."
+msgstr ""
+
+#. module: unimsg_pos
 #: model_terms:ir.ui.view,arch_db:unimsg_pos.unimsg_pos_order_form
 msgid "Unimsg"
 msgstr "Unimsg"
+
+#. module: unimsg_pos
+#: model:ir.module.module,shortdesc:base.module_unimsg_pos
+msgid "Unimsg - Point of Sale"
+msgstr ""
 
 #. module: unimsg_pos
 #: model:ir.model.fields,field_description:unimsg_pos.field_pos_config__unimsg_enabled
@@ -98,3 +153,12 @@ msgstr "Modèle Unimsg"
 #: code:addons/unimsg_pos/models/unimsg_composer.py:0
 msgid "Unimsg messages triggered successfully!"
 msgstr "Messages Unimsg déclenchés avec succès !"
+
+#~ msgid "Point of Sale Orders"
+#~ msgstr "Commandes du point de vente"
+
+#~ msgid "The invoice template must have a phone field."
+#~ msgstr "Le modèle de facture doit avoir un champ téléphone."
+
+#~ msgid "The receipt template must have a phone field."
+#~ msgstr "Le modèle de reçu doit avoir un champ téléphone."
