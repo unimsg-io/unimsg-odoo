@@ -3753,3 +3753,15 @@ msgid ""
 msgstr ""
 "<i class=\"oi fs-5\" data-icon=\"format_list_bulleted\" role=\"img\" aria-"
 "hidden=\"true\"/> مشاهدهٔ همهٔ گزینه‌ها"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_message.py:0
+msgid "The media retry is reserved to the webhook."
+msgstr "تلاش دوباره برای دریافت رسانه فقط در اختیار وب‌هوک است."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_message.py:0
+msgid "You can only link your own messages."
+msgstr "فقط می‌توانید پیام‌های خودتان را پیوند دهید."
