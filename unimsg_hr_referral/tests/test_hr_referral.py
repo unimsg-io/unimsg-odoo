@@ -14,7 +14,9 @@ class TestUnimsgHrReferral(UnimsgCommon):
         demo = self.env.ref("unimsg_hr_referral.unimsg_template_referral_sharing")
         self.assertEqual(demo.template_type, "marketing")
         self.assertEqual(demo.status, "draft")
-        self.assertEqual(demo.phone_field, "recipient")
+        self.assertFalse(demo.phone_field)
+        self.assertTrue(demo.use_default_recipient)
+        self.assertEqual(wizard._phone_get_number_fields(), ["recipient"])
 
     def test_open_composer_and_send(self):
         job = self.env["hr.job"].create({"name": "Unimsg Dev"})
@@ -23,7 +25,8 @@ class TestUnimsgHrReferral(UnimsgCommon):
         self.assertEqual(action["context"]["active_model"], "hr.referral.link.to.share")
         template = self._make_template(
             model_id=self.env["ir.model"]._get_id("hr.referral.link.to.share"),
-            phone_field="recipient",
+            phone_field=False,
+            use_default_recipient=True,
             body="Join {{1}}",
             variable_ids=[
                 (

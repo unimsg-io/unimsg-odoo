@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 23:51+0000\n"
+"POT-Creation-Date: 2026-12-16 13:53+0000\n"
 "PO-Revision-Date: 2026-12-15 23:51+0000\n"
 "Last-Translator: \n"
 "Language-Team: Vietnamese\n"
@@ -19,9 +19,26 @@ msgstr ""
 #. module: unimsg_hr_referral
 #: model_terms:ir.ui.view,arch_db:unimsg_hr_referral.unimsg_hr_job_employee_referral_kanban
 msgid ""
-"<i class=\"fa fa-2x fa-comments-o\" role=\"img\" aria-label=\"Send by Unimsg\"/>\n"
-"                    <br/>\n"
-"                    <span title=\"Send by Unimsg\">Send Unimsg</span>"
+"<i class=\"oi oi-lg oi-fw me-2 text-center\" data-icon=\"forum\" "
+"role=\"img\" aria-label=\"Send by Unimsg\"/>\n"
+"                        Send by Unimsg"
+msgstr ""
+
+#. module: unimsg_hr_referral
+#: model:ir.module.module,description:base.module_unimsg_hr_referral
+msgid "Adds a Send Unimsg button to the referral job kanban."
+msgstr ""
+
+#. module: unimsg_hr_referral
+#: model:ir.model.fields,field_description:unimsg_hr_referral.field_hr_job__display_name
+#: model:ir.model.fields,field_description:unimsg_hr_referral.field_hr_referral_link_to_share__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: unimsg_hr_referral
+#: model:ir.model.fields,field_description:unimsg_hr_referral.field_hr_job__id
+#: model:ir.model.fields,field_description:unimsg_hr_referral.field_hr_referral_link_to_share__id
+msgid "ID"
 msgstr ""
 
 #. module: unimsg_hr_referral
@@ -58,8 +75,11 @@ msgid "Share Job By Unimsg"
 msgstr ""
 
 #. module: unimsg_hr_referral
-#: model_terms:ir.ui.view,arch_db:unimsg_hr_referral.unimsg_hr_job_employee_referral_kanban
-msgid ""
-"<i class=\"oi oi-lg oi-fw me-2 text-center\" data-icon=\"forum\" role=\"img\" aria-label=\"Send by Unimsg\"/>\n"
-"                        Send by Unimsg"
+#: model:ir.module.module,summary:base.module_unimsg_hr_referral
+msgid "Share job positions with friends through unimsg"
+msgstr ""
+
+#. module: unimsg_hr_referral
+#: model:ir.module.module,shortdesc:base.module_unimsg_hr_referral
+msgid "Unimsg - Employee Referral"
 msgstr ""
