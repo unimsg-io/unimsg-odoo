@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 16:38+0000\n"
-"PO-Revision-Date: 2026-12-15 16:38+0000\n"
+"POT-Creation-Date: 2026-12-15 23:49+0000\n"
+"PO-Revision-Date: 2026-12-15 23:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: Arabic\n"
 "Language: ar\n"
@@ -27,6 +27,15 @@ msgstr "تم إنشاء %(create_count)s وتحديث %(update_count)s"
 #: code:addons/unimsg/models/unimsg_template.py:0
 msgid "%(original_name)s (copy)"
 msgstr "%(original_name)s (نسخة)"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid ""
+"%(platform)s cannot carry a media header: it is sent as a separate message "
+"after the text."
+msgstr ""
+"لا تدعم %(platform)s ترويسة الوسائط: يُرسل الملف في رسالة منفصلة بعد النص."
 
 #. module: unimsg
 #. odoo-python
@@ -1037,6 +1046,19 @@ msgid "Footer Message"
 msgstr "رسالة التذييل"
 
 #. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/core/common/message_patch.xml:0
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__forwarded
+msgid "Forwarded"
+msgstr "محوَّلة"
+
+#. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/core/common/message_patch.xml:0
+msgid "Forwarded message"
+msgstr "رسالة محوَّلة"
+
+#. module: unimsg
 #: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template_variable__field_type__free_text
 msgid "Free Text"
 msgstr "نص حر"
@@ -1248,6 +1270,11 @@ msgid "Header Type"
 msgstr "نوع الترويسة"
 
 #. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__header_warning
+msgid "Header Warning"
+msgstr "تحذير الترويسة"
+
+#. module: unimsg
 #. odoo-python
 #: code:addons/unimsg/models/unimsg_template.py:0
 msgid "Header document is required"
@@ -1363,6 +1390,15 @@ msgstr "في قائمة الانتظار"
 #: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__message_type__inbound
 msgid "Inbound"
 msgstr "واردة"
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_unimsg_message__media_retry_json
+msgid ""
+"Inbound media that could not be downloaded yet (media id, type, name, "
+"caption). Retried by a cron."
+msgstr ""
+"وسائط واردة لم يتم تنزيلها بعد (المعرّف، النوع، الاسم، التعليق). تُعاد "
+"المحاولة بواسطة إجراء مجدول."
 
 #. module: unimsg
 #: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__id
@@ -1540,6 +1576,16 @@ msgid "Last Year"
 msgstr "العام الماضي"
 
 #. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_discuss_channel__unimsg_read_acked_uid
+msgid "Last customer message acknowledged to unimsg as read."
+msgstr "آخر رسالة من العميل تم إبلاغ unimsg بأنها مقروءة."
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_discuss_channel__unimsg_read_pending_uid
+msgid "Last customer message an agent read, not yet acknowledged."
+msgstr "آخر رسالة من العميل قرأها وكيل ولم يتم إبلاغها بعد."
+
+#. module: unimsg
 #: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__lv
 msgid "Latvian"
 msgstr "اللاتفية"
@@ -1661,6 +1707,26 @@ msgstr "يُسمح بزري URL كحد أقصى."
 #: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__failure_type__media
 msgid "Media Error"
 msgstr "خطأ في الوسائط"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__media_retry_after
+msgid "Media Retry After"
+msgstr "إعادة محاولة الوسائط بعد"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__media_retry_count
+msgid "Media Retry Count"
+msgstr "عدد محاولات الوسائط"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__media_retry_json
+msgid "Media Retry Json"
+msgstr "بيانات إعادة محاولة الوسائط"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_platform__template_media_header
+msgid "Media header in templates"
+msgstr "ترويسة الوسائط في القوالب"
 
 #. module: unimsg
 #: model_terms:ir.ui.view,arch_db:unimsg.discuss_channel_view_list_unimsg
@@ -1898,6 +1964,27 @@ msgstr "يُسمح بمرفق واحد فقط لكل رسالة"
 msgid "Only templates using media header types may have header documents"
 msgstr ""
 "فقط القوالب التي تستخدم ترويسات وسائط يمكن أن تحتوي على مستندات ترويسة"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_res_users__unimsg_auto_open_chat_window
+#: model:ir.model.fields,field_description:unimsg.field_res_users_settings__unimsg_auto_open_chat_window
+msgid "Open Unimsg Chats Automatically"
+msgstr "فتح محادثات Unimsg تلقائيًا"
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_res_users__unimsg_auto_open_chat_window
+msgid "Open a chat window when a customer writes on a unimsg channel."
+msgstr "افتح نافذة محادثة عندما يكتب عميل على قناة unimsg."
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_res_users_settings__unimsg_auto_open_chat_window
+msgid ""
+"Open a chat window when a customer writes on a unimsg channel. With several "
+"channels it can get noisy: switch it off to only get the counter and the "
+"notification."
+msgstr ""
+"افتح نافذة محادثة عندما يكتب عميل على قناة unimsg. مع عدة قنوات قد يصبح "
+"الأمر مزعجًا: عطّله لتحصل على العدّاد والإشعار فقط."
 
 #. module: unimsg
 #: model:ir.model.fields,field_description:unimsg.field_unimsg_contact_identity__opted_out
@@ -2682,9 +2769,25 @@ msgstr ""
 
 #. module: unimsg
 #. odoo-python
+#: code:addons/unimsg/tools/unimsg_api.py:0
+msgid "The answer of unimsg is larger than the %(limit)s MB allowed."
+msgstr "رد unimsg أكبر من %(limit)s ميغابايت المسموح بها."
+
+#. module: unimsg
+#. odoo-python
 #: code:addons/unimsg/models/unimsg_message.py:0
 msgid "The attachment is larger than the %(limit)s MB allowed."
 msgstr "حجم المرفق أكبر من الحد المسموح به وهو %(limit)s MB."
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_unimsg_platform__template_media_header
+msgid ""
+"The channel delivers the image/video/document header of a template together "
+"with its text. When off, the file is sent as a separate message right after "
+"the text."
+msgstr ""
+"تُسلّم القناة ترويسة الصورة/الفيديو/المستند للقالب مع نصه. عند التعطيل يُرسل"
+" الملف في رسالة منفصلة مباشرة بعد النص."
 
 #. module: unimsg
 #: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__failure_type__outdated_channel
@@ -2701,6 +2804,18 @@ msgstr "تعرض القناة تنسيق *غامق*/_مائل_."
 #: code:addons/unimsg/models/unimsg_account.py:0
 msgid "The channel was disconnected in unimsg."
 msgstr "تم فصل القناة في unimsg."
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_unimsg_message__forwarded
+msgid "The customer forwarded this message to the conversation."
+msgstr "أعاد العميل توجيه هذه الرسالة إلى المحادثة."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid ""
+"The header file is larger than the %(limit)s MB that %(platform)s accepts."
+msgstr "ملف الترويسة أكبر من %(limit)s ميغابايت التي يقبلها %(platform)s."
 
 #. module: unimsg
 #. odoo-python
@@ -2782,6 +2897,12 @@ msgstr "حالة هذه الرسالة غير معروفة حاليًا."
 #: code:addons/unimsg/wizard/unimsg_composer.py:0
 msgid "The template %(template)s does not belong to the account %(account)s."
 msgstr "القالب %(template)s لا ينتمي إلى الحساب %(account)s."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_message.py:0
+msgid "The template header file could not be sent."
+msgstr "تعذّر إرسال ملف ترويسة القالب."
 
 #. module: unimsg
 #. odoo-python
@@ -2916,6 +3037,12 @@ msgid "Ukrainian"
 msgstr "الأوكرانية"
 
 #. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_message.py:0
+msgid "Unexpected error: %s"
+msgstr "خطأ غير متوقع: %s"
+
+#. module: unimsg
 #. odoo-javascript
 #: code:addons/unimsg/static/src/chatter/web/chatter_patch.xml:0
 #: code:addons/unimsg/static/src/components/unimsg_button/unimsg_button.xml:0
@@ -2953,6 +3080,11 @@ msgid "Unimsg : Resend failed Messages"
 msgstr "Unimsg : إعادة إرسال الرسائل الفاشلة"
 
 #. module: unimsg
+#: model:ir.actions.server,name:unimsg.ir_cron_retry_media_ir_actions_server
+msgid "Unimsg : Retry Inbound Media"
+msgstr "Unimsg : إعادة محاولة الوسائط الواردة"
+
+#. module: unimsg
 #: model:ir.actions.server,name:unimsg.ir_actions_server_retry_webhook_events
 msgid "Unimsg : Retry Webhook Events"
 msgstr "Unimsg : إعادة محاولة أحداث Webhook"
@@ -2961,6 +3093,11 @@ msgstr "Unimsg : إعادة محاولة أحداث Webhook"
 #: model:ir.actions.server,name:unimsg.ir_cron_send_unimsg_queue_ir_actions_server
 msgid "Unimsg : Send In Queue Messages"
 msgstr "Unimsg : إرسال الرسائل في قائمة الانتظار"
+
+#. module: unimsg
+#: model:ir.actions.server,name:unimsg.ir_cron_send_read_receipts_ir_actions_server
+msgid "Unimsg : Send Read Receipts"
+msgstr "Unimsg : إرسال إيصالات القراءة"
 
 #. module: unimsg
 #: model:ir.model,name:unimsg.model_unimsg_account
@@ -3044,6 +3181,16 @@ msgid "Unimsg Platform"
 msgstr "منصة Unimsg"
 
 #. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_discuss_channel__unimsg_read_acked_uid
+msgid "Unimsg Read Acked Uid"
+msgstr "معرّف آخر رسالة مقروءة تم إبلاغها"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_discuss_channel__unimsg_read_pending_uid
+msgid "Unimsg Read Pending Uid"
+msgstr "معرّف الرسالة المقروءة بانتظار الإبلاغ"
+
+#. module: unimsg
 #: model:ir.actions.act_window,name:unimsg.unimsg_template_action
 #: model:ir.model,name:unimsg.model_unimsg_template
 #: model:ir.model.fields,field_description:unimsg.field_ir_actions_server__unimsg_template_id
@@ -3067,6 +3214,16 @@ msgstr "معرّف قالب Unimsg"
 #: model:ir.model,name:unimsg.model_unimsg_template_variable
 msgid "Unimsg Template Variable"
 msgstr "متغير قالب Unimsg"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_discuss_channel__unimsg_typing_at
+msgid "Unimsg Typing At"
+msgstr "وقت آخر مؤشر كتابة"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_discuss_channel__unimsg_typing_pending
+msgid "Unimsg Typing Pending"
+msgstr "مؤشر الكتابة قيد الانتظار"
 
 #. module: unimsg
 #: model:ir.model,name:unimsg.model_unimsg_webhook_event
@@ -3128,6 +3285,11 @@ msgstr ""
 "'إشعار': يتم إنشاؤه عن طريق النظام. على سبيل المثال: رسائل التتبع\n"
 "'auto_comment': يتم إنشاؤه عن طريق آلية الإشعارات التلقائية. على سبيل المثال: الإقرار\n"
 "'user_notification': يتم إنشاؤها لمستلم محدد "
+
+#. module: unimsg
+#: model:ir.model,name:unimsg.model_res_users
+msgid "User"
+msgstr "المستخدم"
 
 #. module: unimsg
 #: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template_variable__field_type__user_mobile
@@ -3317,6 +3479,11 @@ msgid ""
 "%(count)d."
 msgstr ""
 "عند استخدام ترويسة \"موقع\"، يجب أن يكون هناك 4 متغيرات موقع وليس %(count)d."
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_unimsg_template__header_warning
+msgid "Why the media header may not reach the customer on this channel."
+msgstr "سبب احتمال عدم وصول ترويسة الوسائط إلى العميل على هذه القناة."
 
 #. module: unimsg
 #: model:ir.model.fields,field_description:unimsg.field_unimsg_account__window_hours

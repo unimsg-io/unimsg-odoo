@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 16:38+0000\n"
-"PO-Revision-Date: 2026-12-15 16:38+0000\n"
+"POT-Creation-Date: 2026-12-15 23:49+0000\n"
+"PO-Revision-Date: 2026-12-15 23:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
 "Language: fr\n"
@@ -27,6 +27,16 @@ msgstr "%(create_count)s créés, %(update_count)s mis à jour"
 #: code:addons/unimsg/models/unimsg_template.py:0
 msgid "%(original_name)s (copy)"
 msgstr "%(original_name)s (copie)"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid ""
+"%(platform)s cannot carry a media header: it is sent as a separate message "
+"after the text."
+msgstr ""
+"%(platform)s ne peut pas porter d’en-tête multimédia : le fichier est envoyé"
+" dans un message séparé après le texte."
 
 #. module: unimsg
 #. odoo-python
@@ -1053,6 +1063,19 @@ msgid "Footer Message"
 msgstr "Message de pied de page"
 
 #. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/core/common/message_patch.xml:0
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__forwarded
+msgid "Forwarded"
+msgstr "Transféré"
+
+#. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/core/common/message_patch.xml:0
+msgid "Forwarded message"
+msgstr "Message transféré"
+
+#. module: unimsg
 #: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template_variable__field_type__free_text
 msgid "Free Text"
 msgstr "Texte libre"
@@ -1267,6 +1290,11 @@ msgid "Header Type"
 msgstr "Type d’en-tête"
 
 #. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__header_warning
+msgid "Header Warning"
+msgstr "Avertissement d’en-tête"
+
+#. module: unimsg
 #. odoo-python
 #: code:addons/unimsg/models/unimsg_template.py:0
 msgid "Header document is required"
@@ -1384,6 +1412,15 @@ msgstr "Dans la file d'attente"
 #: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__message_type__inbound
 msgid "Inbound"
 msgstr "Entrant"
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_unimsg_message__media_retry_json
+msgid ""
+"Inbound media that could not be downloaded yet (media id, type, name, "
+"caption). Retried by a cron."
+msgstr ""
+"Média entrant qui n’a pas encore pu être téléchargé (identifiant, type, nom,"
+" légende). Une tâche planifiée réessaie."
 
 #. module: unimsg
 #: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__id
@@ -1561,6 +1598,16 @@ msgid "Last Year"
 msgstr "L'année dernière "
 
 #. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_discuss_channel__unimsg_read_acked_uid
+msgid "Last customer message acknowledged to unimsg as read."
+msgstr "Dernier message client confirmé comme lu auprès d’unimsg."
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_discuss_channel__unimsg_read_pending_uid
+msgid "Last customer message an agent read, not yet acknowledged."
+msgstr "Dernier message client lu par un agent, pas encore confirmé."
+
+#. module: unimsg
 #: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__lv
 msgid "Latvian"
 msgstr "Letton"
@@ -1685,6 +1732,26 @@ msgstr "2 boutons URL maximum autorisés."
 #: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__failure_type__media
 msgid "Media Error"
 msgstr "Erreur de média"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__media_retry_after
+msgid "Media Retry After"
+msgstr "Nouvel essai du média après"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__media_retry_count
+msgid "Media Retry Count"
+msgstr "Nombre d’essais du média"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_message__media_retry_json
+msgid "Media Retry Json"
+msgstr "Données du nouvel essai du média"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_platform__template_media_header
+msgid "Media header in templates"
+msgstr "En-tête multimédia dans les modèles"
 
 #. module: unimsg
 #: model_terms:ir.ui.view,arch_db:unimsg.discuss_channel_view_list_unimsg
@@ -1923,6 +1990,29 @@ msgid "Only templates using media header types may have header documents"
 msgstr ""
 "Seuls les modèles utilisant des types d’en-tête média peuvent avoir des "
 "documents d’en-tête"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_res_users__unimsg_auto_open_chat_window
+#: model:ir.model.fields,field_description:unimsg.field_res_users_settings__unimsg_auto_open_chat_window
+msgid "Open Unimsg Chats Automatically"
+msgstr "Ouvrir automatiquement les discussions Unimsg"
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_res_users__unimsg_auto_open_chat_window
+msgid "Open a chat window when a customer writes on a unimsg channel."
+msgstr ""
+"Ouvre une fenêtre de discussion quand un client écrit sur un canal unimsg."
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_res_users_settings__unimsg_auto_open_chat_window
+msgid ""
+"Open a chat window when a customer writes on a unimsg channel. With several "
+"channels it can get noisy: switch it off to only get the counter and the "
+"notification."
+msgstr ""
+"Ouvre une fenêtre de discussion quand un client écrit sur un canal unimsg. "
+"Avec plusieurs canaux, cela peut devenir bruyant : désactivez-le pour ne "
+"recevoir que le compteur et la notification."
 
 #. module: unimsg
 #: model:ir.model.fields,field_description:unimsg.field_unimsg_contact_identity__opted_out
@@ -2711,9 +2801,26 @@ msgstr ""
 
 #. module: unimsg
 #. odoo-python
+#: code:addons/unimsg/tools/unimsg_api.py:0
+msgid "The answer of unimsg is larger than the %(limit)s MB allowed."
+msgstr "La réponse d’unimsg dépasse les %(limit)s Mo autorisés."
+
+#. module: unimsg
+#. odoo-python
 #: code:addons/unimsg/models/unimsg_message.py:0
 msgid "The attachment is larger than the %(limit)s MB allowed."
 msgstr "La pièce jointe dépasse la taille autorisée de %(limit)s Mo."
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_unimsg_platform__template_media_header
+msgid ""
+"The channel delivers the image/video/document header of a template together "
+"with its text. When off, the file is sent as a separate message right after "
+"the text."
+msgstr ""
+"Le canal livre l’en-tête image/vidéo/document d’un modèle avec son texte. "
+"Désactivé, le fichier est envoyé dans un message séparé juste après le "
+"texte."
 
 #. module: unimsg
 #: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__failure_type__outdated_channel
@@ -2730,6 +2837,19 @@ msgstr "Le canal interprète le balisage *gras*/_italique_."
 #: code:addons/unimsg/models/unimsg_account.py:0
 msgid "The channel was disconnected in unimsg."
 msgstr "Le canal a été déconnecté dans unimsg."
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_unimsg_message__forwarded
+msgid "The customer forwarded this message to the conversation."
+msgstr "Le client a transféré ce message dans la conversation."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid ""
+"The header file is larger than the %(limit)s MB that %(platform)s accepts."
+msgstr ""
+"Le fichier d’en-tête dépasse les %(limit)s Mo acceptés par %(platform)s."
 
 #. module: unimsg
 #. odoo-python
@@ -2811,6 +2931,12 @@ msgstr "Le statut de ce message est actuellement inconnu."
 #: code:addons/unimsg/wizard/unimsg_composer.py:0
 msgid "The template %(template)s does not belong to the account %(account)s."
 msgstr "Le modèle %(template)s n’appartient pas au compte %(account)s."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_message.py:0
+msgid "The template header file could not be sent."
+msgstr "Le fichier d’en-tête du modèle n’a pas pu être envoyé."
 
 #. module: unimsg
 #. odoo-python
@@ -2951,6 +3077,12 @@ msgid "Ukrainian"
 msgstr "Ukrainien"
 
 #. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_message.py:0
+msgid "Unexpected error: %s"
+msgstr "Erreur inattendue : %s"
+
+#. module: unimsg
 #. odoo-javascript
 #: code:addons/unimsg/static/src/chatter/web/chatter_patch.xml:0
 #: code:addons/unimsg/static/src/components/unimsg_button/unimsg_button.xml:0
@@ -2988,6 +3120,11 @@ msgid "Unimsg : Resend failed Messages"
 msgstr "Unimsg : renvoyer les messages en échec"
 
 #. module: unimsg
+#: model:ir.actions.server,name:unimsg.ir_cron_retry_media_ir_actions_server
+msgid "Unimsg : Retry Inbound Media"
+msgstr "Unimsg : Réessayer les médias entrants"
+
+#. module: unimsg
 #: model:ir.actions.server,name:unimsg.ir_actions_server_retry_webhook_events
 msgid "Unimsg : Retry Webhook Events"
 msgstr "Unimsg : réessayer les événements webhook"
@@ -2996,6 +3133,11 @@ msgstr "Unimsg : réessayer les événements webhook"
 #: model:ir.actions.server,name:unimsg.ir_cron_send_unimsg_queue_ir_actions_server
 msgid "Unimsg : Send In Queue Messages"
 msgstr "Unimsg : envoyer les messages en file d’attente"
+
+#. module: unimsg
+#: model:ir.actions.server,name:unimsg.ir_cron_send_read_receipts_ir_actions_server
+msgid "Unimsg : Send Read Receipts"
+msgstr "Unimsg : Envoyer les accusés de lecture"
 
 #. module: unimsg
 #: model:ir.model,name:unimsg.model_unimsg_account
@@ -3079,6 +3221,16 @@ msgid "Unimsg Platform"
 msgstr "Plateforme Unimsg"
 
 #. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_discuss_channel__unimsg_read_acked_uid
+msgid "Unimsg Read Acked Uid"
+msgstr "Identifiant du dernier message lu confirmé"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_discuss_channel__unimsg_read_pending_uid
+msgid "Unimsg Read Pending Uid"
+msgstr "Identifiant du message lu en attente de confirmation"
+
+#. module: unimsg
 #: model:ir.actions.act_window,name:unimsg.unimsg_template_action
 #: model:ir.model,name:unimsg.model_unimsg_template
 #: model:ir.model.fields,field_description:unimsg.field_ir_actions_server__unimsg_template_id
@@ -3102,6 +3254,16 @@ msgstr "ID du modèle Unimsg"
 #: model:ir.model,name:unimsg.model_unimsg_template_variable
 msgid "Unimsg Template Variable"
 msgstr "Variable de modèle Unimsg"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_discuss_channel__unimsg_typing_at
+msgid "Unimsg Typing At"
+msgstr "Dernière indication d’écriture"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_discuss_channel__unimsg_typing_pending
+msgid "Unimsg Typing Pending"
+msgstr "Indication d’écriture en attente"
 
 #. module: unimsg
 #: model:ir.model,name:unimsg.model_unimsg_webhook_event
@@ -3163,6 +3325,11 @@ msgstr ""
 "'notification' : généré par un système, par exemple des messages de suivi\n"
 "'auto_comment' : généré par un mécanisme de notification automatisé, par exemple un accusé de réception\n"
 "'user_notification' : généré pour un destinataire spécifique"
+
+#. module: unimsg
+#: model:ir.model,name:unimsg.model_res_users
+msgid "User"
+msgstr "Utilisateur"
 
 #. module: unimsg
 #: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template_variable__field_type__user_mobile
@@ -3354,6 +3521,13 @@ msgid ""
 msgstr ""
 "Avec un en-tête « location », il doit y avoir 4 variables de localisation et"
 " non %(count)d."
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_unimsg_template__header_warning
+msgid "Why the media header may not reach the customer on this channel."
+msgstr ""
+"Pourquoi l’en-tête multimédia risque de ne pas parvenir au client sur ce "
+"canal."
 
 #. module: unimsg
 #: model:ir.model.fields,field_description:unimsg.field_unimsg_account__window_hours
