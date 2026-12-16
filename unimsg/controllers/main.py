@@ -26,7 +26,12 @@ class UnimsgWebhook(http.Controller):
     """
 
     @http.route(
-        "/unimsg/webhook", methods=["GET"], type="http", auth="public", csrf=False
+        "/unimsg/webhook",
+        methods=["GET"],
+        type="http",
+        auth="public",
+        csrf=False,
+        readonly=True,
     )
     def webhook_verify(self, **kwargs):
         """Answer the ``hub.challenge`` handshake of the shared URL."""
@@ -38,6 +43,7 @@ class UnimsgWebhook(http.Controller):
         type="http",
         auth="public",
         csrf=False,
+        readonly=True,
     )
     def webhook_verify_account(self, key, **kwargs):
         """Answer the ``hub.challenge`` handshake of one account's URL."""

@@ -1,7 +1,6 @@
-from werkzeug.urls import url_join
-
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.tools.urls import urljoin as url_join
 
 
 class UnimsgTemplateVariable(models.Model):
@@ -12,9 +11,14 @@ class UnimsgTemplateVariable(models.Model):
     _order = "line_type desc, name, id"
 
     name = fields.Char(string="Placeholder", required=True)
-    button_id = fields.Many2one("unimsg.template.button", ondelete="cascade")
+    button_id = fields.Many2one(
+        "unimsg.template.button", ondelete="cascade", index="btree_not_null"
+    )
     template_id = fields.Many2one(
-        comodel_name="unimsg.template", required=True, ondelete="cascade"
+        comodel_name="unimsg.template",
+        required=True,
+        index=True,
+        ondelete="cascade",
     )
     model = fields.Char(string="Model Name", related="template_id.model")
 
@@ -31,7 +35,7 @@ class UnimsgTemplateVariable(models.Model):
     field_type = fields.Selection(
         [
             ("user_name", "User Name"),
-            ("user_mobile", "User Mobile"),
+            ("user_phone", "User Phone"),
             ("free_text", "Free Text"),
             ("portal_url", "Portal Link"),
             ("field", "Field of Model"),
@@ -130,14 +134,20 @@ class UnimsgTemplateVariable(models.Model):
                         "Dynamic button variable name must be the same as its respective button's name"
                     )
                 )
-            if (
-                variable.line_type in ("header", "body")
-                and not variable._extract_variable_index()
-            ):
+            if variable.line_type in (
+                "header",
+                "body",
+            ) and not variable.template_id._is_valid_variable(variable.name):
+                template = variable.template_id
                 raise ValidationError(
                     _(
-                        'Template variable should be in format {{number}}. Cannot parse "%(placeholder)s"',
+                        'Variable %(placeholder)s is incorrectly formatted. '
+                        'Variable type "%(type)s" expects format like %(expected)s.',
                         placeholder=variable.name,
+                        type=dict(template._fields["variable_type"].selection).get(
+                            template.variable_type
+                        ),
+                        expected=template._get_variable_format_example(),
                     )
                 )
 
@@ -177,7 +187,7 @@ class UnimsgTemplateVariable(models.Model):
         for variable in self:
             if variable.field_type == "user_name":
                 value = user.name
-            elif variable.field_type == "user_mobile":
+            elif variable.field_type == "user_phone":
                 value = user.phone
             elif variable.field_type == "field":
                 value = variable._find_value_from_field_chain(record)
@@ -198,10 +208,18 @@ class UnimsgTemplateVariable(models.Model):
         self.ensure_one()
         return record.sudo(False)._find_value_from_field_path(self.field_name)
 
-    def _extract_variable_index(self):
-        """Index located between the ``{{}}`` markers, None if unparsable."""
+    def _extract_variable_value(self):
+        """Name or index located between the ``{{}}`` markers.
+
+        Returns:
+            str | int | None: the name (named variables), the index (positional
+            ones) or None when a positional placeholder is not a number.
+        """
         self.ensure_one()
+        value = self.name.removeprefix("{{").removesuffix("}}")
+        if self.template_id.variable_type == "named":
+            return value
         try:
-            return int(self.name.lstrip("{{").rstrip("}}"))
+            return int(value)
         except ValueError:
             return None

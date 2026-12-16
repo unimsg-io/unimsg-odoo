@@ -14,11 +14,26 @@ class UnimsgComposer(models.TransientModel):
     _name = "unimsg.composer"
     _description = "Send Unimsg Wizard"
 
+    def _raise_no_template_error(self, res_model):
+        """Tell the user no approved template exists for ``res_model``."""
+        if self.env.user.has_group("unimsg.group_unimsg_admin"):
+            raise RedirectWarning(
+                _("No approved Unimsg Templates are available for this model."),
+                self.env.ref("unimsg.unimsg_template_action").id,
+                _("Configure Templates"),
+                {"search_default_model": res_model},
+            )
+        raise ValidationError(
+            _("No approved Unimsg Templates are available for this model.")
+        )
+
     @api.model
     def default_get(self, fields_list):
         result = super().default_get(fields_list)
         context = self.env.context
-        if context.get("active_model"):
+        if (
+            "template_id" in fields_list or "res_model" in fields_list
+        ) and context.get("active_model"):
             result["res_model"] = context["active_model"]
             template = self.env["unimsg.template"]._find_default_for_model(
                 result["res_model"], account=self._default_account()
@@ -26,16 +41,7 @@ class UnimsgComposer(models.TransientModel):
             if template and not result.get("template_id"):
                 result["template_id"] = template.id
             elif not template and not result.get("template_id"):
-                if self.env.user.has_group("unimsg.group_unimsg_admin"):
-                    raise RedirectWarning(
-                        _("No approved Unimsg Templates are available for this model."),
-                        self.env.ref("unimsg.unimsg_template_action").id,
-                        _("Configure Templates"),
-                        {"search_default_model": result["res_model"]},
-                    )
-                raise ValidationError(
-                    _("No approved Unimsg Templates are available for this model.")
-                )
+                self._raise_no_template_error(result["res_model"])
         if context.get("active_ids") or context.get("active_id"):
             result["res_ids"] = json.dumps(
                 context.get("active_ids") or [context.get("active_id")]
@@ -248,21 +254,29 @@ class UnimsgComposer(models.TransientModel):
     def _compute_number(self):
         """Number to contact: single mode editable, batch mode informative."""
         for composer in self:
+            template = composer.template_id
             records = self.env[composer.res_model].browse(composer._get_res_ids())
             numbers = []
+            use_default_recipient = template.use_default_recipient
+            recipients_info = (
+                records[:12]._phone_get_recipients_info()
+                if use_default_recipient
+                else {}
+            )
             for record in records[:12]:
-                if composer.template_id.phone_field:
+                if use_default_recipient:
+                    if number := recipients_info[record.id]["number"]:
+                        numbers.append(number)
+                elif template.phone_field:
                     try:
                         numbers.append(
-                            record._find_value_from_field_path(
-                                composer.template_id.phone_field
-                            )
+                            record._find_value_from_field_path(template.phone_field)
                         )
                     except UserError as err:
                         raise ValidationError(
                             _(
                                 "Template %(template_name)s holds a wrong configuration for 'phone field'\n%(error_msg)s",
-                                template_name=composer.template_id.name,
+                                template_name=template.name,
                                 error_msg=err.args[0],
                             )
                         ) from err
@@ -283,14 +297,22 @@ class UnimsgComposer(models.TransientModel):
     def _compute_invalid_phone_number_count(self):
         for composer in self:
             records = composer._get_active_records()
+            template = composer.template_id
             if composer.batch_mode:
-                count = sum(
-                    1
-                    for rec in records
-                    if not rec._unimsg_phone_format(
-                        fpath=composer.template_id.phone_field
-                    )
+                use_default_recipient = template.use_default_recipient
+                recipients_info = (
+                    records._phone_get_recipients_info() if use_default_recipient else {}
                 )
+                count = 0
+                for rec in records:
+                    if use_default_recipient:
+                        # already sanitized (E164)
+                        valid = recipients_info[rec.id]["sanitized"]
+                    elif template.phone_field:
+                        valid = rec._unimsg_phone_format(fpath=template.phone_field)
+                    else:
+                        valid = False
+                    count += not valid
             elif composer.phone:
                 count = 0 if records._unimsg_phone_format(number=composer.phone) else 1
             else:
@@ -377,9 +399,11 @@ class UnimsgComposer(models.TransientModel):
                         rec.header_text_1 = param.demo_value
             if variables:
                 count = 1
-                body_vars = variables.filtered(
-                    lambda v: v.line_type == "body" and v.field_type == "free_text"
-                ).sorted(key=lambda v: v._extract_variable_index())
+                body_vars = rec.template_id._sort_body_variables(
+                    variables.filtered(
+                        lambda v: v.line_type == "body" and v.field_type == "free_text"
+                    )
+                )
                 for param in body_vars:
                     if not rec._origin[f"free_text_{count}"]:
                         rec[f"free_text_{count}"] = param.demo_value
@@ -418,23 +442,44 @@ class UnimsgComposer(models.TransientModel):
         template = self.template_id
         if template.variable_ids:
             if (
-                "user_mobile" in template.variable_ids.mapped("field_type")
+                "user_phone" in template.variable_ids.mapped("field_type")
                 and not self.env.user.phone
             ):
                 raise ValidationError(
                     _(
-                        "User mobile number required in template but no value set on user profile."
+                        "User phone number required in template but no value set on user profile."
                     )
                 )
         free_text_json = self._get_text_free_json()
         message_vals_all = []
         raise_exception = not (self.batch_mode or force_create)
+        use_default_recipient = template.use_default_recipient
+        recipients_info = (
+            records._phone_get_recipients_info()
+            if use_default_recipient and self.batch_mode
+            else {}
+        )
         for rec in records:
-            if self.batch_mode:
-                formatted = rec._unimsg_phone_format(
-                    fpath=template.phone_field, raise_on_format_error=raise_exception
+            mobile_number = formatted = False
+            if self.batch_mode and use_default_recipient:
+                info = recipients_info[rec.id]
+                mobile_number = info["number"]
+                # sanitized (E164) to the channel format
+                formatted = (
+                    rec._unimsg_phone_format(
+                        number=info["sanitized"],
+                        raise_on_format_error=raise_exception,
+                    )
+                    if info["sanitized"]
+                    else False
                 )
-                mobile_number = rec.mapped(template.phone_field)[0]
+            elif self.batch_mode:
+                if template.phone_field:
+                    formatted = rec._unimsg_phone_format(
+                        fpath=template.phone_field,
+                        raise_on_format_error=raise_exception,
+                    )
+                    mobile_number = rec.mapped(template.phone_field)[0]
             else:
                 mobile_number = self.phone
                 formatted = rec._unimsg_phone_format(
@@ -518,15 +563,16 @@ class UnimsgComposer(models.TransientModel):
         text_vars = self.template_id.variable_ids.filtered(
             lambda v: v.field_type == "free_text"
         )
-        body_vars = text_vars.filtered(lambda v: v.line_type == "body").sorted(
-            key=lambda v: v._extract_variable_index()
+        body_vars = self.template_id._sort_body_variables(
+            text_vars.filtered(lambda v: v.line_type == "body")
         )
         for index, var in zip(range(1, self.number_of_free_text + 1), body_vars):
             typed = self[f"free_text_{index}"]
             if typed:
                 values[f"body-{var.name}"] = typed
-        if self.header_text_1 and text_vars.filtered(lambda v: v.line_type == "header"):
-            values["header-{{1}}"] = self.header_text_1
+        header_var = text_vars.filtered(lambda v: v.line_type == "header")[:1]
+        if self.header_text_1 and header_var:
+            values[f"header-{header_var.name}"] = self.header_text_1
         return self.template_id._get_formatted_body(variable_values=values)
 
     # ------------------------------------------------------------

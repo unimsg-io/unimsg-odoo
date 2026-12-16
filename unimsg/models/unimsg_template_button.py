@@ -1,7 +1,8 @@
-from urllib.parse import urlparse
+from urllib.parse import urlsplit
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.tools.urls import urljoin
 
 from odoo.addons.phone_validation.tools import phone_validation
 
@@ -14,9 +15,12 @@ class UnimsgTemplateButton(models.Model):
     _order = "sequence,id"
 
     sequence = fields.Integer()
-    name = fields.Char(string="Button Text", size=25)
+    name = fields.Char(string="Button Text", copy=True)
     template_id = fields.Many2one(
-        comodel_name="unimsg.template", required=True, ondelete="cascade"
+        comodel_name="unimsg.template",
+        required=True,
+        index=True,
+        ondelete="cascade",
     )
     button_type = fields.Selection(
         [
@@ -49,6 +53,11 @@ class UnimsgTemplateButton(models.Model):
         "UNIQUE(name, template_id)",
         "Button names must be unique in a given template",
     )
+
+    @api.constrains("name")
+    def _check_name(self):
+        if self.filtered(lambda b: b.name and len(b.name) > 25):
+            raise ValidationError(_("Button Text cannot exceed 25 characters."))
 
     @api.depends("button_type", "call_number")
     def _compute_has_invalid_number(self):
@@ -114,7 +123,11 @@ class UnimsgTemplateButton(models.Model):
 
     @api.onchange("website_url")
     def _onchange_website_url(self):
-        if self.website_url:
-            parsed = urlparse(self.website_url)
-            if not (parsed.scheme in {"http", "https"} and parsed.netloc):
-                self.website_url = f"https://{self.website_url}"
+        if not self.website_url:
+            return
+        if self.website_url.startswith("/"):
+            base_url = self.get_base_url()
+            if base_url and "localhost" not in base_url:
+                self.website_url = urljoin(base_url, self.website_url)
+        elif not urlsplit(self.website_url).scheme:
+            self.website_url = f"https://{self.website_url}"

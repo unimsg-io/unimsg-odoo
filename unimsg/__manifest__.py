@@ -1,6 +1,6 @@
 {
     "name": "Unimsg",
-    "version": "20.0.1.2.1",
+    "version": "20.0.1.3.0",
     "category": "Marketing/Unimsg",
     "author": "OdooPro",
     "website": "https://www.odoopro.ae/modules/unimsg",
@@ -57,6 +57,19 @@ its WhatsApp-Cloud compatible Graph API.
         "data/unimsg_demo.xml",
     ],
     "assets": {
+        "im_livechat.assets_embed_core": [
+            "unimsg/static/src/core/common/**/*",
+            "unimsg/static/src/**/common/**/*",
+        ],
+        "mail.assets_public": [
+            "unimsg/static/src/core/common/**/*",
+            "unimsg/static/src/core/public_web/**/*",
+            "unimsg/static/src/**/common/**/*",
+        ],
+        "portal.assets_chatter_helpers": [
+            "unimsg/static/src/core/common/**/*",
+            "unimsg/static/src/**/common/**/*",
+        ],
         "web.assets_backend": [
             "unimsg/static/src/scss/*.scss",
             "unimsg/static/src/core/common/**/*",

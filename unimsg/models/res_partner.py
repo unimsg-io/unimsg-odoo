@@ -1,7 +1,6 @@
 import logging
-import re
 
-from odoo import _, exceptions, fields, models
+from odoo import _, fields, models
 
 from odoo.addons.phone_validation.tools import phone_validation
 from odoo.addons.unimsg.tools import phone_validation as unimsg_phone_validation
@@ -162,38 +161,21 @@ class ResPartner(models.Model):
             return False
 
     def _unimsg_search_phone_mobile(self, operator, number):
-        """Find partners by ``phone`` ignoring separators.
+        """Find partners by phone number ignoring separators.
 
-        ``+`` and ``00`` prefixes are equivalent. ``mail.thread.phone``'s search
-        is not used because it relies on a stored sanitized field.
+        Relies on the core ``phone_mobile_search`` (``+`` and ``00`` prefixes
+        are equivalent); archived partners are searched too.
         """
         assert operator in {"=", "=like"}
         number = number.strip()
         if not number:
             return self.browse()
-        if len(number) < self.env["mail.thread.phone"]._phone_search_min_length:
-            raise exceptions.UserError(
-                _(
-                    "Please enter at least 3 characters when searching a Phone/Mobile number."
-                )
-            )
-        pattern = r"[\s\\./\(\)\-]"
-        sql_operator = "LIKE" if operator == "=like" else "="
-        prefix = "%" if operator == "=like" else ""
-        if number.startswith(("+", "00")):
-            term = re.sub(pattern, "", number[1 if number.startswith("+") else 2 :])
-            terms = ["00" + term, "+" + term]
-        else:
-            terms = [re.sub(pattern, "", number)]
-        where = " OR ".join(
-            f"REGEXP_REPLACE(partner.phone, %s, '', 'g') {sql_operator} %s"
-            for _term in terms
+        return (
+            self.sudo()
+            .with_context(active_test=False)
+            .search([("phone_mobile_search", operator, number)])
+            .sudo(self.env.su)
         )
-        params = [p for term in terms for p in (pattern, prefix + term)]
-        self.env.cr.execute(
-            f"SELECT partner.id FROM {self._table} partner WHERE {where};", params
-        )
-        return self.browse([row[0] for row in self.env.cr.fetchall()])
 
     def action_open_partner_unimsg_channels(self):
         return {

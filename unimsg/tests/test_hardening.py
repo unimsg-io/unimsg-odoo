@@ -122,7 +122,7 @@ class TestHardening(UnimsgCommon, MockIncomingUnimsg):
             {"name": "h.png", "raw": b"\x89PNG", "mimetype": "image/png"}
         )
         template = self._make_template(
-            header_type="image", header_attachment_ids=[(6, 0, attachment.ids)]
+            header_type="image", header_attachment_id=attachment.id
         )
         self.assertFalse(template.header_warning)
         template.account_id.platform_id.template_media_header = False
@@ -134,7 +134,7 @@ class TestHardening(UnimsgCommon, MockIncomingUnimsg):
             {"name": "h.png", "raw": b"x" * (2 * 1024 * 1024), "mimetype": "image/png"}
         )
         template = self._make_template(
-            header_type="image", header_attachment_ids=[(6, 0, attachment.ids)]
+            header_type="image", header_attachment_id=attachment.id
         )
         platform = template.account_id.platform_id
         self.assertFalse(template.header_warning)

@@ -174,6 +174,7 @@ class UnimsgCommon(MailCommon, MockUnimsgGateway):
             "template_name": "test_template",
             "account_id": self.account.id,
             "model_id": self.env["ir.model"]._get_id("res.partner"),
+            "use_default_recipient": False,
             "phone_field": "phone",
             "body": "Hello World",
             "status": "approved",

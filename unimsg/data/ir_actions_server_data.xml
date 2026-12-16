@@ -4,7 +4,7 @@
         <field name="name">Unimsg : Resend failed Messages</field>
         <field name="model_id" ref="unimsg.model_unimsg_message"/>
         <field name="state">code</field>
-        <field name="binding_view_types">list</field>
+        <field name="binding_view_types">list,kanban</field>
         <field name="code">action = records._resend_failed()</field>
         <field name="binding_model_id" eval="ref('unimsg.model_unimsg_message')"/>
         <field name="binding_type">action</field>
@@ -13,7 +13,7 @@
         <field name="name">Unimsg : Retry Webhook Events</field>
         <field name="model_id" ref="unimsg.model_unimsg_webhook_event"/>
         <field name="state">code</field>
-        <field name="binding_view_types">list</field>
+        <field name="binding_view_types">list,kanban</field>
         <field name="code">records.action_retry()</field>
         <field name="binding_model_id" eval="ref('unimsg.model_unimsg_webhook_event')"/>
         <field name="binding_type">action</field>
