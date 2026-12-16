@@ -1,3 +1,25 @@
+## [1.1.0](https://git.owti.ir/odoo/modules/unimsg/compare/20.0.1.0.0...20.0.1.1.0) (2026-12-16)
+
+### Features
+
+* **unimsg_account_followup:** send payment follow-ups through unimsg ([2d766ed](https://git.owti.ir/odoo/modules/unimsg/commit/2d766ed2a3d69ab9e34ea1c3c98953fa038863f0))
+* **unimsg_account:** use the default recipient on the demo templates ([a68c041](https://git.owti.ir/odoo/modules/unimsg/commit/a68c041466070cd8e6cbf815273ec8ad1fa0756c))
+* **unimsg_calendar:** send event reminders through unimsg ([bb58a09](https://git.owti.ir/odoo/modules/unimsg/commit/bb58a093689b700c58ffbd1af078d3e3bee9df9a))
+* **unimsg_crm:** open unimsg chats from leads ([7065552](https://git.owti.ir/odoo/modules/unimsg/commit/7065552505d3e0c6352961300959d54213c66960))
+* **unimsg_delivery:** use the default recipient on the demo template ([8856353](https://git.owti.ir/odoo/modules/unimsg/commit/8856353646a7a2200fcbef16dde683992994083e))
+* **unimsg_event:** accept the default recipient on schedulers ([6c784bc](https://git.owti.ir/odoo/modules/unimsg/commit/6c784bcdb3bf45e2178ef3eb782d32f1139cfa76))
+* **unimsg_hr_referral:** resolve the recipient field as default recipient ([103dbcf](https://git.owti.ir/odoo/modules/unimsg/commit/103dbcfd8e2463c4316e3f6aa8c57fd23571ac98))
+* **unimsg_payment:** log the generated payment link on the record ([113753f](https://git.owti.ir/odoo/modules/unimsg/commit/113753f99ab47db03d090f6d6d58e1e3ca1153a0))
+* **unimsg_planning:** send shift schedules through unimsg ([885b6f1](https://git.owti.ir/odoo/modules/unimsg/commit/885b6f15860ae2e80adb62730da2fdd744645c84))
+* **unimsg_pos_self_order:** send the self order receipt through unimsg ([4d3c49b](https://git.owti.ir/odoo/modules/unimsg/commit/4d3c49b0d5df7b5a5a96f8869f43af26d478888d))
+* **unimsg_pos:** accept a template when sending the receipt ([1bae5d4](https://git.owti.ir/odoo/modules/unimsg/commit/1bae5d4b066ee5ffeba04ead24c311c65302b8ff))
+* **unimsg_sale:** use the default recipient on the demo template ([fb73aee](https://git.owti.ir/odoo/modules/unimsg/commit/fb73aee3ef8a423acc72e94ed0d9612d0b8cd19b))
+* **unimsg_sign:** send signature requests through unimsg ([7c6d729](https://git.owti.ir/odoo/modules/unimsg/commit/7c6d729d518cd81ff16c76760e88e0b9db76d17a))
+* **unimsg_stock:** send delivery confirmations through unimsg ([0f6badd](https://git.owti.ir/odoo/modules/unimsg/commit/0f6badd13f8f998707beeee7ec5eb216d87e88c8))
+* **unimsg_website_sale:** recover abandoned carts through unimsg ([27fb909](https://git.owti.ir/odoo/modules/unimsg/commit/27fb9099076c86a8f080fac877fe3f4a5127f68a))
+* **unimsg:** add the revive action, closed banner and im status entry ([7501181](https://git.owti.ir/odoo/modules/unimsg/commit/7501181f495259c0f48b632f5e159287b2a1fc54))
+* **unimsg:** port the enterprise 20.0 whatsapp changes to the base ([e4416b5](https://git.owti.ir/odoo/modules/unimsg/commit/e4416b5189f9b8a960b50139c285e7561de00347))
+
 ## 1.0.0 (2026-12-16)
 
 ### Features
