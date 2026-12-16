@@ -3689,3 +3689,15 @@ msgstr ""
 #: code:addons/unimsg/static/src/components/unimsg_variables_text_field/unimsg_variables_text_field.xml:0
 msgid "variable"
 msgstr "متغیر"
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_message.py:0
+msgid "The media retry is reserved to the webhook."
+msgstr "تلاش دوباره برای دریافت رسانه فقط در اختیار وب‌هوک است."
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_message.py:0
+msgid "You can only link your own messages."
+msgstr "فقط می‌توانید پیام‌های خودتان را پیوند دهید."

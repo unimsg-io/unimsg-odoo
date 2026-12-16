@@ -347,11 +347,13 @@ class TestUnimsgMarketing(UnimsgMaCampaignCase):
                     "statuses": [
                         {"id": traces.unimsg_message_id.msg_uid, "status": status}
                     ]
-                }
+                },
+                traces.unimsg_message_id.account_id,
             )
         self.assertEqual(child_trace.state, "scheduled")
         self.env["unimsg.message"]._process_statuses(
-            {"statuses": [{"id": traces.unimsg_message_id.msg_uid, "status": "read"}]}
+            {"statuses": [{"id": traces.unimsg_message_id.msg_uid, "status": "read"}]},
+            traces.unimsg_message_id.account_id,
         )
         self.assertEqual(child_trace.state, "canceled")
 

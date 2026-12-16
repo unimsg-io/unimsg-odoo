@@ -10,7 +10,7 @@ from datetime import timedelta
 from markupsafe import Markup, escape
 
 from odoo import Command, _, api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools import groupby, html2plaintext, plaintext2html
 
 from odoo.addons.mail.tools.discuss import Store
@@ -141,13 +141,17 @@ class UnimsgMessage(models.Model):
     forwarded = fields.Boolean(
         copy=False, help="The customer forwarded this message to the conversation."
     )
+    # the retry cron acts on these as superuser: no user may set them
     media_retry_json = fields.Json(
         copy=False,
+        groups="base.group_system",
         help="Inbound media that could not be downloaded yet "
         "(media id, type, name, caption). Retried by a cron.",
     )
-    media_retry_count = fields.Integer(copy=False)
-    media_retry_after = fields.Datetime(copy=False, index="btree_not_null")
+    media_retry_count = fields.Integer(copy=False, groups="base.group_system")
+    media_retry_after = fields.Datetime(
+        copy=False, index="btree_not_null", groups="base.group_system"
+    )
 
     mail_message_id = fields.Many2one("mail.message", index=True)
     body = fields.Html(
@@ -204,6 +208,10 @@ class UnimsgMessage(models.Model):
     def create(self, vals_list):
         """Apply opt-out / opt-in rules to inbound messages."""
         messages = super().create(vals_list)
+        messages._check_mail_message_owner()
+        # create() does not check the groups of the fields
+        if not self.env.su and any(messages.sudo().mapped("media_retry_json")):
+            raise AccessError(_("The media retry is reserved to the webhook."))
         for message in messages.filtered(lambda m: m.message_type == "inbound"):
             message._apply_opt_out_rules()
         messages.filtered(lambda m: m.message_type == "outbound")._notify_status()
@@ -216,9 +224,21 @@ class UnimsgMessage(models.Model):
         the user who wrote the message: the thread must be told.
         """
         res = super().write(vals)
+        if "mail_message_id" in vals:
+            self._check_mail_message_owner()
         if vals.keys() & {"state", "degraded"}:
             self.filtered(lambda m: m.message_type == "outbound")._notify_status()
         return res
+
+    def _check_mail_message_owner(self):
+        """Refuse to link a message that the current user did not write.
+
+        The linked message is shown, sent and updated on behalf of this record.
+        """
+        if self.env.su:
+            return
+        if self.sudo().mail_message_id.create_uid - self.env.user:
+            raise AccessError(_("You can only link your own messages."))
 
     def _notify_status(self):
         """Send the delivery state of the messages to their Discuss thread."""
@@ -358,6 +378,17 @@ class UnimsgMessage(models.Model):
         """One attempt to download the media of an inbound message."""
         self.ensure_one()
         info = self.media_retry_json or {}
+        mail_message = self.mail_message_id.sudo()
+        channel = self.env["discuss.channel"].sudo()
+        if mail_message.model == channel._name:
+            channel = channel.browse(mail_message.res_id).exists()
+        if (
+            self.message_type != "inbound"
+            or not channel.unimsg_account_id
+            or channel.unimsg_account_id != self.account_id
+        ):
+            self.write({"media_retry_json": False, "media_retry_after": False})
+            return
         try:
             datas, fetched_mime = UnimsgApi(self.account_id).get_media(info["id"])
         except UnimsgError as err:
@@ -378,7 +409,6 @@ class UnimsgMessage(models.Model):
         filename = info.get("filename") or info.get("type", "file") + (
             mimetypes.guess_extension(mime_type) or ""
         )
-        mail_message = self.mail_message_id.sudo()
         attachment = (
             self.env["ir.attachment"]
             .sudo()
@@ -932,16 +962,20 @@ class UnimsgMessage(models.Model):
     # ------------------------------------------------------------
 
     @api.model
-    def _process_statuses(self, value: dict):
+    def _process_statuses(self, value: dict, account):
         """Apply ``sent``/``delivered``/``read``/``failed`` statuses.
 
-        A status never moves a message backwards (``read`` then a late
+        Only the messages of ``account``, which signed the callback, are
+        updated. A status never moves a message backwards (``read`` then a late
         ``delivered``). Returns the processed messages.
         """
         mapping = {"failed": "error", "cancelled": "cancel"}
         processed = self.browse()
         for status in value.get("statuses", []):
-            message = self.sudo().search([("msg_uid", "=", status.get("id"))], limit=1)
+            message = self.sudo().search(
+                [("msg_uid", "=", status.get("id")), ("account_id", "=", account.id)],
+                limit=1,
+            )
             if (
                 not message
                 and str(status.get("biz_opaque_callback_data", "")).isdigit()
@@ -949,7 +983,7 @@ class UnimsgMessage(models.Model):
                 message = (
                     self.sudo().browse(int(status["biz_opaque_callback_data"])).exists()
                 )
-            if not message:
+            if not message or message.account_id != account:
                 continue
             new_state = mapping.get(status.get("status"), status.get("status"))
             if (
