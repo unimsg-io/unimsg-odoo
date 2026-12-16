@@ -1,3 +1,9 @@
+## [1.2.1](https://git.owti.ir/odoo/modules/unimsg/compare/18.0.1.2.0...18.0.1.2.1) (2026-12-16)
+
+### Bug Fixes
+
+* **unimsg:** protect the messages of other users and accounts ([43844bc](https://git.owti.ir/odoo/modules/unimsg/commit/43844bcb0e2b7b9640ce35126578af5ca6b0ee8b))
+
 ## [1.2.0](https://git.owti.ir/odoo/modules/unimsg/compare/18.0.1.1.1...18.0.1.2.0) (2026-12-16)
 
 ### Features
