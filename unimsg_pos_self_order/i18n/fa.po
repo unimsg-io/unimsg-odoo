@@ -1,0 +1,99 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* unimsg_pos_self_order
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 13:53+0000\n"
+"PO-Revision-Date: 2026-12-16 13:53+0000\n"
+"Last-Translator: \n"
+"Language-Team: Persian\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: unimsg_pos_self_order
+#: model:ir.module.module,description:base.module_unimsg_pos_self_order
+msgid ""
+"# Unimsg PoS Self Order\n"
+"\n"
+"Send customers of the POS self order (mobile and kiosk) a unimsg confirmation\n"
+"with their receipt once the order is paid (port of Odoo Enterprise\n"
+"`whatsapp_pos_self_order`).\n"
+"\n"
+"- `pos.preset.unimsg_receipt_template_id`: template sent when a self order of\n"
+"  that preset is paid; the takeout and delivery presets of `pos_restaurant`\n"
+"  default to the receipt template of `unimsg_pos`.\n"
+"- The self order UI asks for a phone number when the preset has a template.\n"
+"- A failure to send is only logged: it never blocks the payment.\n"
+msgstr ""
+"# Unimsg PoS Self Order\n"
+"\n"
+"پس از پرداخت سفارش خودسرویس نقطهٔ فروش (موبایل و کیوسک)، یک تأییدیهٔ unimsg همراه با رسید\n"
+"برای مشتری ارسال می‌شود (پورت `whatsapp_pos_self_order` نسخهٔ Enterprise اودو).\n"
+"\n"
+"- `pos.preset.unimsg_receipt_template_id`: قالبی که پس از پرداخت سفارش خودسرویس همان\n"
+"  پیش‌تنظیم ارسال می‌شود؛ پیش‌تنظیم‌های بیرون‌بر و تحویل `pos_restaurant`\n"
+"  به‌طور پیش‌فرض از قالب رسید `unimsg_pos` استفاده می‌کنند.\n"
+"- اگر پیش‌تنظیم قالب داشته باشد، رابط سفارش خودسرویس شمارهٔ تلفن را درخواست می‌کند.\n"
+"- خطای ارسال فقط ثبت می‌شود و هرگز پرداخت را مسدود نمی‌کند.\n"
+
+#. module: unimsg_pos_self_order
+#: model:ir.model.fields,field_description:unimsg_pos_self_order.field_pos_order__display_name
+#: model:ir.model.fields,field_description:unimsg_pos_self_order.field_pos_preset__display_name
+msgid "Display Name"
+msgstr "نام نمایشی"
+
+#. module: unimsg_pos_self_order
+#: model:ir.model,name:unimsg_pos_self_order.model_pos_preset
+msgid "Easily load a set of configuration options"
+msgstr "بارگذاری آسان مجموعه‌ای از گزینه‌های پیکربندی"
+
+#. module: unimsg_pos_self_order
+#: model:ir.model.fields,field_description:unimsg_pos_self_order.field_pos_order__id
+#: model:ir.model.fields,field_description:unimsg_pos_self_order.field_pos_preset__id
+msgid "ID"
+msgstr "شناسه"
+
+#. module: unimsg_pos_self_order
+#: model_terms:ir.ui.view,arch_db:unimsg_pos_self_order.view_pos_preset_form_inherit_unimsg_pos_self_order
+msgid "None"
+msgstr "هیچ‌کدام"
+
+#. module: unimsg_pos_self_order
+#: model:ir.model,name:unimsg_pos_self_order.model_pos_order
+msgid "Point of Sale Order"
+msgstr "سفارش نقطهٔ فروش"
+
+#. module: unimsg_pos_self_order
+#: model:ir.module.module,summary:base.module_unimsg_pos_self_order
+msgid "Send self order confirmations and receipts through unimsg."
+msgstr "ارسال تأییدیه و رسید سفارش‌های خودسرویس از طریق unimsg."
+
+#. module: unimsg_pos_self_order
+#: model:ir.module.module,shortdesc:base.module_unimsg_pos_self_order
+msgid "Unimsg - PoS Self Order"
+msgstr "Unimsg - سفارش خودسرویس نقطهٔ فروش"
+
+#. module: unimsg_pos_self_order
+#: model_terms:ir.ui.view,arch_db:unimsg_pos_self_order.view_pos_preset_form_inherit_unimsg_pos_self_order
+msgid "Unimsg Confirmation"
+msgstr "تأییدیهٔ Unimsg"
+
+#. module: unimsg_pos_self_order
+#: model:ir.model.fields,field_description:unimsg_pos_self_order.field_pos_preset__unimsg_receipt_template_id
+msgid "Unimsg Receipt template"
+msgstr "قالب رسید Unimsg"
+
+#. module: unimsg_pos_self_order
+#: model:ir.model.fields,help:unimsg_pos_self_order.field_pos_preset__unimsg_receipt_template_id
+msgid ""
+"Unimsg template used to send the order receipt to the customer after a "
+"successful self order."
+msgstr ""
+"قالب Unimsg که برای ارسال رسید سفارش به مشتری پس از ثبت موفق سفارش خودسرویس "
+"استفاده می‌شود."

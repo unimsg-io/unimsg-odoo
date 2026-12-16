@@ -1,0 +1,86 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* unimsg_pos_self_order
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 13:53+0000\n"
+"PO-Revision-Date: 2026-12-16 13:53+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: unimsg_pos_self_order
+#: model:ir.module.module,description:base.module_unimsg_pos_self_order
+msgid ""
+"# Unimsg PoS Self Order\n"
+"\n"
+"Send customers of the POS self order (mobile and kiosk) a unimsg confirmation\n"
+"with their receipt once the order is paid (port of Odoo Enterprise\n"
+"`whatsapp_pos_self_order`).\n"
+"\n"
+"- `pos.preset.unimsg_receipt_template_id`: template sent when a self order of\n"
+"  that preset is paid; the takeout and delivery presets of `pos_restaurant`\n"
+"  default to the receipt template of `unimsg_pos`.\n"
+"- The self order UI asks for a phone number when the preset has a template.\n"
+"- A failure to send is only logged: it never blocks the payment.\n"
+msgstr ""
+
+#. module: unimsg_pos_self_order
+#: model:ir.model.fields,field_description:unimsg_pos_self_order.field_pos_order__display_name
+#: model:ir.model.fields,field_description:unimsg_pos_self_order.field_pos_preset__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: unimsg_pos_self_order
+#: model:ir.model,name:unimsg_pos_self_order.model_pos_preset
+msgid "Easily load a set of configuration options"
+msgstr ""
+
+#. module: unimsg_pos_self_order
+#: model:ir.model.fields,field_description:unimsg_pos_self_order.field_pos_order__id
+#: model:ir.model.fields,field_description:unimsg_pos_self_order.field_pos_preset__id
+msgid "ID"
+msgstr ""
+
+#. module: unimsg_pos_self_order
+#: model_terms:ir.ui.view,arch_db:unimsg_pos_self_order.view_pos_preset_form_inherit_unimsg_pos_self_order
+msgid "None"
+msgstr ""
+
+#. module: unimsg_pos_self_order
+#: model:ir.model,name:unimsg_pos_self_order.model_pos_order
+msgid "Point of Sale Order"
+msgstr ""
+
+#. module: unimsg_pos_self_order
+#: model:ir.module.module,summary:base.module_unimsg_pos_self_order
+msgid "Send self order confirmations and receipts through unimsg."
+msgstr ""
+
+#. module: unimsg_pos_self_order
+#: model:ir.module.module,shortdesc:base.module_unimsg_pos_self_order
+msgid "Unimsg - PoS Self Order"
+msgstr ""
+
+#. module: unimsg_pos_self_order
+#: model_terms:ir.ui.view,arch_db:unimsg_pos_self_order.view_pos_preset_form_inherit_unimsg_pos_self_order
+msgid "Unimsg Confirmation"
+msgstr ""
+
+#. module: unimsg_pos_self_order
+#: model:ir.model.fields,field_description:unimsg_pos_self_order.field_pos_preset__unimsg_receipt_template_id
+msgid "Unimsg Receipt template"
+msgstr ""
+
+#. module: unimsg_pos_self_order
+#: model:ir.model.fields,help:unimsg_pos_self_order.field_pos_preset__unimsg_receipt_template_id
+msgid ""
+"Unimsg template used to send the order receipt to the customer after a "
+"successful self order."
+msgstr ""
