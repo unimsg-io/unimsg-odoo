@@ -1,4 +1,5 @@
 import logging
+import threading
 from datetime import timedelta
 
 from markupsafe import Markup
@@ -7,6 +8,8 @@ from odoo import Command, _, api, fields, models, tools
 from odoo.exceptions import ValidationError
 
 from odoo.addons.mail.tools.discuss import Store
+from odoo.addons.unimsg.tools.unimsg_api import UnimsgApi
+from odoo.addons.unimsg.tools.unimsg_exception import UnimsgError
 
 _logger = logging.getLogger(__name__)
 
@@ -34,6 +37,14 @@ class DiscussChannel(models.Model):
     last_unimsg_mail_message_id = fields.Many2one(
         "mail.message", string="Last Contact Message", index="btree_not_null"
     )
+    unimsg_read_pending_uid = fields.Char(
+        copy=False, help="Last customer message an agent read, not yet acknowledged."
+    )
+    unimsg_read_acked_uid = fields.Char(
+        copy=False, help="Last customer message acknowledged to unimsg as read."
+    )
+    unimsg_typing_pending = fields.Boolean(copy=False)
+    unimsg_typing_at = fields.Datetime(copy=False)
     unimsg_window_enforced = fields.Boolean(compute="_compute_unimsg_window")
     unimsg_channel_valid_until = fields.Datetime(compute="_compute_unimsg_window")
     unimsg_channel_active = fields.Boolean(compute="_compute_unimsg_window")
@@ -135,6 +146,56 @@ class DiscussChannel(models.Model):
         super(DiscussChannel, self - unimsg_channels)._compute_group_public_id()
 
     # ------------------------------------------------------------
+    # READ RECEIPTS / TYPING (queued, sent by a cron)
+    # ------------------------------------------------------------
+
+    def _unimsg_send_typing(self):
+        """Queue the "typing" indicator, at most once every ten seconds."""
+        now = fields.Datetime.now()
+        due = self.sudo().filtered(
+            lambda c: c.channel_type == "unimsg"
+            and (
+                not c.unimsg_typing_at
+                or now - c.unimsg_typing_at > timedelta(seconds=10)
+            )
+        )
+        if due:
+            due.write({"unimsg_typing_at": now})
+            self.env["unimsg.message"]._mark_read(due, typing=True)
+
+    @api.model
+    def _cron_send_read_receipts(self):
+        """Tell unimsg which customer messages agents read (best effort)."""
+        commit = not getattr(threading.current_thread(), "testing", False)
+        channels = self.sudo().search(
+            [
+                "|",
+                ("unimsg_read_pending_uid", "!=", False),
+                ("unimsg_typing_pending", "=", True),
+            ],
+            limit=100,
+        )
+        for channel in channels:
+            pending = channel.unimsg_read_pending_uid
+            uid = pending or channel.unimsg_read_acked_uid
+            vals = {"unimsg_read_pending_uid": False, "unimsg_typing_pending": False}
+            if uid:
+                try:
+                    with self.env.cr.savepoint():
+                        UnimsgApi(channel.unimsg_account_id).mark_read(
+                            uid, typing=channel.unimsg_typing_pending
+                        )
+                    if pending:
+                        vals["unimsg_read_acked_uid"] = pending
+                except UnimsgError as err:
+                    _logger.info(
+                        "unimsg: read receipt of %s dropped: %s", channel.id, err
+                    )
+            channel.write(vals)
+            if commit:
+                self.env.cr.commit()
+
+    # ------------------------------------------------------------
     # MAILING
     # ------------------------------------------------------------
 
@@ -145,16 +206,19 @@ class DiscussChannel(models.Model):
 
     def _notify_thread(self, message, msg_vals=False, **kwargs):
         parent_msg_id = kwargs.pop("parent_msg_id", False)
+        extra = kwargs.pop("unimsg_inbound_extra", None) or {}
         # the unimsg message must exist before notifying to be part of the store
         uid = kwargs.get("unimsg_inbound_msg_uid")
         if uid and self.channel_type == "unimsg":
             self.env["unimsg.message"].create(
-                self._get_inbound_unimsg_message_values(message, uid, parent_msg_id)
+                self._get_inbound_unimsg_message_values(
+                    message, uid, parent_msg_id, extra
+                )
             )
         return super()._notify_thread(message, msg_vals=msg_vals, **kwargs)
 
     def _get_inbound_unimsg_message_values(
-        self, mail_message, uid, parent_msg_id=False
+        self, mail_message, uid, parent_msg_id=False, extra=None
     ):
         self.ensure_one()
         values = {
@@ -172,7 +236,7 @@ class DiscussChannel(models.Model):
                 "+" if kind == "phone" or self.unimsg_platform == "whatsapp" else ""
             )
             values["recipient"] = f"{prefix}{self.unimsg_identifier}"
-        return values
+        return values | (extra or {})
 
     def message_post(
         self,
@@ -347,7 +411,7 @@ class DiscussChannel(models.Model):
                 unimsg_account=account,
             ).partner_id
 
-        channel = self.sudo().search(domain, order="create_date desc", limit=1)
+        channel = self.sudo().search(domain, order="create_date desc, id desc", limit=1)
         if responsible:
             channel = channel.filtered(
                 lambda c: all(r in c.channel_member_ids.partner_id for r in responsible)

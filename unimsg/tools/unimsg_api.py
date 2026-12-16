@@ -49,6 +49,41 @@ MEDIA_LIMITS = {
 }
 
 
+# Seconds to wait before each new attempt to download an inbound media that was
+# unavailable (index = number of attempts already made). The media id of
+# unimsg lives seven days.
+MEDIA_RETRY_DELAYS = (60, 300, 1800, 7200, 21600)
+
+
+class ResponseTooLarge(Exception):
+    """The body of a response is larger than the limit given to the client."""
+
+
+def read_capped(res, limit: int):
+    """Read the streamed body of ``res`` without ever holding more than ``limit``.
+
+    The declared ``Content-Length`` is checked first, then the bytes actually
+    received (a server may lie or not declare anything). On success the body is
+    available through ``res.content`` / ``res.json()`` as usual.
+
+    Raises:
+        ResponseTooLarge: more than ``limit`` bytes.
+    """
+    declared = res.headers.get("Content-Length", "")
+    if declared.isdigit() and int(declared) > limit:
+        res.close()
+        raise ResponseTooLarge
+    chunks, size = [], 0
+    for chunk in res.iter_content(chunk_size=64 * 1024):
+        size += len(chunk)
+        if size > limit:
+            res.close()
+            raise ResponseTooLarge
+        chunks.append(chunk)
+    res._content = b"".join(chunks)
+    res._content_consumed = True
+
+
 class UnimsgApi:
     """Thin client of the Graph facade, bound to one ``unimsg.account``."""
 
@@ -89,8 +124,12 @@ class UnimsgApi:
         files=None,
         headers=None,
         absolute=False,
+        max_size=MAX_RESPONSE_SIZE,
     ):
         """Perform a request and return the :class:`requests.Response`.
+
+        The body is streamed and refused beyond ``max_size`` bytes, so an
+        oversized answer never fills the memory of the worker.
 
         Raises:
             UnimsgError: network failure, oversized body or an ``error``
@@ -122,15 +161,23 @@ class UnimsgApi:
                 files=files,
                 timeout=TIMEOUT,
                 allow_redirects=False,
+                stream=True,
             )
+            read_capped(res, max_size)
+        except ResponseTooLarge:
+            if not res.ok:
+                raise UnimsgError(
+                    failure_type="network", http_status=res.status_code
+                ) from None
+            raise UnimsgError(
+                _(
+                    "The answer of unimsg is larger than the %(limit)s MB allowed.",
+                    limit=max_size // (1024 * 1024),
+                ),
+                failure_type="media",
+            ) from None
         except requests.exceptions.RequestException as err:
             raise UnimsgError(failure_type="network") from err
-
-        length = res.headers.get("Content-Length")
-        if length and length.isdigit() and int(length) > MAX_RESPONSE_SIZE:
-            if not res.ok:
-                raise UnimsgError(failure_type="network", http_status=res.status_code)
-            return res
 
         try:
             body = res.json()
@@ -406,7 +453,9 @@ class UnimsgApi:
             raise UnimsgError(
                 _("The media has no download URL."), failure_type="network"
             )
-        file_res = self._request("GET", url, absolute=True)
+        file_res = self._request(
+            "GET", url, absolute=True, max_size=MEDIA_LIMITS["document"]
+        )
         return file_res.content, meta.get("mime_type") or file_res.headers.get(
             "Content-Type", ""
         )
@@ -414,6 +463,8 @@ class UnimsgApi:
     def download_sample(self, handle_or_url: str):
         """Download the sample of a template header (media id or URL)."""
         if handle_or_url.startswith(("http://", "https://")):
-            res = self._request("GET", handle_or_url, absolute=True)
+            res = self._request(
+                "GET", handle_or_url, absolute=True, max_size=MEDIA_LIMITS["document"]
+            )
             return res.content, res.headers.get("Content-Type", "")
         return self.get_media(handle_or_url)

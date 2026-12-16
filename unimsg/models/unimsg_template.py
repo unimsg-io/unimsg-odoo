@@ -1,3 +1,4 @@
+import logging
 import mimetypes
 import re
 
@@ -11,6 +12,8 @@ from odoo.tools.safe_eval import safe_eval
 from odoo.addons.unimsg.tools.lang_list import LANGUAGES, RTL_LANGUAGES
 from odoo.addons.unimsg.tools.unimsg_api import UnimsgApi
 from odoo.addons.unimsg.tools.unimsg_exception import UnimsgError
+
+_logger = logging.getLogger(__name__)
 
 LATITUDE_LONGITUDE_REGEX = (
     r"^[-+]?([1-8]?\d(\.\d+)?|90(\.0+)?),\s*"
@@ -188,6 +191,10 @@ class UnimsgTemplate(models.Model):
     )
     has_invalid_button_number = fields.Boolean(
         compute="_compute_has_invalid_button_number"
+    )
+    header_warning = fields.Char(
+        compute="_compute_header_warning",
+        help="Why the media header may not reach the customer on this channel.",
     )
 
     messages_count = fields.Integer(
@@ -464,6 +471,37 @@ class UnimsgTemplate(models.Model):
             ]
 
     @api.depends("button_ids")
+    @api.depends(
+        "header_type",
+        "header_attachment_ids.file_size",
+        "account_id.platform_id.template_media_header",
+        "account_id.platform_id.max_file_mb",
+    )
+    def _compute_header_warning(self):
+        """Warn when a media header cannot be delivered as is on the channel."""
+        for template in self:
+            warning = False
+            platform = template.account_id.platform_id
+            if platform and template.header_type in ("image", "video", "document"):
+                limit = platform.max_file_mb * 1024 * 1024
+                if not platform.template_media_header:
+                    warning = _(
+                        "%(platform)s cannot carry a media header: it is sent as a "
+                        "separate message after the text.",
+                        platform=platform.name,
+                    )
+                elif limit and any(
+                    attachment.file_size > limit
+                    for attachment in template.header_attachment_ids
+                ):
+                    warning = _(
+                        "The header file is larger than the %(limit)s MB that "
+                        "%(platform)s accepts.",
+                        limit=platform.max_file_mb,
+                        platform=platform.name,
+                    )
+            template.header_warning = warning
+
     def _compute_has_invalid_button_number(self):
         for template in self:
             template.has_invalid_button_number = any(
@@ -727,7 +765,7 @@ class UnimsgTemplate(models.Model):
                 self.write(
                     {
                         "template_uid": response["id"],
-                        "status": response["status"].lower(),
+                        "status": self._remote_status(response["status"]) or "pending",
                         "error_msg": False,
                     }
                 )
@@ -748,6 +786,39 @@ class UnimsgTemplate(models.Model):
         if response.get("id"):
             self._update_template_from_response(response)
         return {"type": "ir.actions.client", "tag": "reload"}
+
+    # Meta states that are not ours: they all mean "usable, but watch it".
+    _REMOTE_STATUS_ALIASES = {"flagged": "approved", "reinstated": "approved"}
+
+    @api.model
+    def _remote_status(self, value):
+        """Return the ``status`` selection value of a remote status, or False.
+
+        unimsg (and Meta) may send states this module does not model; they must
+        be ignored, not crash the webhook or the poll.
+        """
+        status = (value or "").lower()
+        status = self._REMOTE_STATUS_ALIASES.get(status, status)
+        if status in dict(self._fields["status"].selection):
+            return status
+        _logger.warning("unimsg: unknown template status %r ignored", value)
+        return False
+
+    @api.model
+    def _remote_category(self, value):
+        """Return the ``template_type`` selection value of a remote category."""
+        category = (value or "").lower()
+        if category in dict(self._fields["template_type"].selection):
+            return category
+        _logger.warning("unimsg: unknown template category %r ignored", value)
+        return False
+
+    @api.model
+    def _remote_quality(self, value):
+        """Return the ``quality`` selection value of a remote quality score."""
+        score = (value or "unknown").lower()
+        score = "none" if score == "unknown" else score
+        return score if score in dict(self._fields["quality"].selection) else "none"
 
     @api.model
     def _create_template_from_response(self, remote, account):
@@ -808,7 +879,6 @@ class UnimsgTemplate(models.Model):
 
     def _get_template_vals_from_response(self, remote, account):
         """Translate a Graph template into field values (x2many as dicts)."""
-        score = ((remote.get("quality_score") or {}).get("score") or "unknown").lower()
         vals = {
             "body": False,
             "button_ids": [],
@@ -818,10 +888,12 @@ class UnimsgTemplate(models.Model):
             "header_type": "none",
             "lang_code": remote["language"],
             "name": remote["name"].replace("_", " ").title(),
-            "quality": "none" if score == "unknown" else score,
-            "status": remote["status"].lower(),
+            "quality": self._remote_quality(
+                (remote.get("quality_score") or {}).get("score")
+            ),
+            "status": self._remote_status(remote["status"]) or "pending",
             "template_name": remote["name"],
-            "template_type": remote["category"].lower(),
+            "template_type": self._remote_category(remote["category"]) or "marketing",
             "variable_ids": [],
             "account_id": account.id,
             "template_uid": str(remote["id"]),
@@ -924,20 +996,26 @@ class UnimsgTemplate(models.Model):
             [("status", "=", "pending"), ("template_uid", "!=", False)]
         ):
             try:
-                remote = UnimsgApi(template.account_id).get_template(
-                    template.template_uid
-                )
+                with self.env.cr.savepoint():
+                    remote = UnimsgApi(template.account_id).get_template(
+                        template.template_uid
+                    )
+                    if remote.get("status"):
+                        template._apply_remote_status(remote)
             except UnimsgError:
                 continue
-            if remote.get("status"):
-                template._apply_remote_status(remote)
+            except Exception:  # noqa: BLE001 - one template must not stop the poll
+                _logger.exception("unimsg: polling template %s failed", template.id)
 
     def _apply_remote_status(self, remote):
         """Write status/category/quality of a remote template only."""
         self.ensure_one()
-        vals = {"status": remote["status"].lower()}
-        if remote.get("category"):
-            vals["template_type"] = remote["category"].lower()
+        status = self._remote_status(remote["status"])
+        if not status:
+            return
+        vals = {"status": status}
+        if self._remote_category(remote.get("category")):
+            vals["template_type"] = self._remote_category(remote["category"])
         if remote.get("rejected_reason"):
             vals["review_note"] = remote["rejected_reason"]
         self.write(vals)
@@ -963,8 +1041,11 @@ class UnimsgTemplate(models.Model):
         if not template:
             return False
         if field == "message_template_status_update":
-            template.write({"status": (value.get("event") or "").lower()})
-            if (value.get("event") or "").lower() == "rejected":
+            status = self._remote_status(value.get("event"))
+            if not status:
+                return False
+            template.write({"status": status})
+            if status == "rejected":
                 body = _("Your Template has been rejected.")
                 description = (value.get("other_info") or {}).get(
                     "description"
@@ -974,10 +1055,13 @@ class UnimsgTemplate(models.Model):
                     template.review_note = description
                 template.message_post(body=body)
         elif field == "message_template_quality_update":
-            score = (value.get("new_quality_score") or "unknown").lower()
-            template.write({"quality": {"unknown": "none"}.get(score, score)})
+            template.write(
+                {"quality": self._remote_quality(value.get("new_quality_score"))}
+            )
         elif field == "template_category_update":
-            template.write({"template_type": (value.get("new_category") or "").lower()})
+            category = self._remote_category(value.get("new_category"))
+            if category:
+                template.write({"template_type": category})
         return True
 
     # ------------------------------------------------------------
@@ -996,6 +1080,9 @@ class UnimsgTemplate(models.Model):
             )
             header = {"type": "header", "parameters": [{"type": "text", "text": value}]}
         elif header_type in ["image", "video", "document"]:
+            if not self.account_id.platform_id.template_media_header:
+                # the channel cannot carry it: sent apart by the message (D15)
+                return header
             header = {
                 "type": "header",
                 "parameters": [

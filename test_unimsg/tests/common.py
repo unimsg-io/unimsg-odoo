@@ -154,8 +154,12 @@ class UnimsgFullCase(UnimsgCommon, MockIncomingUnimsg):
     # ------------------------------------------------------------
 
     @contextmanager
-    def mockUnimsgGateway(self, responses=None):
-        """Core gateway mock + media upload/download backed by a store."""
+    def mockUnimsgGateway(self, responses=None, flush=True):
+        """Core gateway mock + media upload/download backed by a store.
+
+        Sending is asynchronous: unless ``flush`` is False, what the block queued
+        is sent (by the cron, as superuser) when it ends.
+        """
         self._media_store = getattr(self, "_media_store", {})
         self._um_max_msg_id = self._max_id("unimsg.message")
 
@@ -197,7 +201,13 @@ class UnimsgFullCase(UnimsgCommon, MockIncomingUnimsg):
         ), patch.object(UnimsgApi, "upload_media", _upload_media), patch.object(
             UnimsgApi, "get_media", _get_media
         ):
-            yield
+            self._gateway_active = True
+            try:
+                yield
+            finally:
+                self._gateway_active = False
+            if flush:
+                self.env["unimsg.message"].sudo()._send_cron()
 
     def _max_id(self, model):
         return (
@@ -236,9 +246,14 @@ class UnimsgFullCase(UnimsgCommon, MockIncomingUnimsg):
     ):
         """Simulate a callback with one inbound message and process it.
 
+        Inside a gateway block the queued messages are sent first: the customer
+        answers *after* the cron delivered what the agent sent.
+
         Without ``use_http`` the change is handed to the account directly; with
         it, the signed request goes through the controller and the event cron.
         """
+        if getattr(self, "_gateway_active", False):
+            self.env["unimsg.message"].sudo()._send_cron()
         self._max_partner_id = self._max_id("res.partner")
         self._max_mail_msg_id = self._max_id("mail.message")
         msg_uid = f"wamid.test_{next(_counter)}"

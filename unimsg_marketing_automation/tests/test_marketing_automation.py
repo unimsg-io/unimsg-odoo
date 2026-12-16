@@ -1,5 +1,7 @@
 from datetime import timedelta
+from unittest.mock import patch
 
+from odoo.addons.unimsg.tools.unimsg_api import UnimsgApi
 from odoo.addons.unimsg.tools.unimsg_exception import UnimsgError
 from odoo.exceptions import ValidationError
 from odoo.fields import Datetime
@@ -234,6 +236,43 @@ class TestUnimsgMarketing(UnimsgMaCampaignCase):
         traces = self._run_campaign()
         self.assertEqual(traces.state, "error")
         self.assertEqual(traces.unimsg_message_id.failure_type, "phone_invalid")
+
+    def test_campaign_run_only_queues_messages(self):
+        """The scheduler never waits for unimsg: the messages stay queued."""
+        self.campaign.sync_participants()
+        traces = self.env["marketing.trace"].search(
+            [("activity_id", "=", self.activity.id)]
+        )
+
+        def _forbidden(*args, **kwargs):
+            raise AssertionError("unimsg was called by the campaign run")
+
+        with patch.object(UnimsgApi, "send_message", _forbidden):
+            self.campaign.execute_activities()
+        self.assertEqual(traces.state, "processed")
+        self.assertEqual(traces.unimsg_message_id.state, "outgoing")
+
+    def test_failing_send_leaves_no_half_created_messages(self):
+        """M9: one savepoint around the creation, the traces end in error."""
+        real = type(self.env["unimsg.composer"])._create_unimsg_messages
+
+        def _boom(composer, force_create=False):
+            real(composer, force_create=force_create)  # creates the messages ...
+            raise RuntimeError("boom")  # ... then fails
+
+        self.campaign.sync_participants()
+        with patch.object(
+            type(self.env["unimsg.composer"]), "_create_unimsg_messages", _boom
+        ):
+            self.campaign.execute_activities()
+        traces = self.env["marketing.trace"].search(
+            [("activity_id", "=", self.activity.id)]
+        )
+        self.assertEqual(traces.state, "error")
+        self.assertIn("boom", traces.state_msg)
+        self.assertFalse(
+            self.env["unimsg.message"].search([("template_id", "=", self.template.id)])
+        )
 
     def test_gc_keeps_traced_messages(self):
         """D16: only messages without traces are garbage collected."""

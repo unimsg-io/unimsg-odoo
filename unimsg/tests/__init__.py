@@ -11,3 +11,6 @@ from . import test_button_hook
 from . import test_webhook_url
 from . import test_channel_constraint
 from . import test_preview_theme
+from . import test_async_send
+from . import test_fake_graph
+from . import test_hardening

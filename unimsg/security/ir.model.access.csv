@@ -15,6 +15,6 @@ access_unimsg_template_variable_administrator,access.unimsg.template.variable.ad
 access_unimsg_template_variable_user,access.unimsg.template.variable.user,model_unimsg_template_variable,base.group_user,1,0,0,0
 access_unimsg_contact_identity_user,access.unimsg.contact.identity.user,model_unimsg_contact_identity,base.group_user,1,0,0,0
 access_unimsg_contact_identity_administrator,access.unimsg.contact.identity.admin,model_unimsg_contact_identity,group_unimsg_admin,1,1,1,1
-access_unimsg_webhook_event_administrator,access.unimsg.webhook.event.admin,model_unimsg_webhook_event,group_unimsg_admin,1,0,0,0
+access_unimsg_webhook_event_administrator,access.unimsg.webhook.event.admin,model_unimsg_webhook_event,group_unimsg_admin,1,1,0,0
 access_unimsg_platform_user,access.unimsg.platform.user,model_unimsg_platform,base.group_user,1,0,0,0
 access_unimsg_platform_system_admin,access.unimsg.platform.system.admin,model_unimsg_platform,base.group_system,1,1,1,1

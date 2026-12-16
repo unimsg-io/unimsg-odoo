@@ -3,6 +3,7 @@ declare module "models" {
         unimsgStatus: string,
         unimsgDegraded: boolean,
         unimsgPlatformKey: string|false,
+        unimsgForwarded: boolean,
     }
     export interface Thread {
         unimsg_channel_valid_until: string,

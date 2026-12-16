@@ -1,15 +1,19 @@
 import json
 import logging
+import mimetypes
 import re
 import threading
+import time
 import uuid
 from datetime import timedelta
 
 from markupsafe import Markup, escape
 
-from odoo import _, api, fields, models
+from odoo import Command, _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
-from odoo.tools import groupby, html2plaintext
+from odoo.tools import groupby, html2plaintext, plaintext2html
+
+from odoo.addons.mail.tools.discuss import Store
 
 from odoo.addons.unimsg.tools.error_codes import MAX_AUTOMATIC_ATTEMPTS, classify
 from odoo.addons.unimsg.tools.phone_validation import (
@@ -17,13 +21,22 @@ from odoo.addons.unimsg.tools.phone_validation import (
     unimsg_phone_format,
     unimsg_phone_format_for_blacklist,
 )
-from odoo.addons.unimsg.tools.unimsg_api import MEDIA_LIMITS, UnimsgApi
+from odoo.addons.unimsg.tools.unimsg_api import (
+    MEDIA_LIMITS,
+    MEDIA_RETRY_DELAYS,
+    UnimsgApi,
+)
 from odoo.addons.unimsg.tools.unimsg_exception import UnimsgError
 
 _logger = logging.getLogger(__name__)
 
 DEFAULT_OPT_OUT_KEYWORDS = "stop,unsubscribe,stop promotions,لغو,توقف"
 STATE_ORDER = {"sent": 1, "delivered": 2, "read": 3}
+
+# The send cron works in small committed chunks and stops after this many
+# seconds (it re-triggers itself), so it never hits the cron time limit.
+SEND_CHUNK = 20
+SEND_BUDGET_SECONDS = 60
 
 
 def _word_key(text) -> str:
@@ -125,6 +138,16 @@ class UnimsgMessage(models.Model):
     )
     degraded_note = fields.Char()
     idempotency_key = fields.Char(copy=False, default=lambda self: uuid.uuid4().hex)
+    forwarded = fields.Boolean(
+        copy=False, help="The customer forwarded this message to the conversation."
+    )
+    media_retry_json = fields.Json(
+        copy=False,
+        help="Inbound media that could not be downloaded yet "
+        "(media id, type, name, caption). Retried by a cron.",
+    )
+    media_retry_count = fields.Integer(copy=False)
+    media_retry_after = fields.Datetime(copy=False, index="btree_not_null")
 
     mail_message_id = fields.Many2one("mail.message", index=True)
     body = fields.Html(
@@ -183,7 +206,38 @@ class UnimsgMessage(models.Model):
         messages = super().create(vals_list)
         for message in messages.filtered(lambda m: m.message_type == "inbound"):
             message._apply_opt_out_rules()
+        messages.filtered(lambda m: m.message_type == "outbound")._notify_status()
         return messages
+
+    def write(self, vals):
+        """Push state changes to the open Discuss threads.
+
+        Messages are sent by a cron, so the state moves outside the request of
+        the user who wrote the message: the thread must be told.
+        """
+        res = super().write(vals)
+        if vals.keys() & {"state", "degraded"}:
+            self.filtered(lambda m: m.message_type == "outbound")._notify_status()
+        return res
+
+    def _notify_status(self):
+        """Send the delivery state of the messages to their Discuss thread."""
+        for message in self.sudo():
+            mail_message = message.mail_message_id
+            if mail_message.model != "discuss.channel" or not mail_message.res_id:
+                continue
+            store = Store()
+            store.add(
+                mail_message,
+                {
+                    "unimsgStatus": message.state,
+                    "unimsgDegraded": message.degraded,
+                    "unimsgPlatformKey": message.platform or False,
+                },
+            )
+            self.env["discuss.channel"].browse(mail_message.res_id)._bus_send_store(
+                store
+            )
 
     def _apply_opt_out_rules(self):
         """Opt the sender out on a keyword, back in on any other message (D17)."""
@@ -197,6 +251,15 @@ class UnimsgMessage(models.Model):
         ) not in ("False", "0", "")
         if not opt_out and not opt_in_allowed:
             return
+        self._set_opted_out(opt_out)
+
+    def _set_opted_out(self, opt_out: bool):
+        """Record that the contact of this message (no longer) wants messages.
+
+        Sets the flag of the identity and, for phone numbers, the Odoo phone
+        blacklist, so every module sees it.
+        """
+        self.ensure_one()
         identity = self.identity_id.sudo()
         if identity:
             identity.opted_out = opt_out
@@ -227,6 +290,124 @@ class UnimsgMessage(models.Model):
                 self.recipient,
                 self.id,
             )
+
+    # ------------------------------------------------------------
+    # READ RECEIPTS / TYPING
+    # ------------------------------------------------------------
+
+    @api.model
+    def _mark_read(self, channels, typing=False):
+        """Queue a read receipt (and a typing indicator) for ``channels``.
+
+        Called when an agent opens or answers a thread. Nothing is sent here: the
+        channel remembers the id of the last customer message to acknowledge and
+        a cron tells unimsg, so the agent never waits for the network. Channels
+        whose platform has no read receipts are ignored.
+
+        Args:
+            channels: ``discuss.channel`` records.
+            typing: also show the "typing" indicator to the customer.
+        """
+        queued = False
+        for channel in channels.sudo():
+            if (
+                channel.channel_type != "unimsg"
+                or not channel.unimsg_account_id.platform_id.read_receipts
+            ):
+                continue
+            uid = channel.last_unimsg_mail_message_id.unimsg_message_ids[:1].msg_uid
+            vals = {}
+            if uid and uid != channel.unimsg_read_acked_uid:
+                vals["unimsg_read_pending_uid"] = uid
+            if typing and uid:
+                vals["unimsg_typing_pending"] = True
+            if vals:
+                channel.write(vals)
+                queued = True
+        if queued:
+            self.env.ref("unimsg.ir_cron_send_read_receipts")._trigger()
+
+    # ------------------------------------------------------------
+    # INBOUND MEDIA THAT COULD NOT BE DOWNLOADED YET
+    # ------------------------------------------------------------
+
+    @api.model
+    def _cron_retry_media(self):
+        """Fetch the inbound media that was unavailable when the message came.
+
+        The media id of unimsg lives seven days; the attempts are spread over
+        the first hours (:data:`MEDIA_RETRY_DELAYS`).
+        """
+        messages = self.search(
+            [
+                ("media_retry_json", "!=", False),
+                ("media_retry_after", "<=", fields.Datetime.now()),
+            ],
+            limit=50,
+        )
+        for message in messages:
+            try:
+                with self.env.cr.savepoint():
+                    message._retry_media()
+            except Exception:  # noqa: BLE001 - one media must not stop the others
+                _logger.exception(
+                    "unimsg: media retry of message %s failed", message.id
+                )
+
+    def _retry_media(self):
+        """One attempt to download the media of an inbound message."""
+        self.ensure_one()
+        info = self.media_retry_json or {}
+        try:
+            datas, fetched_mime = UnimsgApi(self.account_id).get_media(info["id"])
+        except UnimsgError as err:
+            count = self.media_retry_count + 1
+            _logger.info("unimsg: media %s still unavailable: %s", info.get("id"), err)
+            if count >= len(MEDIA_RETRY_DELAYS):
+                self.write({"media_retry_json": False, "media_retry_after": False})
+            else:
+                self.write(
+                    {
+                        "media_retry_count": count,
+                        "media_retry_after": fields.Datetime.now()
+                        + timedelta(seconds=MEDIA_RETRY_DELAYS[count]),
+                    }
+                )
+            return
+        mime_type = (info.get("mime_type") or fetched_mime or "").split(";")[0]
+        filename = info.get("filename") or info.get("type", "file") + (
+            mimetypes.guess_extension(mime_type) or ""
+        )
+        mail_message = self.mail_message_id.sudo()
+        attachment = (
+            self.env["ir.attachment"]
+            .sudo()
+            .create(
+                {
+                    "name": filename,
+                    "raw": datas,
+                    "mimetype": mime_type or False,
+                    "res_model": mail_message.model,
+                    "res_id": mail_message.res_id,
+                }
+            )
+        )
+        if info.get("voice"):
+            attachment._set_voice_metadata()
+        mail_message.write(
+            {
+                "attachment_ids": [Command.link(attachment.id)],
+                "body": plaintext2html(info["caption"]) if info.get("caption") else "",
+            }
+        )
+        self.write({"media_retry_json": False, "media_retry_after": False})
+        mail_message._bus_send_store(
+            mail_message,
+            {
+                "attachment_ids": Store.many(mail_message.attachment_ids.sorted("id")),
+                "body": mail_message.body,
+            },
+        )
 
     @api.autovacuum
     def _gc_unimsg_messages(self):
@@ -286,15 +467,19 @@ class UnimsgMessage(models.Model):
         )
         retryable -= cancelled
         cancelled.write({"state": "cancel", "failure_type": "outdated_channel"})
-        retryable.write(
-            {
-                "state": "outgoing",
-                "failure_type": False,
-                "failure_reason": False,
-                "attempt_count": 0,
-                "retry_not_before": False,
-            }
-        )
+        # a new key: unimsg replays the stored answer of a key it accepted, so a
+        # message that failed after acceptance would never really be sent again
+        for message in retryable:
+            message.write(
+                {
+                    "state": "outgoing",
+                    "failure_type": False,
+                    "failure_reason": False,
+                    "attempt_count": 0,
+                    "retry_not_before": False,
+                    "idempotency_key": uuid.uuid4().hex,
+                }
+            )
         self.env.ref("unimsg.ir_cron_send_unimsg_queue")._trigger()
 
     # ------------------------------------------------------------
@@ -303,29 +488,48 @@ class UnimsgMessage(models.Model):
 
     @api.model
     def _send_cron(self):
-        """Send the queued messages (500 per run)."""
-        now = fields.Datetime.now()
-        records = self.search(
-            [
-                ("state", "=", "outgoing"),
-                "|",
-                ("retry_not_before", "=", False),
-                ("retry_not_before", "<=", now),
-            ],
-            order="template_id",
-            limit=500,
-        )
-        records._send_message(
-            with_commit=not getattr(threading.current_thread(), "testing", False)
-        )
-        if len(records) == 500:
-            self.env.ref("unimsg.ir_cron_send_unimsg_queue")._trigger()
+        """Send the queued messages.
 
-    def _send(self, force_send_by_cron=False):
-        """Send now when there is a single message, else queue for the cron."""
-        if len(self) <= 1 and not force_send_by_cron:
-            self._send_message()
-        else:
+        Works in small chunks, commits after each message and stops after
+        :data:`SEND_BUDGET_SECONDS`, then triggers itself again: a slow or
+        unreachable unimsg never holds the cron past its time limit.
+        """
+        started = time.monotonic()
+        with_commit = not getattr(threading.current_thread(), "testing", False)
+        done = 0
+        seen = set()
+        while True:
+            now = fields.Datetime.now()
+            records = self.search(
+                [
+                    ("state", "=", "outgoing"),
+                    ("id", "not in", list(seen)),
+                    "|",
+                    ("retry_not_before", "=", False),
+                    ("retry_not_before", "<=", now),
+                ],
+                order="template_id, id",
+                limit=SEND_CHUNK,
+            )
+            if not records:
+                break
+            if time.monotonic() - started > SEND_BUDGET_SECONDS:
+                self.env.ref("unimsg.ir_cron_send_unimsg_queue")._trigger()
+                break
+            seen.update(records.ids)
+            records._send_message(with_commit=with_commit)
+            done += len(records)
+            self.env["ir.cron"]._notify_progress(done=done, remaining=0)
+
+    def _send(self):
+        """Queue the messages; never call unimsg in the caller's transaction.
+
+        Whatever triggers a message (a click, an automation, a scheduler, the
+        POS) must not wait for the network. The cron is triggered when the
+        transaction commits (and not at all if it rolls back) and sends the
+        message from its own worker; the Discuss thread is told the new state.
+        """
+        if self:
             self.env.ref("unimsg.ir_cron_send_unimsg_queue")._trigger()
 
     def _assert_recipient(self) -> str:
@@ -487,23 +691,26 @@ class UnimsgMessage(models.Model):
             is_duplicate = False
             message_type = "text"
             try:
-                message._assert_recipient()
-                message._check_number_blacklist()
-                message._check_window()
-                message_type, send_vals, is_duplicate = message._build_payload(
-                    sent_keys
-                )
-                parent_wamid = False
-                parent = message.mail_message_id.parent_id.unimsg_message_ids[:1]
-                if parent:
-                    parent_wamid = parent.msg_uid
-                if not is_duplicate:
-                    send_response = message._dispatch(
-                        api,
-                        message_type=message_type,
-                        send_vals=send_vals,
-                        parent_wamid=parent_wamid or "",
+                # whatever fails while preparing or sending this message leaves
+                # the others of the batch untouched
+                with self.env.cr.savepoint():
+                    message._assert_recipient()
+                    message._check_number_blacklist()
+                    message._check_window()
+                    message_type, send_vals, is_duplicate = message._build_payload(
+                        sent_keys
                     )
+                    parent_wamid = False
+                    parent = message.mail_message_id.parent_id.unimsg_message_ids[:1]
+                    if parent:
+                        parent_wamid = parent.msg_uid
+                    if not is_duplicate:
+                        send_response = message._dispatch(
+                            api,
+                            message_type=message_type,
+                            send_vals=send_vals,
+                            parent_wamid=parent_wamid or "",
+                        )
             except UnimsgError as err:
                 message._handle_error(
                     failure_type=err.failure_type,
@@ -514,6 +721,14 @@ class UnimsgMessage(models.Model):
                 )
             except (UserError, ValidationError) as err:
                 message._handle_error(failure_type="unknown", error_message=str(err))
+            except (
+                Exception
+            ) as err:  # noqa: BLE001 - one message must not block the queue
+                _logger.exception("unimsg message %s could not be sent", message.id)
+                message._handle_error(
+                    failure_type="unknown",
+                    error_message=_("Unexpected error: %s", err),
+                )
             else:
                 if is_duplicate:
                     message.state = "cancel"
@@ -522,10 +737,55 @@ class UnimsgMessage(models.Model):
                         message._handle_error(failure_type="unknown")
                     else:
                         if message_type == "template":
-                            message._post_message_in_active_channel()
+                            try:
+                                with self.env.cr.savepoint():
+                                    message._post_message_in_active_channel()
+                            except Exception:  # noqa: BLE001 - the message is sent
+                                _logger.exception(
+                                    "unimsg: channel note of message %s failed",
+                                    message.id,
+                                )
                         message.write(message._get_sent_message_values(send_response))
+                        if message_type == "template":
+                            message._send_header_media_apart(api)
             if with_commit:
                 self._cr.commit()
+
+    def _send_header_media_apart(self, api):
+        """Send the media header of a template as a message of its own (D15).
+
+        Only for channels that cannot carry a media header in the template: the
+        text went first, the file follows. A failure is recorded on the message
+        but does not undo the template that was already delivered.
+        """
+        self.ensure_one()
+        template = self.template_id
+        if (
+            template.header_type not in ("image", "video", "document")
+            or self.account_id.platform_id.template_media_header
+        ):
+            return
+        attachment = self.mail_message_id.attachment_ids[:1]
+        if not attachment:
+            return
+        try:
+            with self.env.cr.savepoint():
+                vals = self._prepare_attachment_vals(attachment, self.account_id)
+                api.send_message(
+                    to=self._assert_recipient(),
+                    message_type=vals["type"],
+                    send_vals=vals[vals["type"]],
+                    idempotency_key=uuid.uuid4().hex,
+                    callback_data=str(self.id),
+                )
+        except Exception as err:  # noqa: BLE001 - the template itself was sent
+            _logger.warning("unimsg: header media of message %s: %s", self.id, err)
+            self.write(
+                {
+                    "degraded": True,
+                    "degraded_note": _("The template header file could not be sent."),
+                }
+            )
 
     def _handle_error(
         self,
@@ -548,6 +808,10 @@ class UnimsgMessage(models.Model):
                 pass
             values["error_details"] = details or False
             if state == "outgoing":
+                # unimsg answered with an error (or the message failed after it
+                # was accepted): the stored answer of the old key must not be
+                # replayed by the next attempt
+                values["idempotency_key"] = uuid.uuid4().hex
                 attempts = self.attempt_count + 1
                 values["attempt_count"] = attempts
                 if attempts >= MAX_AUTOMATIC_ATTEMPTS:
@@ -572,6 +836,14 @@ class UnimsgMessage(models.Model):
                     )
         values.update({"failure_type": failure_type or "unknown", "state": state})
         self.write(values)
+        if state == "outgoing" and values.get("retry_not_before"):
+            # wake the send cron when the retry is due, not at its next interval
+            self.env.ref("unimsg.ir_cron_send_unimsg_queue")._trigger(
+                at=values["retry_not_before"]
+            )
+        if values.get("error_code") == 131050:
+            # unimsg knows that the contact opted out: learn it, stop trying
+            self._set_opted_out(True)
 
     def _post_message_in_active_channel(self):
         """Tell the active channel that a template was sent to its contact."""

@@ -2,6 +2,35 @@
 
 ## 18.0.1.0.0
 
+- Sending is asynchronous: `unimsg.message._send()` only queues the message and wakes
+  the send cron, so a click, an automation, a scheduler, the POS or a marketing run never
+  waits for unimsg. The cron works in committed chunks with a time budget, isolates every
+  message in a savepoint (one broken message no longer blocks the queue) and pushes each
+  state change to the open Discuss thread.
+- A retry of a message that failed after unimsg accepted it (failed status, Resend) now
+  uses a new `Idempotency-Key`; before, unimsg replayed the old answer and nothing was
+  sent again.
+- A `131050` answer (contact opted out at unimsg) is learned: identity flag and phone
+  blacklist.
+- Webhook: every entry of a body is stored (the dedupe hash includes the entry), and
+  unimsg admins can use the Retry button (write access on webhook events).
+- Template states or categories unknown to the module (Meta's `FLAGGED`, `REINSTATED`,
+  anything new) are mapped or ignored instead of failing the webhook, the poll or an import;
+  the pending-template poll isolates each template.
+- API client: responses are streamed and refused beyond the limit (10 MB for JSON, the
+  channel media limits for downloads) instead of being read in full first.
+- Inbound media that could not be downloaded is retried by a cron (1 min to 6 h; the
+  media id lives 7 days) and attached to the message when it arrives.
+- Read receipts and the typing indicator (queued, sent by a cron; only on channels with
+  read receipts; typing at most every 10 s).
+- "Forwarded" badge on forwarded inbound messages.
+- Per-user setting *Open Unimsg Chats Automatically* (user preferences).
+- Template header: the form warns when the channel cannot carry a media header or the
+  file exceeds its size limit; platform flag `template_media_header` sends the file as a
+  media message after the text where the channel cannot carry it (D21).
+- Tests: `FakeGraphServer` (an in-process unimsg Graph facade; the real `UnimsgApi` runs
+  against it), async-send, hardening and integration tests.
+
 - Translations: `.pot` files for every module and `.po` files for ar, de, es, fa, fr, he,
   id, it, ja, nl, pl, pt, pt_BR, ru, tr, uk, vi and zh_CN. Persian, French and Arabic are
   complete; the other languages reuse the terms Odoo already translates.

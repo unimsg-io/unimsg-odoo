@@ -90,5 +90,6 @@ class MailMessage(models.Model):
                     "unimsgStatus": unimsg_message.state,
                     "unimsgDegraded": unimsg_message.degraded,
                     "unimsgPlatformKey": unimsg_message.platform or False,
+                    "unimsgForwarded": unimsg_message.forwarded,
                 },
             )

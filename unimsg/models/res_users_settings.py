@@ -9,3 +9,10 @@ class ResUsersSettings(models.Model):
         default=True,
         help="If checked, the Unimsg category is open in the discuss sidebar",
     )
+    unimsg_auto_open_chat_window = fields.Boolean(
+        string="Open Unimsg Chats Automatically",
+        default=True,
+        help="Open a chat window when a customer writes on a unimsg channel. "
+        "With several channels it can get noisy: switch it off to only get the "
+        "counter and the notification.",
+    )

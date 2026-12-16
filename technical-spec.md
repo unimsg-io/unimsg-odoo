@@ -120,6 +120,11 @@ Items 1–5 are plan §14 (1 = R1 `to=user_id`, 2 = live host, 3 = `GRAPH_PUBLIC
 | D17 | Inbound non-opt-out message removes the blacklist entry (reference behaviour) | **DECIDED: keep** (parity), plus an explicit note on the partner; setting `unimsg.optin_on_inbound` (default on) |
 | D18 | Composer free-text storage: 10 fixed fields (reference) vs lines | **fixed fields, as the reference** (follows the parity rule you set); no `unimsg.composer.line` |
 | D19 | Bridge demo templates have no account until the admin runs "Set up demo templates" | yes |
+| D20 | Sending never happens in the caller's transaction | **`unimsg.message._send()` only queues** and triggers the send cron (woken at commit, nothing if the transaction rolls back); the cron works in committed chunks with a time budget and pushes every state change to the open Discuss thread. Clicks, automations, schedulers, the POS and marketing runs therefore never wait for unimsg. Replaces the reference's "one message: send inline" |
+| D21 | Template media header on a channel that cannot carry it (refines D15) | platform flag `template_media_header` (default on): when off, the template goes without the header and the file follows as a media message; the template form warns, also when the file exceeds the channel's size limit. **[VERIFY]** which seeded channels need the flag off |
+| D22 | `Send Unimsg Message` on a deletion automation | refused like the mail/follower/activity actions, by the auto-install bridge `unimsg_base_automation` (the core must not depend on `base_automation`) |
+| D23 | Retry of a message that failed after unimsg accepted it | new `Idempotency-Key` (unimsg replays the stored answer of an accepted key for 24 h); the key is kept only after a network timeout |
+| D24 | Read receipts and typing | queued on the channel (`unimsg_read_pending_uid`), sent by a cron; only on platforms with `read_receipts`; typing at most every 10 s |
 
 ## 6. Build order refinements (plan §9)
 

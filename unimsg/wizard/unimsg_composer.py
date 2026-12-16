@@ -480,9 +480,19 @@ class UnimsgComposer(models.TransientModel):
         return self.env["unimsg.message"]
 
     def _send_unimsg_template(self, force_send_by_cron=False):
+        """Log the messages on the documents and queue them for sending.
+
+        Nothing is sent in this transaction: a cron sends the queue from its own
+        worker, so the click (or the automation, scheduler or POS) that got here
+        never waits for unimsg.
+
+        Args:
+            force_send_by_cron: for automatic senders; an invalid number marks
+                its message as failed instead of raising an error to a user.
+        """
         messages = self._create_unimsg_messages(force_create=force_send_by_cron)
         if messages:
-            messages._send(force_send_by_cron=force_send_by_cron)
+            messages._send()
             return messages
         return self.env["unimsg.message"]
 

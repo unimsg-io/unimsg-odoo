@@ -196,7 +196,7 @@ class TestUnimsgSchedule(EventCase, UnimsgCommon):
     @users("user_eventmanager")
     def test_unimsg_schedule(self):
         test_event = self.env["event.event"].browse(self.test_event.ids)
-        with self.mockUnimsgGateway():
+        with self.mockUnimsgGateway(flush=False):
             new_regs = self._create_registrations(test_event, 3)
 
         sub_scheduler = self.env["event.mail"].search(
@@ -219,7 +219,7 @@ class TestUnimsgSchedule(EventCase, UnimsgCommon):
         )
         with self.mock_datetime_and_now(
             test_event.date_begin + timedelta(days=-3, hours=1)
-        ), self.mockUnimsgGateway():
+        ), self.mockUnimsgGateway(flush=False):
             before.execute()
         self.assertTrue(before.mail_done)
         self.assertEqual(before.mail_count_done, 5)
@@ -235,7 +235,9 @@ class TestUnimsgSchedule(EventCase, UnimsgCommon):
         before.mail_count_done = 0
         before.mail_done = False
         existing = self._unimsg_messages(test_event.registration_ids)
-        with self.mock_datetime_and_now(self.reference_now), self.mockUnimsgGateway():
+        with self.mock_datetime_and_now(self.reference_now), self.mockUnimsgGateway(
+            flush=False
+        ):
             before.execute()
         new = self._unimsg_messages(test_event.registration_ids) - existing
         self.assertEqual(len(new), 3, "no message for draft and cancelled regs")
@@ -257,7 +259,7 @@ class TestUnimsgSchedule(EventCase, UnimsgCommon):
         ):
             with self.mock_datetime_and_now(
                 self.reference_now + timedelta(days=3)
-            ), self.mockUnimsgGateway():
+            ), self.mockUnimsgGateway(flush=False):
                 cron.method_direct_trigger()
         self.assertFalse(before.mail_done)
 
@@ -267,7 +269,7 @@ class TestUnimsgSchedule(EventCase, UnimsgCommon):
         self.test_event.registration_ids.unlink()
         with self.mock_datetime_and_now(
             self.reference_now + timedelta(days=3)
-        ), self.mockUnimsgGateway():
+        ), self.mockUnimsgGateway(flush=False):
             cron.method_direct_trigger()
 
     @mute_logger("odoo.addons.unimsg_event.models.event_mail")
@@ -284,7 +286,7 @@ class TestUnimsgSchedule(EventCase, UnimsgCommon):
         ).unlink()
         with self.mock_datetime_and_now(
             self.reference_now + timedelta(days=3)
-        ), self.mockUnimsgGateway():
+        ), self.mockUnimsgGateway(flush=False):
             cron.method_direct_trigger()
         self.assertFalse(before.mail_done)
 
@@ -308,7 +310,7 @@ class TestUnimsgSchedule(EventCase, UnimsgCommon):
 
         with patch.object(
             type(self.env["unimsg.composer"]), "_send_unimsg_template", _patched
-        ), self.mockUnimsgGateway():
+        ), self.mockUnimsgGateway(flush=False):
             registration = self.env["event.registration"].create(
                 {
                     "email": "test@email.com",
@@ -345,7 +347,7 @@ class TestUnimsgSchedule(EventCase, UnimsgCommon):
                 ]
             }
         )
-        with self.mockUnimsgGateway():
+        with self.mockUnimsgGateway(flush=False):
             registration = self.env["event.registration"].create(
                 {
                     "email": "test@email.com",
@@ -364,7 +366,7 @@ class TestUnimsgSchedule(EventCase, UnimsgCommon):
     @users("user_eventmanager")
     def test_unimsg_schedule_fail_registration_template_removed(self):
         self.tpl_sub.sudo().unlink()
-        with self.mockUnimsgGateway():
+        with self.mockUnimsgGateway(flush=False):
             registration = self.env["event.registration"].create(
                 {
                     "email": "test@email.com",

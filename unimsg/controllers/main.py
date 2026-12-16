@@ -95,7 +95,7 @@ class UnimsgWebhook(http.Controller):
         Account = request.env["unimsg.account"].sudo()
         Event = request.env["unimsg.webhook.event"].sudo()
         created = False
-        for entry in entries:
+        for entry_index, entry in enumerate(entries):
             waba = entry.get("id")
             for index, change in enumerate(entry.get("changes", [])):
                 value = change.get("value") or {}
@@ -113,7 +113,11 @@ class UnimsgWebhook(http.Controller):
                 if not account:
                     _logger.warning("unimsg webhook rejected (signature or account)")
                     return forbidden
-                digest = hashlib.sha256(raw + str(index).encode()).hexdigest()
+                # one body can carry several entries: the position of the change
+                # must include the entry, or the second entry would look like a
+                # duplicate of the first (entry 0 keeps the historical key)
+                position = f"{entry_index}:{index}" if entry_index else str(index)
+                digest = hashlib.sha256(raw + position.encode()).hexdigest()
                 if Event._store(account, digest, change.get("field"), value):
                     created = True
                 account.last_webhook_at = request.env.cr.now()

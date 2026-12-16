@@ -7,6 +7,26 @@ from odoo.osv import expression
 class DiscussChannelMember(models.Model):
     _inherit = "discuss.channel.member"
 
+    def _set_last_seen_message(self, message, notify=True):
+        """Tell unimsg (queued) that an agent read the customer's messages."""
+        res = super()._set_last_seen_message(message, notify=notify)
+        agents = self.filtered(
+            lambda m: m.channel_id.channel_type == "unimsg"
+            and m.partner_id != m.channel_id.unimsg_partner_id
+        )
+        self.env["unimsg.message"]._mark_read(agents.channel_id)
+        return res
+
+    def _notify_typing(self, is_typing):
+        """Show the agent's typing to the customer (queued, throttled)."""
+        res = super()._notify_typing(is_typing)
+        if is_typing:
+            self.filtered(
+                lambda m: m.channel_id.channel_type == "unimsg"
+                and m.partner_id != m.channel_id.unimsg_partner_id
+            ).channel_id._unimsg_send_typing()
+        return res
+
     @api.autovacuum
     def _gc_unpin_unimsg_channels(self):
         """Unpin read unimsg conversations idle for a day (five if unread).

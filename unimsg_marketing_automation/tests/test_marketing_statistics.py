@@ -1,6 +1,5 @@
 from datetime import timedelta
 
-from odoo import Command
 from odoo.fields import Datetime
 from odoo.tests import tagged
 

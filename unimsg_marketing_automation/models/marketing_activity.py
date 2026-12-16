@@ -166,31 +166,33 @@ class MarketingActivity(models.Model):
         now = self.env.cr.now()
         template = self.unimsg_template_id
         try:
-            composer = (
-                self.env["unimsg.composer"]
-                .with_context(active_model=self.model_name)
-                .create(
-                    {
-                        "res_model": self.model_name,
-                        "res_ids": json.dumps(res_ids),
-                        "template_id": template.id,
-                        "account_id": template.account_id.id,
-                        "batch_mode": True,
-                    }
+            # one savepoint: a failure leaves no half-created messages behind
+            with self.env.cr.savepoint():
+                composer = (
+                    self.env["unimsg.composer"]
+                    .with_context(active_model=self.model_name)
+                    .create(
+                        {
+                            "res_model": self.model_name,
+                            "res_ids": json.dumps(res_ids),
+                            "template_id": template.id,
+                            "account_id": template.account_id.id,
+                            "batch_mode": True,
+                        }
+                    )
                 )
-            )
-            messages = composer._create_unimsg_messages(force_create=True)
-            by_res_id = {m.mail_message_id.res_id: m for m in messages}
-            for trace in traces:
-                message = by_res_id.get(trace.res_id, self.env["unimsg.message"])
-                if message:
-                    trace.unimsg_message_id = message.id
-                    if not message.recipient_formatted and message.state != "error":
-                        message.write(
-                            {"state": "error", "failure_type": "phone_invalid"}
-                        )
-            # at most 500 messages are sent at one go; more than one go by cron
-            messages._send()
+                messages = composer._create_unimsg_messages(force_create=True)
+                by_res_id = {m.mail_message_id.res_id: m for m in messages}
+                for trace in traces:
+                    message = by_res_id.get(trace.res_id, self.env["unimsg.message"])
+                    if message:
+                        trace.unimsg_message_id = message.id
+                        if not message.recipient_formatted and message.state != "error":
+                            message.write(
+                                {"state": "error", "failure_type": "phone_invalid"}
+                            )
+                # queued only: the send cron delivers them, in its own worker
+                messages._send()
         except Exception as err:  # noqa: BLE001 - traces must end in a state
             _logger.warning(
                 "Marketing Automation: activity <%s> failed to send: %s", self.id, err

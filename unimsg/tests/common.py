@@ -12,10 +12,15 @@ class MockUnimsgGateway:
     """Patch the transport (``UnimsgApi``) so nothing leaves the process."""
 
     @contextmanager
-    def mockUnimsgGateway(self, responses=None):
-        """Fake ``send_message``.
+    def mockUnimsgGateway(self, responses=None, flush=True):
+        """Fake ``send_message`` and run the send cron when the block ends.
+
+        Sending is asynchronous (``unimsg.message._send`` only queues), so what
+        the block queued is delivered, through the fake, when it exits, unless
+        ``flush`` is False (to assert that something stays queued).
 
         Args:
+            flush: run the send cron when the block ends.
             responses: optional list consumed one per call; an
                 ``UnimsgError`` instance is raised, a dict is returned.
         """
@@ -37,8 +42,11 @@ class MockUnimsgGateway:
                 if isinstance(item, Exception):
                     raise item
                 return item
+            uid = f"test_um_{len(self._sent)}"
+            while self.env["unimsg.message"].search_count([("msg_uid", "=", uid)]):
+                uid += "x"  # blocks of one test share the database
             return {
-                "msg_uid": f"test_um_{len(self._sent)}",
+                "msg_uid": uid,
                 "wa_id": to,
                 "degraded": False,
                 "degraded_note": "",
@@ -48,6 +56,9 @@ class MockUnimsgGateway:
             UnimsgApi, "mark_read", lambda *a, **k: True
         ):
             yield
+            # messages are only queued by what the test did: the cron sends them
+            if flush:
+                self.env["unimsg.message"].sudo()._send_cron()
 
 
 class MockIncomingUnimsg:

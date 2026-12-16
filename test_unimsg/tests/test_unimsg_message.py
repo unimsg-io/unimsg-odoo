@@ -125,7 +125,8 @@ class TestUnimsgMessage(UnimsgFullCase):
         composer = self._instanciate_unimsg_composer_from_records(
             template, test_records
         )
-        with self.mockUnimsgGateway():
+        # a batch is queued: the cron has not sent it yet
+        with self.mockUnimsgGateway(flush=False):
             composer.action_send_unimsg_template()
         for record, number, number_formatted in zip(
             test_records, self.mobile_numbers, self.mobile_numbers_formatted_wa

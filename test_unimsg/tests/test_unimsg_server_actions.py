@@ -23,7 +23,7 @@ class TestUnimsgServerAction(UnimsgFullCase):
             "active_model": "unimsg.test.base",
             "active_ids": self.test_base_records.ids,
         }
-        with self.with_user("employee"), self.mockUnimsgGateway():
+        with self.with_user("employee"), self.mockUnimsgGateway(flush=False):
             self.test_server_action.with_context(**context).run()
         self.assertUnimsgMessageFromRecord(
             self.test_base_record_nopartner, status="outgoing"

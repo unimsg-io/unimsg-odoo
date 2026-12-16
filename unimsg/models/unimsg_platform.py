@@ -56,6 +56,13 @@ class UnimsgPlatform(models.Model):
         string="Text markup",
         help="The channel renders *bold*/_italic_ markup.",
     )
+    template_media_header = fields.Boolean(
+        string="Media header in templates",
+        default=True,
+        help="The channel delivers the image/video/document header of a template "
+        "together with its text. When off, the file is sent as a separate "
+        "message right after the text.",
+    )
     window_default = fields.Boolean(
         string="24h window by default",
         help="Default of the account window policy: enforce for this platform.",

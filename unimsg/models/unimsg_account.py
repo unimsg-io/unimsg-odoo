@@ -18,7 +18,7 @@ from odoo.addons.unimsg.tools.phone_validation import (
     normalize_digits,
     unimsg_phone_format,
 )
-from odoo.addons.unimsg.tools.unimsg_api import UnimsgApi
+from odoo.addons.unimsg.tools.unimsg_api import MEDIA_RETRY_DELAYS, UnimsgApi
 from odoo.addons.unimsg.tools.unimsg_exception import UnimsgError
 
 _logger = logging.getLogger(__name__)
@@ -628,6 +628,9 @@ class UnimsgAccount(models.Model):
                             .sudo()
                             .search([("message_ids", "in", parent_id.id)], limit=1)
                         )
+            forwarded = bool(
+                context.get("forwarded") or context.get("frequently_forwarded")
+            )
             identifiers = self._build_identifiers(msg, value.get("contacts"))
             if not channel:
                 channel = self._find_active_channel_from_identifiers(
@@ -648,7 +651,19 @@ class UnimsgAccount(models.Model):
             kwargs_or_skip = self._inbound_content(api, msg, channel, kwargs)
             if kwargs_or_skip is None:
                 continue
-            channel.message_post(unimsg_inbound_msg_uid=msg["id"], **kwargs_or_skip)
+            extra = {"forwarded": forwarded}
+            retry = kwargs_or_skip.pop("_media_retry", None)
+            if retry:
+                extra.update(
+                    media_retry_json=retry,
+                    media_retry_after=fields.Datetime.now()
+                    + timedelta(seconds=MEDIA_RETRY_DELAYS[0]),
+                )
+            channel.message_post(
+                unimsg_inbound_msg_uid=msg["id"],
+                unimsg_inbound_extra=extra,
+                **kwargs_or_skip,
+            )
 
     def _inbound_content(self, api, msg, channel, kwargs):
         """Fill ``kwargs`` (body, attachments) from an inbound message.
@@ -680,6 +695,15 @@ class UnimsgAccount(models.Model):
                 kwargs["body"] = plaintext2html(
                     (media.get("caption") or "") + "\n" + _("[attachment unavailable]")
                 )
+                # the media id lives seven days: a cron tries again
+                kwargs["_media_retry"] = {
+                    "id": media.get("id"),
+                    "type": message_type,
+                    "mime_type": mime_type,
+                    "filename": filename,
+                    "caption": media.get("caption") or "",
+                    "voice": bool(media.get("voice")),
+                }
                 datas = None
             if datas is not None:
                 mime_type = mime_type or fetched_mime

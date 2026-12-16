@@ -14,6 +14,9 @@ Never install it in production.
 """,
     "depends": ["contacts", "mail", "portal", "phone_validation", "unimsg"],
     "data": ["security/ir.model.access.csv"],
+    "assets": {
+        "web.assets_tests": ["test_unimsg/static/tests/tours/**/*"],
+    },
     "installable": True,
     "auto_install": False,
 }

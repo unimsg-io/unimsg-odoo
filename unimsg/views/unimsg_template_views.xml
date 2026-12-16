@@ -6,6 +6,7 @@
         <field name="arch" type="xml">
             <form string="Unimsg Template">
                 <field name="has_invalid_button_number" invisible="1"/>
+                <field name="header_warning" invisible="1"/>
                 <header>
                     <field name="has_action" invisible="1"/>
                     <button name="button_reset_to_draft"
@@ -36,6 +37,9 @@
                 </header>
                 <div class="alert alert-warning mb0 pb8" role="alert" invisible="not has_invalid_button_number">
                     The phone number set in "Buttons" does not look correct.
+                </div>
+                <div class="alert alert-warning mb0 pb8" role="alert" invisible="not header_warning">
+                    <field name="header_warning" readonly="1" nolabel="1"/>
                 </div>
                 <div class="alert alert-danger mb0 pb8" role="alert" invisible="status != 'rejected' or not review_note">
                     <field name="review_note" readonly="1" nolabel="1"/>

@@ -30,12 +30,21 @@ Unimsg deltas:
 - Step 9: classification via `classify(code, details)`; `Retry-After` ⇒ `outgoing` with `retry_not_before`; **max 3 automatic attempts** counted in `attempt_count`.
 - Step 10: after success also writes `recipient_wa_id` from `contacts[0].wa_id`; commit granularity unchanged.
 
+
+**Unimsg deltas (D20, D21, D23)**
+- The loop runs only in the send cron (`_send_cron`), never in the transaction that queued the message. The cron takes chunks of 20 ordered by template, commits after each message, stops after 60 s and triggers itself again.
+- Each message runs inside a **savepoint** with a catch-all: whatever raises (a template that cannot render, a missing record, a bug) marks *that* message `error`/`unknown` and the batch goes on. The "channel note" and the "header media apart" steps after a successful send are also isolated: the message is sent whatever they do.
+- Every state change (queued, sent, failed, delivered, read) is pushed to the Discuss thread with the `unimsgStatus` of the message.
+- A retry after unimsg answered with an error, or after a failed *status*, uses a **new `Idempotency-Key`** (the gateway replays the answer stored for an accepted key); a network timeout keeps the key.
+- A `131050` answer (the contact opted out at unimsg) is learned: identity flag and `phone.blacklist`, so the next sends are refused locally.
+- Template on a channel with `template_media_header` off: the template is sent without its media header and the file follows as a media message (D21).
+
 ## F2 — Composer → messages (template send from any record)
 
 1. Entry points: chatter button, phone-field button (opens composer with `default_phone`), bulk action bound by *Allow Multi*, server action (`force_send_by_cron=True`), bridges (POS/event/website-sale/hr-referral/payment).
 2. `default_get` picks the first usable approved template for the model or raises (`RedirectWarning` for admins).
 3. User edits free-text values; preview computed from the first record.
-4. `action_send_…` → `_check_dynamic_button_placeholders` → `_create_messages(force_create)` (log a mail message per record with the rendered body and **a `unimsg_message` message type**, create `unimsg.message(state=outgoing or error)`) → `_send(force_send_by_cron)`: ≤1 message inline, else the cron is triggered.
+4. `action_send_…` → `_check_dynamic_button_placeholders` → `_create_messages(force_create)` (log a mail message per record with the rendered body and **a `unimsg_message` message type**, create `unimsg.message(state=outgoing or error)`) → `_send()`: **always queued** (D20), the cron is triggered and sends from its own worker; `force_send_by_cron` only decides whether an invalid number raises or becomes an error message.
 5. Phone invalid: **single mode raises** `ValidationError` (from `phone_format`); batch / forced mode creates the message in `error`/`phone_invalid` and continues.
 
 Unimsg deltas: recipient resolution per platform (`plan.md` §7.9); a template that belongs to account A may only be sent through A (`account_id` copied from the template); the composer warns when the platform degrades the template; batch mode shows "N recipients have no identity on this platform".
