@@ -20,7 +20,7 @@
                 <field name="failure_type" optional="hide"/>
                 <field name="failure_reason" optional="hide"/>
                 <button name="button_resend" string="Retry" type="object" icon="redo" invisible="state not in ['error', 'cancel']"/>
-                <button name="button_cancel_send" string="Cancel" type="object" icon="cancel" invisible="state != 'outgoing'"/>
+                <button name="button_cancel_send" string="Cancel" type="object" icon="cancel" icon_class="oi-filled" invisible="state != 'outgoing'"/>
             </list>
         </field>
     </record>
@@ -85,9 +85,9 @@
                 <filter string="Failed Messages" name="filter_state_error" domain="[('state', '=', 'error')]"/>
                 <filter string="Degraded" name="filter_degraded" domain="[('degraded', '=', True)]"/>
                 <separator/>
-                <filter string="Last Week" name="last_week" domain="[('create_date', '&gt;=', 'today -7d')]"/>
-                <filter string="Last Month" name="last_month" domain="[('create_date', '&gt;=', 'today -30d')]"/>
-                <filter string="Last Year" name="last_year" domain="[('create_date', '&gt;=', 'today -365d')]"/>
+                <filter string="Last Week" name="last_week" domain="[('create_date', '&gt;=', 'today -7d'), ('create_date', '&lt;', 'today')]"/>
+                <filter string="Last Month" name="last_month" domain="[('create_date', '&gt;=', 'today -30d'), ('create_date', '&lt;', 'today')]"/>
+                <filter string="Last Year" name="last_year" domain="[('create_date', '&gt;=', 'today -365d'), ('create_date', '&lt;', 'today')]"/>
                 <separator/>
                 <filter string="Create Date" name="filter_create_date" date="create_date"/>
                 <group>

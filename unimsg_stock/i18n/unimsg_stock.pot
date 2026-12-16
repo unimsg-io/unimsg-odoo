@@ -1,0 +1,100 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* unimsg_stock
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 13:53+0000\n"
+"PO-Revision-Date: 2026-12-16 13:53+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: unimsg_stock
+#: model:ir.module.module,description:base.module_unimsg_stock
+msgid ""
+"# Unimsg Stock\n"
+"\n"
+"Send a unimsg message when a delivery order is validated.\n"
+"\n"
+"Adds a *Unimsg* option to the stock *Text Confirmation* setting (next to SMS)\n"
+"and a template picker. It does not need `stock_enterprise`; it coexists with\n"
+"the enterprise WhatsApp option. Demo templates ship without an account; run the\n"
+"*Unimsg: set up unimsg_stock demo templates* action on an account to bind them.\n"
+msgstr ""
+
+#. module: unimsg_stock
+#: model_terms:ir.ui.view,arch_db:unimsg_stock.res_config_settings_view_form
+msgid "Choose a template..."
+msgstr ""
+
+#. module: unimsg_stock
+#: model:ir.model,name:unimsg_stock.model_res_company
+msgid "Company"
+msgstr ""
+
+#. module: unimsg_stock
+#: model:ir.model,name:unimsg_stock.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: unimsg_stock
+#: model:ir.model.fields,field_description:unimsg_stock.field_res_company__display_name
+#: model:ir.model.fields,field_description:unimsg_stock.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:unimsg_stock.field_stock_picking__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: unimsg_stock
+#: model:ir.model.fields,field_description:unimsg_stock.field_res_company__id
+#: model:ir.model.fields,field_description:unimsg_stock.field_res_config_settings__id
+#: model:ir.model.fields,field_description:unimsg_stock.field_stock_picking__id
+msgid "ID"
+msgstr ""
+
+#. module: unimsg_stock
+#: model:ir.model.fields,help:unimsg_stock.field_res_company__stock_confirmation_unimsg_template_id
+#: model:ir.model.fields,help:unimsg_stock.field_res_config_settings__stock_confirmation_unimsg_template_id
+msgid "Send a unimsg message to the customer once the order is delivered."
+msgstr ""
+
+#. module: unimsg_stock
+#: model:ir.module.module,summary:base.module_unimsg_stock
+msgid "Send unimsg messages when a delivery is validated."
+msgstr ""
+
+#. module: unimsg_stock
+#: model:ir.model.fields,field_description:unimsg_stock.field_res_company__stock_confirmation_type
+msgid "Stock Confirmation Type"
+msgstr ""
+
+#. module: unimsg_stock
+#: model:ir.model,name:unimsg_stock.model_stock_picking
+msgid "Transfer"
+msgstr ""
+
+#. module: unimsg_stock
+#: model:ir.model.fields.selection,name:unimsg_stock.selection__res_company__stock_confirmation_type__unimsg
+msgid "Unimsg"
+msgstr ""
+
+#. module: unimsg_stock
+#: model:ir.module.module,shortdesc:base.module_unimsg_stock
+msgid "Unimsg Stock"
+msgstr ""
+
+#. module: unimsg_stock
+#: model:ir.model.fields,field_description:unimsg_stock.field_res_company__stock_confirmation_unimsg_template_id
+#: model:ir.model.fields,field_description:unimsg_stock.field_res_config_settings__stock_confirmation_unimsg_template_id
+msgid "Unimsg Template"
+msgstr ""
+
+#. module: unimsg_stock
+#: model:ir.actions.server,name:unimsg_stock.ir_actions_server_unimsg_stock_setup_templates
+msgid "Unimsg: set up unimsg_stock demo templates"
+msgstr ""

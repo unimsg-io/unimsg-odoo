@@ -209,7 +209,7 @@ class TestFakeGraph(UnimsgCommon, MockIncomingUnimsg):
         template = self._make_template(
             account_id=self.fake.id,
             header_type="image",
-            header_attachment_ids=[(6, 0, attachment.ids)],
+            header_attachment_id=attachment.id,
         )
         self._send_template(template=template)
         self._flush()
@@ -226,7 +226,7 @@ class TestFakeGraph(UnimsgCommon, MockIncomingUnimsg):
         template = self._make_template(
             account_id=self.fake.id,
             header_type="image",
-            header_attachment_ids=[(6, 0, attachment.ids)],
+            header_attachment_id=attachment.id,
         )
         self._send_template(template=template)
         self._flush()

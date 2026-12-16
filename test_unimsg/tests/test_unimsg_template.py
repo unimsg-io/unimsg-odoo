@@ -14,6 +14,7 @@ class TestUnimsgTemplate(UnimsgFullCase):
                 "model_id": self.env["ir.model"]._get_id(self.test_base_records._name),
                 "name": "Unimsg Template",
                 "phone_field": "customer_id.phone",
+                "use_default_recipient": False,
                 "template_name": "phone_field_chain",
                 "status": "approved",
                 "account_id": self.account.id,

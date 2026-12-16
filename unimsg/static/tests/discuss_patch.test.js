@@ -57,11 +57,12 @@ test("whatsapp conversations: basic actions rendering", async () => {
     await openDiscuss(channelId);
     await contains(".o-mail-DiscussContent-threadName", { value: "WhatsApp 1" });
     await click("[title='Chat Actions']");
-    await contains(".o-dropdown-item", { count: 5 });
+    await contains(".o-dropdown-item", { count: 6 });
     await contains(".o-dropdown-item:text('Invite People')");
     await contains(".o-dropdown-item:text('Add to Favorites')");
     await contains(".o-dropdown-item:text('Mute Conversation')");
     await contains(".o-dropdown-item:text('View Recordings')");
+    await contains(".o-dropdown-item:text('Advanced Settings')");
     await contains(".o-dropdown-item:text('Hide Until New Message')");
 });
 

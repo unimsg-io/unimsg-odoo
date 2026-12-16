@@ -34,6 +34,21 @@
                         <button type="object" name="action_open_messages" class="oe_stat_button" icon="mail">
                             <field name="messages_count" string="Messages" widget="statinfo"/>
                         </button>
+                        <field name="debug_logging" invisible="1"/>
+                        <button name="action_debug" invisible="debug_logging"
+                            groups="base.group_erp_manager"
+                            class="oe_stat_button" type="object" icon="code">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text text-danger">No debug</span>
+                            </div>
+                        </button>
+                        <button name="action_stop_debug" invisible="not debug_logging"
+                            groups="base.group_erp_manager"
+                            class="oe_stat_button" type="object" icon="code">
+                            <div class="o_stat_info">
+                                <span class="text-success">Debug requests</span>
+                            </div>
+                        </button>
                     </div>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                     <field name="platform_icon_url" widget="image_url" class="oe_avatar" options="{'size': [40, 40]}"/>

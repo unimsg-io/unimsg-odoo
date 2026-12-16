@@ -1,5 +1,52 @@
 # Changelog
 
+## 20.0.1.3.0
+
+- Templates: new *Default Recipient* option (`use_default_recipient`, on by default). The
+  composer then resolves the number with `_phone_get_recipients_info()`; otherwise the
+  explicit `phone_field` is used (default `phone`, the `mobile` fallback is gone, no longer
+  required). `phone_sanitized.phone` is a safe phone field. Existing templates with a phone
+  field keep it (pre-migration).
+- Templates: variable type `user_mobile` is now `user_phone` (migrated).
+- Templates: `header_attachment_ids` (many2many) became `header_attachment_id` (many2one;
+  a template owns its attachment, one owned elsewhere is copied). Pre-migration keeps the
+  first attachment; the old relation table is left in place.
+- Templates: named variables (`variable_type` Number | Name, `{{customer_name}}`): format
+  checks, sync parsing of `*_named_params`, `parameter_name` in the send components, header
+  variable no longer hard-coded `{{1}}`, composer free texts follow the order of the body.
+  The submit payload adds `parameter_format: "named"` only for named templates (positional
+  payloads are unchanged); the unimsg Graph facade contract for it is not documented, so
+  named templates are unverified against a live channel.
+- Templates: `warning_message` (relative URL button + invalid call number) replaces
+  `has_invalid_button_number`; relative button URLs are completed with the base URL when
+  submitting; button text is limited to 25 characters by a constraint; URL onchange completes
+  `/path` and scheme-less URLs; display name gets `(Archived)` / `(Draft)`; report reset
+  when the header is not a document; order `sequence, write_date desc, id`; unnamed copy
+  is named `Unnamed (copy)`; `get_template_demo_values()`; `format_markup_to_html` moved to
+  `tools/text_formatting.py`; composer `_raise_no_template_error`.
+- Frontend: the unimsg contact status registers in `imStatusDataRegistry` (Odoo 20); patches
+  are also loaded in `mail.assets_public`, `im_livechat.assets_embed_core` and
+  `portal.assets_chatter_helpers`.
+- Frontend: "Revive Unimsg Conversation" composer action (opens the template wizard on the
+  conversation once the reply window is closed), closed-conversation thread banner,
+  renamable unimsg channels, translatable messages and `advanced-settings` thread action
+  for backend users.
+- Account/Discuss: `_get_message_identifiers_domain` and `_get_unimsg_channel_domain`
+  return `odoo.fields.Domain` (`Domain.FALSE` when there is no identifier).
+- Discuss: `display_name` of unimsg channels is `partner (identifier)` without duplicate;
+  new channels are named `recipient_name (identifier)` and no longer get a
+  ` (record_name)` suffix (the related-document notes are kept);
+  `_phone_get_number_fields` is `['unimsg_identifier']`; the store sends the account
+  name (sudo) so multi-company users can read it.
+- Partner: `_unimsg_search_phone_mobile` uses the core `phone_mobile_search`.
+- Account: `debug_logging` with Debug buttons (ERP managers) logging API requests and
+  responses in `ir.logging` through a new cursor; "Sync templates" also refreshes the
+  phone health; an inbound `list_reply` keeps its description.
+- Webhook verification routes are `readonly=True`.
+- Views: server action form re-anchored for Odoo 20, partner view priority 19, message
+  filters bounded by today, `icon_class="oi-filled"` on cancel, server actions bound to
+  list and kanban; platform `icon_url` label no longer duplicates `icon`.
+
 ## 18.0.1.0.0
 
 - Sending is asynchronous: `unimsg.message._send()` only queues the message and wakes

@@ -690,7 +690,7 @@ class UnimsgMessage(models.Model):
         apis = {}
         for account, messages in groupby(self, lambda msg: msg.account_id):
             if not account:
-                orphans = self.env["unimsg.message"].concat(*messages)
+                orphans = self.env["unimsg.message"].concat(messages)
                 orphans.write(
                     {
                         "failure_type": "unknown",

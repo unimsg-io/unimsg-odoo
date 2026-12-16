@@ -1,0 +1,21 @@
+{
+    "name": "Unimsg Planning",
+    "version": "20.0.1.0.0",
+    "category": "Marketing/Unimsg",
+    "author": "OdooPro",
+    "website": "https://www.odoopro.ae/modules/unimsg_planning",
+    "license": "AGPL-3",
+    "summary": "Send employees their planning through unimsg templates.",
+    "depends": ["planning", "unimsg"],
+    "data": [
+        "security/ir.access.csv",
+        "wizard/unimsg_planning_template_configure_views.xml",
+        "data/unimsg_template_data.xml",
+        "views/res_config_settings_views.xml",
+        "views/hr_employee_public_views.xml",
+        "wizard/planning_send_views.xml",
+    ],
+    "auto_install": True,
+    "installable": True,
+    "post_init_hook": "_post_init_hook",
+}

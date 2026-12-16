@@ -150,6 +150,13 @@ class UnimsgApi:
         if json_body is not None:
             data = json.dumps(json_body)
             headers.setdefault("Content-Type", "application/json")
+        debug = self.account.debug_logging
+        if debug:
+            self.account._add_ir_log(
+                "Unimsg Api Call",
+                f"Type: {method}\nURL: {url}\nData: {data}",
+                "__api_requests",
+            )
         try:
             res = requests.request(
                 method,
@@ -177,6 +184,23 @@ class UnimsgApi:
             ) from None
         except requests.exceptions.RequestException as err:
             raise UnimsgError(failure_type="network") from err
+
+        if debug:
+            content_type = res.headers.get("Content-Type", "")
+            if content_type.startswith(("application/json", "text/")):
+                response_repr = res.text
+            else:
+                response_repr = (
+                    "[Binary Content]\n"
+                    f"Content-Type: {content_type or 'application/octet-stream'}\n"
+                    f"Size: {len(res.content)} bytes\n"
+                )
+            self.account._add_ir_log(
+                "Unimsg Response",
+                f"URL: {url}\nStatus Code: {res.status_code}\n"
+                f"Response Text: {response_repr}",
+                "__api_requests",
+            )
 
         try:
             body = res.json()

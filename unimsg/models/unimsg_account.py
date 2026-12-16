@@ -9,8 +9,10 @@ from urllib.parse import urlsplit
 
 from markupsafe import Markup
 
-from odoo import _, api, fields, models
+from odoo import SUPERUSER_ID, _, api, fields, models
+from odoo.fields import Domain
 from odoo.exceptions import UserError, ValidationError
+from odoo.modules.registry import Registry
 from odoo.tools import plaintext2html
 
 from odoo.addons.unimsg.tools.phone_validation import (
@@ -131,6 +133,10 @@ class UnimsgAccount(models.Model):
         help="Mirror of the App's service window. 'Enforce' disables the "
         "composer once the window has expired (WhatsApp: 24 hours); unimsg is "
         "the real enforcer and answers error 131047.",
+    )
+    debug_logging = fields.Boolean(
+        string="Debug logging",
+        help="Log the API requests and responses in order to ease debugging.",
     )
     window_hours = fields.Integer(string="Window (hours)", default=24)
 
@@ -340,6 +346,11 @@ class UnimsgAccount(models.Model):
             response = UnimsgApi(self).list_templates(fetch_all=True)
         except UnimsgError as err:
             raise ValidationError(str(err)) from err
+        # the same click refreshes the health fields (best effort)
+        try:
+            self._apply_phone_node(UnimsgApi(self).get_phone_node())
+        except UnimsgError as err:
+            self._set_health_error(str(err))
 
         Template = self.env["unimsg.template"]
         existing = Template.with_context(active_test=False).search(
@@ -374,6 +385,54 @@ class UnimsgAccount(models.Model):
                 "next": {"type": "ir.actions.act_window_close"},
             },
         }
+
+    def action_debug(self):
+        """Enable the logging of the API requests."""
+        self.ensure_one()
+        previous = self.debug_logging
+        self.debug_logging = True
+        if previous:
+            return None
+        return {
+            "type": "ir.actions.client",
+            "tag": "display_notification",
+            "params": {
+                "title": _("Warning"),
+                "type": "warning",
+                "message": _(
+                    "Enabling debug logging stops medias (pictures, videos, pdf, "
+                    "...) from being received."
+                ),
+            },
+        }
+
+    def action_stop_debug(self):
+        """Disable the logging of the API requests."""
+        self.ensure_one()
+        self.debug_logging = False
+
+    def _add_ir_log(self, name: str, message: str, func: str = ""):
+        """Write an ``ir.logging`` line with a new cursor (survives a rollback)."""
+        self.ensure_one()
+        self.env.flush_all()
+        db_name = self.env.cr.dbname
+        try:
+            with Registry(db_name).cursor() as cr:
+                env = api.Environment(cr, SUPERUSER_ID, {})
+                env["ir.logging"].create(
+                    {
+                        "dbname": db_name,
+                        "func": func,
+                        "level": "DEBUG",
+                        "line": "",
+                        "message": message,
+                        "name": name,
+                        "path": f"unimsg.account,id={self.id},name={self.name}",
+                        "type": "server",
+                    }
+                )
+        except Exception:  # noqa: BLE001 - logging must never break a request
+            _logger.warning("unimsg: debug log of account %s dropped", self.id)
 
     def action_open_templates(self):
         self.ensure_one()
@@ -555,10 +614,10 @@ class UnimsgAccount(models.Model):
             {"identifier": identifier}, sender_name, create_if_not_found
         )
 
-    def _get_message_identifiers_domain(self, identifiers: dict) -> list:
+    def _get_message_identifiers_domain(self, identifiers: dict) -> Domain:
         if identifiers.get("identifier"):
-            return [("recipient_formatted", "=", identifiers["identifier"])]
-        return []
+            return Domain("recipient_formatted", "=", identifiers["identifier"])
+        return Domain.FALSE
 
     def _find_active_channel_from_identifiers(
         self, identifiers, sender_name=False, create_if_not_found=False
@@ -569,11 +628,13 @@ class UnimsgAccount(models.Model):
         the customer is replying to, hence who must be in the channel.
         """
         self.ensure_one()
-        domain = self._get_message_identifiers_domain(identifiers) + [
-            ("account_id", "=", self.id),
-            ("template_id", "!=", False),
-            ("state", "not in", ["outgoing", "error", "cancel"]),
-        ]
+        domain = self._get_message_identifiers_domain(identifiers) & Domain(
+            [
+                ("account_id", "=", self.id),
+                ("template_id", "!=", False),
+                ("state", "not in", ["outgoing", "error", "cancel"]),
+            ]
+        )
         message = (
             self.env["unimsg.message"].sudo().search(domain, limit=1, order="id desc")
         )
@@ -682,7 +743,10 @@ class UnimsgAccount(models.Model):
                 or msg["interactive"].get("list_reply")
                 or {}
             )
-            kwargs["body"] = plaintext2html(reply.get("title", ""))
+            text = reply.get("title", "")
+            if reply.get("description"):
+                text = f"{text}\n{reply['description']}"
+            kwargs["body"] = plaintext2html(text)
         elif message_type in ("document", "image", "audio", "video", "sticker"):
             media = msg[message_type]
             mime_type = media.get("mime_type") or ""

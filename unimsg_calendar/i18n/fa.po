@@ -1,0 +1,113 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* unimsg_calendar
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 13:53+0000\n"
+"PO-Revision-Date: 2026-12-16 13:53+0000\n"
+"Last-Translator: \n"
+"Language-Team: Persian\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: unimsg_calendar
+#: model:ir.module.module,description:base.module_unimsg_calendar
+msgid ""
+"# Unimsg Calendar\n"
+"\n"
+"Send unimsg messages as event reminders.\n"
+"\n"
+"Adds the *Unimsg Message* alarm type to calendar alarms. The alarm uses an\n"
+"approved `unimsg.template` on `calendar.attendee`; the reminders are queued by\n"
+"the calendar alarm cron and sent by the unimsg send cron.\n"
+msgstr ""
+"# Unimsg Calendar\n"
+"\n"
+"ارسال پیام‌های unimsg به‌عنوان یادآوری رویداد.\n"
+"\n"
+"نوع هشدار *Unimsg Message* را به هشدارهای تقویم اضافه می‌کند. این هشدار از یک\n"
+"`unimsg.template` تأییدشده روی `calendar.attendee` استفاده می‌کند؛ یادآوری‌ها با کرون هشدار تقویم در صف قرار می‌گیرند\n"
+"و با کرون ارسال unimsg فرستاده می‌شوند.\n"
+
+#. module: unimsg_calendar
+#: model:ir.model,name:unimsg_calendar.model_calendar_attendee
+msgid "Calendar Attendee Information"
+msgstr "اطلاعات شرکت‌کنندهٔ تقویم"
+
+#. module: unimsg_calendar
+#: model:ir.model,name:unimsg_calendar.model_calendar_event
+msgid "Calendar Event"
+msgstr "رویداد تقویم"
+
+#. module: unimsg_calendar
+#: model_terms:ir.ui.view,arch_db:unimsg_calendar.calendar_alarm_view_form
+msgid "Choose a template..."
+msgstr "یک قالب انتخاب کنید..."
+
+#. module: unimsg_calendar
+#: model:ir.model.fields,field_description:unimsg_calendar.field_calendar_alarm__display_name
+#: model:ir.model.fields,field_description:unimsg_calendar.field_calendar_alarm_manager__display_name
+#: model:ir.model.fields,field_description:unimsg_calendar.field_calendar_attendee__display_name
+#: model:ir.model.fields,field_description:unimsg_calendar.field_calendar_event__display_name
+msgid "Display Name"
+msgstr "نام نمایشی"
+
+#. module: unimsg_calendar
+#: model:ir.model,name:unimsg_calendar.model_calendar_alarm
+msgid "Event Alarm"
+msgstr "هشدار رویداد"
+
+#. module: unimsg_calendar
+#: model:ir.model,name:unimsg_calendar.model_calendar_alarm_manager
+msgid "Event Alarm Manager"
+msgstr "مدیر هشدار رویداد"
+
+#. module: unimsg_calendar
+#: model:ir.model.fields,field_description:unimsg_calendar.field_calendar_alarm__id
+#: model:ir.model.fields,field_description:unimsg_calendar.field_calendar_alarm_manager__id
+#: model:ir.model.fields,field_description:unimsg_calendar.field_calendar_attendee__id
+#: model:ir.model.fields,field_description:unimsg_calendar.field_calendar_event__id
+msgid "ID"
+msgstr "شناسه"
+
+#. module: unimsg_calendar
+#: model:ir.module.module,summary:base.module_unimsg_calendar
+msgid "Send unimsg messages as event reminders."
+msgstr "ارسال پیام‌های unimsg به‌عنوان یادآوری رویداد."
+
+#. module: unimsg_calendar
+#: model:ir.model.fields,help:unimsg_calendar.field_calendar_alarm__unimsg_template_id
+msgid "Template used to render unimsg reminder content."
+msgstr "قالبی که برای تولید محتوای یادآوری unimsg استفاده می‌شود."
+
+#. module: unimsg_calendar
+#. odoo-python
+#: code:addons/unimsg_calendar/models/calendar_alarm_manager.py:0
+msgid "The %s reminder was sent"
+msgstr "یادآوری %s ارسال شد"
+
+#. module: unimsg_calendar
+#: model:ir.model.fields,field_description:unimsg_calendar.field_calendar_alarm__alarm_type
+msgid "Type"
+msgstr "نوع"
+
+#. module: unimsg_calendar
+#: model:ir.module.module,shortdesc:base.module_unimsg_calendar
+msgid "Unimsg Calendar"
+msgstr "تقویم Unimsg"
+
+#. module: unimsg_calendar
+#: model:ir.model.fields.selection,name:unimsg_calendar.selection__calendar_alarm__alarm_type__unimsg
+msgid "Unimsg Message"
+msgstr "پیام Unimsg"
+
+#. module: unimsg_calendar
+#: model:ir.model.fields,field_description:unimsg_calendar.field_calendar_alarm__unimsg_template_id
+msgid "Unimsg Template"
+msgstr "قالب Unimsg"

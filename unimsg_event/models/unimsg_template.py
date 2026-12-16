@@ -23,7 +23,8 @@ class UnimsgTemplate(models.Model):
             )
         return super()._search(domain, *args, **kwargs)
 
-    def fetch(self, field_names):
+    @api.private
+    def fetch(self, field_names=None):
         # reading must not be tightened: normal ACLs and rules apply
         return super(
             UnimsgTemplate, self.with_context(filter_template_on_event=False)

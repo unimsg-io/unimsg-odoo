@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 23:50+0000\n"
+"POT-Creation-Date: 2026-12-16 13:53+0000\n"
 "PO-Revision-Date: 2026-12-15 23:50+0000\n"
 "Last-Translator: \n"
 "Language-Team: Hebrew\n"
@@ -17,9 +17,42 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: unimsg_delivery
+#: model:ir.module.module,description:base.module_unimsg_delivery
+msgid ""
+"# Unimsg Delivery\n"
+"\n"
+"Send shipping notices through unimsg templates.\n"
+"\n"
+"Auto-installs with `unimsg`. Demo templates ship without an account; run "
+"the\n"
+"*Unimsg: set up unimsg_delivery demo templates* action on an account to bind "
+"them.\n"
+msgstr ""
+
+#. module: unimsg_delivery
+#: model:ir.model.fields,field_description:unimsg_delivery.field_stock_picking__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: unimsg_delivery
+#: model:ir.model.fields,field_description:unimsg_delivery.field_stock_picking__id
+msgid "ID"
+msgstr ""
+
+#. module: unimsg_delivery
+#: model:ir.module.module,summary:base.module_unimsg_delivery
+msgid "Send shipping notices through unimsg templates."
+msgstr ""
+
+#. module: unimsg_delivery
 #: model:ir.model,name:unimsg_delivery.model_stock_picking
 msgid "Transfer"
 msgstr "העברה"
+
+#. module: unimsg_delivery
+#: model:ir.module.module,shortdesc:base.module_unimsg_delivery
+msgid "Unimsg Delivery"
+msgstr ""
 
 #. module: unimsg_delivery
 #: model:ir.actions.server,name:unimsg_delivery.ir_actions_server_unimsg_delivery_setup_templates

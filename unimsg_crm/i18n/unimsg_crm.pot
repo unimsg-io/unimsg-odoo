@@ -1,0 +1,85 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* unimsg_crm
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 13:53+0000\n"
+"PO-Revision-Date: 2026-12-16 13:53+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: unimsg_crm
+#: model:ir.module.module,description:base.module_unimsg_crm
+msgid ""
+"# Unimsg CRM\n"
+"\n"
+"Continue unimsg conversations directly from CRM leads.\n"
+"\n"
+"Auto-installs with `unimsg` and `crm`.\n"
+"\n"
+"- A *Unimsg* smart button on the lead opens the conversations of its customer.\n"
+"- Leads created from a unimsg conversation get the *Unimsg* source, the\n"
+"  *Messaging* medium and the unimsg account as UTM reference.\n"
+"- The *Create Lead* conversation action is offered on unimsg conversations when\n"
+"  `crm_livechat` (which provides the action and the `/lead` command) is installed.\n"
+msgstr ""
+
+#. module: unimsg_crm
+#: model:ir.model.fields,field_description:unimsg_crm.field_crm_lead__unimsg_channel_count
+msgid "# Unimsg Chats"
+msgstr ""
+
+#. module: unimsg_crm
+#: model_terms:ir.ui.view,arch_db:unimsg_crm.crm_lead_view_form
+msgid "<span class=\"o_stat_text\">Unimsg</span>"
+msgstr ""
+
+#. module: unimsg_crm
+#: model:ir.module.module,summary:base.module_unimsg_crm
+msgid "Continue unimsg conversations directly from CRM leads."
+msgstr ""
+
+#. module: unimsg_crm
+#: model:ir.model,website_form_label:unimsg_crm.model_crm_lead
+msgid "Create an Opportunity"
+msgstr ""
+
+#. module: unimsg_crm
+#: model:ir.model,name:unimsg_crm.model_discuss_channel
+msgid "Discussion Channel"
+msgstr ""
+
+#. module: unimsg_crm
+#: model:ir.model.fields,field_description:unimsg_crm.field_crm_lead__display_name
+#: model:ir.model.fields,field_description:unimsg_crm.field_discuss_channel__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: unimsg_crm
+#: model:ir.model.fields,field_description:unimsg_crm.field_crm_lead__id
+#: model:ir.model.fields,field_description:unimsg_crm.field_discuss_channel__id
+msgid "ID"
+msgstr ""
+
+#. module: unimsg_crm
+#: model:ir.model,name:unimsg_crm.model_crm_lead
+msgid "Lead"
+msgstr ""
+
+#. module: unimsg_crm
+#: model:ir.module.module,shortdesc:base.module_unimsg_crm
+msgid "Unimsg CRM"
+msgstr ""
+
+#. module: unimsg_crm
+#. odoo-python
+#: code:addons/unimsg_crm/models/crm_lead.py:0
+msgid "Unimsg Chats"
+msgstr ""

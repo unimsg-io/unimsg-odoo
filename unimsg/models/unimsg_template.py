@@ -6,10 +6,11 @@ from markupsafe import Markup
 
 from odoo import Command, _, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
-from odoo.tools import plaintext2html
 from odoo.tools.safe_eval import safe_eval
+from odoo.tools.urls import urljoin
 
 from odoo.addons.unimsg.tools.lang_list import LANGUAGES, RTL_LANGUAGES
+from odoo.addons.unimsg.tools.text_formatting import format_markup_to_html
 from odoo.addons.unimsg.tools.unimsg_api import UnimsgApi
 from odoo.addons.unimsg.tools.unimsg_exception import UnimsgError
 
@@ -24,12 +25,20 @@ COMMON_PHONE_SAFE_FIELDS = {
     "mobile",
     "phone",
     "phone_sanitized",
+    "phone_sanitized.phone",
     "partner_id.phone",
     "x_studio_mobile",
     "x_studio_phone",
     "x_studio_partner_id.phone",
     "x_studio_partner_id.phone_sanitized",
 }
+
+# Extract the value of a variable: ``user_name`` or ``1`` out of ``{{user_name}}``.
+TEMPLATE_VARIABLE_REGEX = r"{{([^{}]+)}}"
+NAMED_VARIABLE_VALUE_REGEX = r"[a-z][a-z0-9_]*"
+NAMED_VARIABLE_REGEX = r"{{" + NAMED_VARIABLE_VALUE_REGEX + r"}}"
+NUMBER_VARIABLE_VALUE_REGEX = r"[1-9][0-9]*"
+NUMBER_VARIABLE_REGEX = r"{{" + NUMBER_VARIABLE_VALUE_REGEX + r"}}"
 
 TEMPLATE_NAME_RE = re.compile(r"^[a-z0-9_]{1,512}$")
 
@@ -40,7 +49,7 @@ class UnimsgTemplate(models.Model):
     _name = "unimsg.template"
     _inherit = ["mail.thread"]
     _description = "Unimsg Template"
-    _order = "sequence asc, id"
+    _order = "sequence asc, write_date desc, id"
 
     @api.model
     def _get_default_account_id(self):
@@ -90,12 +99,17 @@ class UnimsgTemplate(models.Model):
         store=True,
         readonly=True,
     )
+    use_default_recipient = fields.Boolean(
+        string="Default Recipient",
+        default=True,
+        help="Send the message to the default recipient of the record (e.g. its "
+        "partner). When disabled, set the phone field path yourself.",
+    )
     phone_field = fields.Char(
         string="Phone Field",
         compute="_compute_phone_field",
         precompute=True,
         readonly=False,
-        required=True,
         store=True,
     )
     lang_code = fields.Selection(
@@ -161,8 +175,14 @@ class UnimsgTemplate(models.Model):
         default="none",
     )
     header_text = fields.Char(string="Template Header Text", size=60)
-    header_attachment_ids = fields.Many2many(
-        "ir.attachment", string="Template Static Header", copy=False
+    header_attachment_id = fields.Many2one(
+        "ir.attachment",
+        string="Template Static Header",
+        bypass_search_access=True,
+        compute="_compute_header_attachment_id",
+        readonly=False,
+        store=True,
+        copy=False,  # attachments are copied in ``copy_data``, never shared
     )
     footer_text = fields.Char(string="Footer Message")
     report_id = fields.Many2one(
@@ -187,9 +207,16 @@ class UnimsgTemplate(models.Model):
     button_ids = fields.One2many(
         "unimsg.template.button", "template_id", string="Buttons", copy=True
     )
-    has_invalid_button_number = fields.Boolean(
-        compute="_compute_has_invalid_button_number"
+    variable_type = fields.Selection(
+        [("positional", "Number"), ("named", "Name")],
+        string="Variable Type",
+        default="positional",
+        required=True,
+        help="How variables are written in the template:\n"
+        "- Number: {{1}}, {{2}}, ...\n"
+        "- Name: {{customer_name}}, {{order_id}}, ...",
     )
+    warning_message = fields.Text(compute="_compute_warning_message")
     header_warning = fields.Char(
         compute="_compute_header_warning",
         help="Why the media header may not reach the customer on this channel.",
@@ -209,14 +236,57 @@ class UnimsgTemplate(models.Model):
     # CONSTRAINTS
     # ------------------------------------------------------------
 
-    @api.constrains("header_text")
-    def _check_header_text(self):
-        for tmpl in self.filtered(lambda t: t.header_type == "text"):
-            variables = re.findall(r"{{[1-9][0-9]*}}", tmpl.header_text or "")
-            if len(variables) > 1 or (variables and variables[0] != "{{1}}"):
+    @api.constrains("body", "variable_type")
+    def _check_body_text(self):
+        for template in self:
+            body_variables = re.findall(TEMPLATE_VARIABLE_REGEX, template.body or "")
+            if not body_variables:
+                continue
+            invalid = [
+                var
+                for var in body_variables
+                if not template._is_valid_variable(var, with_braces=False)
+            ]
+            if invalid:
                 raise ValidationError(
                     _(
-                        "The Header Text must either contain no variable or the first one {{1}}."
+                        'Invalid variables: %(variables)s\nVariable type "%(type)s" '
+                        "expects format like %(expected)s.",
+                        variables=", ".join("{{%s}}" % var for var in invalid),
+                        type=dict(template._fields["variable_type"].selection).get(
+                            template.variable_type
+                        ),
+                        expected=template._get_variable_format_example(),
+                    )
+                )
+            if template.variable_type == "positional":
+                template._check_positional_sequence(
+                    sorted({int(var) for var in body_variables})
+                )
+
+    @api.constrains("header_text", "header_type", "variable_type")
+    def _check_header_text(self):
+        for tmpl in self.filtered(lambda t: t.header_type == "text"):
+            header_variables = re.findall(TEMPLATE_VARIABLE_REGEX, tmpl.header_text or "")
+            if not header_variables:
+                continue
+            if len(header_variables) > 1:
+                raise ValidationError(
+                    _("The Header Text must contain at most one variable.")
+                )
+            if tmpl.variable_type == "named":
+                if not tmpl._is_valid_variable(header_variables[0], with_braces=False):
+                    raise ValidationError(
+                        _(
+                            'Variable type "Name" expects placeholders like '
+                            "{{customer_name}} in the header text."
+                        )
+                    )
+            elif header_variables[0] != "1":
+                raise ValidationError(
+                    _(
+                        'Variable type "Number" only supports {{1}} as a placeholder '
+                        "in the header text."
                     )
                 )
 
@@ -231,10 +301,10 @@ class UnimsgTemplate(models.Model):
                     )
                 )
 
-    @api.constrains("phone_field", "model")
+    @api.constrains("phone_field", "model", "use_default_recipient")
     def _check_phone_field(self):
         is_system = self.env.user.has_group("base.group_system")
-        for tmpl in self.filtered("phone_field"):
+        for tmpl in self.filtered(lambda t: t.phone_field and not t.use_default_recipient):
             model = self.env[tmpl.model]
             if not is_system:
                 if not model.has_access("read"):
@@ -261,33 +331,31 @@ class UnimsgTemplate(models.Model):
                     )
                 ) from err
 
-    @api.constrains("header_attachment_ids", "header_type", "report_id")
-    def _check_header_attachment_ids(self):
-        with_attachments = self.filtered("header_attachment_ids")
+    @api.constrains("header_attachment_id", "header_type", "report_id")
+    def _check_header_attachment_id(self):
         supported = self.env["unimsg.message"]._SUPPORTED_ATTACHMENT_TYPE
-        for tmpl in with_attachments:
-            if len(tmpl.header_attachment_ids) > 1:
-                raise ValidationError(
-                    _("You may only use one header attachment for each template")
-                )
-            if tmpl.header_type not in ["image", "video", "document"]:
-                raise ValidationError(
-                    _(
-                        "Only templates using media header types may have header documents"
+        for tmpl in self:
+            attachment = tmpl.header_attachment_id
+            if attachment:
+                if tmpl.header_type not in ("image", "video", "document"):
+                    raise ValidationError(
+                        _(
+                            "Only templates using media header types may have "
+                            "header documents"
+                        )
                     )
-                )
-            if tmpl.header_attachment_ids.mimetype not in supported[tmpl.header_type]:
-                raise ValidationError(
-                    _(
-                        "File type %(file_type)s not supported for header type %(header_type)s",
-                        file_type=tmpl.header_attachment_ids.mimetype,
-                        header_type=tmpl.header_type,
+                if attachment.mimetype not in supported[tmpl.header_type]:
+                    raise ValidationError(
+                        _(
+                            "File type %(file_type)s not supported for header type "
+                            "%(header_type)s",
+                            file_type=attachment.mimetype,
+                            header_type=tmpl.header_type,
+                        )
                     )
-                )
-        for tmpl in self - with_attachments:
-            if tmpl.header_type == "document" and not tmpl.report_id:
+            elif tmpl.header_type == "document" and not tmpl.report_id:
                 raise ValidationError(_("Header document or report is required"))
-            if tmpl.header_type in ["image", "video"]:
+            elif tmpl.header_type in ("image", "video"):
                 raise ValidationError(_("Header document is required"))
 
     @api.constrains("button_ids", "variable_ids")
@@ -303,36 +371,45 @@ class UnimsgTemplate(models.Model):
             ):
                 raise ValidationError(_("Maximum 1 Call Number button allowed."))
 
-    @api.constrains("variable_ids")
+    @api.constrains("variable_ids", "variable_type")
     def _check_body_variables(self):
         for template in self:
             variables = template.variable_ids.filtered(lambda v: v.line_type == "body")
+            if not variables:
+                continue
             free_text = variables.filtered(lambda v: v.field_type == "free_text")
             if len(free_text) > 10:
                 raise ValidationError(
                     _("Only 10 free text is allowed in body of template")
                 )
-            indices = sorted(var._extract_variable_index() for var in variables)
-            if indices and (indices[0] != 1 or indices[-1] != len(variables)):
-                missing = (
-                    next(
-                        (
-                            i
-                            for i in range(1, len(variables))
-                            if indices[i - 1] + 1 != indices[i]
-                        ),
-                        0,
-                    )
-                    + 1
-                )
-                raise ValidationError(
-                    _(
-                        "Body variables should start at 1 and not skip any number, missing %d",
-                        missing,
-                    )
+            if template.variable_type == "positional":
+                template._check_positional_sequence(
+                    sorted(var._extract_variable_value() or 0 for var in variables)
                 )
 
-    @api.constrains("header_type", "variable_ids")
+    def _check_positional_sequence(self, indices):
+        """Raise unless ``indices`` is the sequence 1..n."""
+        if indices and (indices[0] != 1 or indices[-1] != len(indices)):
+            missing = (
+                next(
+                    (
+                        i
+                        for i in range(1, len(indices))
+                        if indices[i - 1] + 1 != indices[i]
+                    ),
+                    0,
+                )
+                + 1
+            )
+            raise ValidationError(
+                _(
+                    "Body variables should start at 1 and not skip any number, "
+                    "missing %d",
+                    missing,
+                )
+            )
+
+    @api.constrains("header_type", "variable_ids", "variable_type")
     def _check_header_variables(self):
         for template in self:
             location_vars = template.variable_ids.filtered(
@@ -360,10 +437,19 @@ class UnimsgTemplate(models.Model):
                         "There should be at most 1 variable in the header of the template."
                     )
                 )
-            if text_vars and text_vars._extract_variable_index() != 1:
-                raise ValidationError(
-                    _("Free text variable in the header should be {{1}}")
-                )
+            if text_vars:
+                if template.variable_type == "positional":
+                    if text_vars._extract_variable_value() != 1:
+                        raise ValidationError(
+                            _("Free text variable in the header should be {{1}}")
+                        )
+                elif not template._is_valid_variable(text_vars.name):
+                    raise ValidationError(
+                        _(
+                            "Free text variable in the header should be a valid "
+                            "named placeholder like {{user_name}}"
+                        )
+                    )
 
     @api.constrains("model")
     def _check_model(self):
@@ -388,19 +474,29 @@ class UnimsgTemplate(models.Model):
     # COMPUTES / ONCHANGE
     # ------------------------------------------------------------
 
-    @api.depends("model")
+    @api.depends("model", "use_default_recipient")
     def _compute_phone_field(self):
-        to_reset = self.filtered(lambda t: not t.model)
+        to_reset = self.filtered(lambda t: not t.model or t.use_default_recipient)
         if to_reset:
             to_reset.phone_field = False
-        for template in self.filtered("model"):
-            fields_ = self.env[template.model]._fields
-            if template.phone_field and template.phone_field in fields_:
-                continue
-            if "mobile" in fields_:
-                template.phone_field = "mobile"
-            elif "phone" in fields_:
+        for template in self - to_reset:
+            model = self.env[template.model]
+            if template.phone_field:
+                try:
+                    model._find_value_from_field_path(template.phone_field)
+                    continue
+                except UserError:
+                    pass
+            if "phone" in model._fields:
                 template.phone_field = "phone"
+
+    @api.depends("header_type")
+    def _compute_header_attachment_id(self):
+        to_reset = self.filtered(
+            lambda t: t.header_type not in ("image", "video", "document")
+        )
+        if to_reset:
+            to_reset.header_attachment_id = False
 
     @api.depends("name", "status", "template_uid")
     def _compute_template_name(self):
@@ -413,34 +509,38 @@ class UnimsgTemplate(models.Model):
                 slug = re.sub(r"[^a-z0-9_]", "", slug)
                 template.template_name = slug or f"template_{template.id or 'new'}"
 
-    @api.depends("model")
+    @api.depends("header_type", "model")
     def _compute_report_id(self):
-        to_reset = self.filtered(lambda t: t.report_id.model != t.model)
+        """Reset when the header type or model changes (ill defined report)."""
+        to_reset = self.filtered(
+            lambda t: t.report_id.model != t.model or t.header_type != "document"
+        )
         if to_reset:
             to_reset.report_id = False
 
-    @api.depends("header_type", "header_text", "body")
+    @api.depends("header_type", "header_text", "body", "variable_type")
     def _compute_variable_ids(self):
         for tmpl in self:
             to_delete = self.env["unimsg.template.variable"]
             to_create = []
 
-            header_vars = re.findall(r"{{[1-9][0-9]*}}", tmpl.header_text or "")
-            body_vars = set(re.findall(r"{{[1-9][0-9]*}}", tmpl.body or ""))
+            header_vars = tmpl._find_variables(tmpl.header_text)
+            body_vars = set(tmpl._find_variables(tmpl.body))
 
             existing_header = tmpl.variable_ids.filtered(
                 lambda v: v.line_type == "header"
             )
+            header_vals = {
+                "line_type": "header",
+                "template_id": tmpl.id,
+            }
             if header_vars and not existing_header:
-                to_create.append(
-                    {
-                        "name": header_vars[0],
-                        "line_type": "header",
-                        "template_id": tmpl.id,
-                    }
-                )
+                to_create.append({"name": header_vars[0], **header_vals})
             elif not header_vars and existing_header:
                 to_delete += existing_header
+            elif existing_header and existing_header.name != header_vars[0]:
+                to_delete += existing_header
+                to_create.append({"name": header_vars[0], **header_vals})
 
             existing_location = tmpl.variable_ids.filtered(
                 lambda v: v.line_type == "location"
@@ -457,7 +557,7 @@ class UnimsgTemplate(models.Model):
             existing_names = existing_body.mapped("name")
             to_create += [
                 {"name": name, "line_type": "body", "template_id": tmpl.id}
-                for name in {n for n in body_vars if n not in existing_names}
+                for name in sorted(n for n in body_vars if n not in existing_names)
             ]
             to_delete += existing_body.filtered(lambda v: v.name not in body_vars)
 
@@ -468,7 +568,7 @@ class UnimsgTemplate(models.Model):
     @api.depends("button_ids")
     @api.depends(
         "header_type",
-        "header_attachment_ids.file_size",
+        "header_attachment_id.file_size",
         "account_id.platform_id.template_media_header",
         "account_id.platform_id.max_file_mb",
     )
@@ -485,10 +585,7 @@ class UnimsgTemplate(models.Model):
                         "separate message after the text.",
                         platform=platform.name,
                     )
-                elif limit and any(
-                    attachment.file_size > limit
-                    for attachment in template.header_attachment_ids
-                ):
+                elif limit and template.header_attachment_id.file_size > limit:
                     warning = _(
                         "The header file is larger than the %(limit)s MB that "
                         "%(platform)s accepts.",
@@ -497,11 +594,28 @@ class UnimsgTemplate(models.Model):
                     )
             template.header_warning = warning
 
-    def _compute_has_invalid_button_number(self):
+    @api.depends(
+        "button_ids.button_type", "button_ids.website_url", "button_ids.has_invalid_number"
+    )
+    def _compute_warning_message(self):
         for template in self:
-            template.has_invalid_button_number = any(
-                template.button_ids.mapped("has_invalid_number")
-            )
+            messages = []
+            if any(
+                button.button_type == "url"
+                and (button.website_url or "").startswith("/")
+                for button in template.button_ids
+            ):
+                messages.append(
+                    _(
+                        '- Button URL will be modified to include the domain. '
+                        '(e.g., "/my_path" will be "https://mydomain.odoo.com/my_path")'
+                    )
+                )
+            if any(template.button_ids.mapped("has_invalid_number")):
+                messages.append(
+                    _('- The phone number set in "Buttons" does not look correct.')
+                )
+            template.warning_message = "\n".join(messages)
 
     def _compute_account_id(self):
         """Default account, unless the template name is already used on it."""
@@ -546,36 +660,30 @@ class UnimsgTemplate(models.Model):
         for tmpl in self:
             tmpl.messages_count = counts.get(tmpl, 0)
 
-    @api.depends("name", "account_id")
+    @api.depends("active", "name", "status", "account_id.name")
     def _compute_display_name(self):
         for template in self:
-            template.display_name = (
-                _(
+            if not template.name:
+                template.display_name = ""
+                continue
+            display_name = template.name
+            if template.account_id.name:
+                display_name = _(
                     "%(template_name)s [%(account_name)s]",
-                    template_name=template.name,
+                    template_name=display_name,
                     account_name=template.account_id.name,
                 )
-                if template.account_id.name
-                else template.name
-            )
+            if not template.active:
+                display_name = _("%s (Archived)", display_name)
+            elif template.status != "approved":
+                display_name = _("%s (Draft)", display_name)
+            template.display_name = display_name
 
     @api.onchange("header_type")
     def _onchange_header_type(self):
-        no_media = self.filtered(
-            lambda t: t.header_type not in {"image", "video", "document"}
-        )
-        if no_media:
-            no_media.header_attachment_ids = [(5, 0)]
-            no_media.report_id = False
         not_text = self.filtered(lambda t: t.header_type != "text")
         if not_text:
             not_text.header_text = False
-
-    @api.onchange("header_attachment_ids")
-    def _onchange_header_attachment_ids(self):
-        for template in self:
-            template.header_attachment_ids.res_id = template.id
-            template.header_attachment_ids.res_model = template._name
 
     @api.onchange("account_id")
     def _onchange_account_id(self):
@@ -597,7 +705,7 @@ class UnimsgTemplate(models.Model):
                 )
         records = super().create(vals_list)
         records.variable_ids._check_field_name()
-        records._onchange_header_attachment_ids()
+        records._link_header_attachment()
         return records
 
     def write(self, vals):
@@ -606,26 +714,38 @@ class UnimsgTemplate(models.Model):
         res = super().write(vals)
         if "model_id" in vals:
             self.variable_ids._check_field_name()
+        if "header_attachment_id" in vals:
+            self._link_header_attachment()
         return res
+
+    def _link_header_attachment(self):
+        """Make each template own its header attachment.
+
+        An attachment belongs to a single record: a free one is taken over, one
+        already owned elsewhere is copied.
+        """
+        for tmpl in self.filtered("header_attachment_id"):
+            attachment = tmpl.header_attachment_id
+            if attachment.res_model == tmpl._name and attachment.res_id == tmpl.id:
+                continue
+            if not attachment.res_id and attachment.res_model in (False, tmpl._name):
+                attachment.write({"res_id": tmpl.id, "res_model": tmpl._name})
+            else:
+                tmpl.header_attachment_id = attachment.copy(
+                    {"res_id": tmpl.id, "res_model": tmpl._name, "res_field": False}
+                )
 
     def copy_data(self, default=None):
         default = {} if default is None else default
         values_list = super().copy_data(default=default)
         for values, template in zip(values_list, self):
             if not values.get("name"):
-                values["name"] = _(
-                    "%(original_name)s (copy)", original_name=template.name
-                )
+                values["name"] = _("Unnamed (copy)")
             if not values.get("template_name"):
                 values["template_name"] = f"{template.template_name}_copy"
-            if (
-                not values.get("header_attachment_ids")
-                and template.header_attachment_ids
-            ):
-                values["header_attachment_ids"] = [
-                    (0, 0, att.copy_data(default={"res_id": False})[0])
-                    for att in template.header_attachment_ids
-                ]
+            if not values.get("header_attachment_id") and template.header_attachment_id:
+                # create() copies it when it already belongs to another record
+                values["header_attachment_id"] = template.header_attachment_id.id
             if template.variable_ids:
                 commands = values.get("variable_ids", []) + [
                     (
@@ -658,8 +778,17 @@ class UnimsgTemplate(models.Model):
         component = {"type": "HEADER", "format": self.header_type.upper()}
         if self.header_type == "text" and self.header_text:
             component["text"] = self.header_text
-            params = self.variable_ids.filtered(lambda v: v.line_type == "header")
-            if params:
+            params = self.variable_ids.filtered(lambda v: v.line_type == "header")[:1]
+            if params and self.variable_type == "named":
+                component["example"] = {
+                    "header_text_named_params": [
+                        {
+                            "param_name": params._extract_variable_value(),
+                            "example": params.demo_value,
+                        }
+                    ]
+                }
+            elif params:
                 component["example"] = {"header_text": params.mapped("demo_value")}
         elif self.header_type in ["image", "video", "document"]:
             component["example"] = {"header_handle": [file_handle]}
@@ -670,11 +799,21 @@ class UnimsgTemplate(models.Model):
         if not self.body:
             return None
         component = {"type": "BODY", "text": self.body}
-        params = self.variable_ids.filtered(lambda v: v.line_type == "body").sorted(
-            key=lambda v: v._extract_variable_index()
-        )
+        params = self.variable_ids.filtered(lambda v: v.line_type == "body")
         if params:
-            component["example"] = {"body_text": [params.mapped("demo_value")]}
+            params = self._sort_body_variables(params)
+            if self.variable_type == "named":
+                component["example"] = {
+                    "body_text_named_params": [
+                        {
+                            "param_name": var._extract_variable_value(),
+                            "example": var.demo_value,
+                        }
+                        for var in params
+                    ]
+                }
+            else:
+                component["example"] = {"body_text": [params.mapped("demo_value")]}
         return component
 
     def _get_template_button_component(self):
@@ -692,7 +831,10 @@ class UnimsgTemplate(models.Model):
         return {"type": "BUTTONS", "buttons": buttons}
 
     def _get_url_button_data(self, button):
-        data = {"url": button.website_url}
+        url = button.website_url or ""
+        if url.startswith("/"):
+            url = urljoin(button.get_base_url(), url)
+        data = {"url": url}
         if button.url_type == "dynamic":
             data["url"] += "{{1}}"
             data["example"] = button.variable_ids[0].demo_value
@@ -718,12 +860,15 @@ class UnimsgTemplate(models.Model):
             )
             if comp
         ]
-        return {
+        payload = {
             "name": self.template_name,
             "language": self.lang_code,
             "category": self.template_type.upper(),
             "components": components,
         }
+        if self.variable_type == "named":
+            payload["parameter_format"] = "named"
+        return payload
 
     def button_submit_template(self):
         """Register the template on unimsg (rules-based review)."""
@@ -744,7 +889,7 @@ class UnimsgTemplate(models.Model):
                     )
                 attachment = self._generate_attachment_from_report(record)
             else:
-                attachment = self.header_attachment_ids
+                attachment = self.header_attachment_id
             if not attachment:
                 raise ValidationError(_("Header Document is missing"))
         file_handle = False
@@ -824,9 +969,11 @@ class UnimsgTemplate(models.Model):
                 Command.create(var) for var in button["variable_ids"]
             ]
         vals["button_ids"] = [Command.create(button) for button in vals["button_ids"]]
-        vals["header_attachment_ids"] = [
-            Command.create(att) for att in vals["header_attachment_ids"]
-        ]
+        attachment_vals = vals.pop("header_attachment_vals")
+        if attachment_vals:
+            vals["header_attachment_id"] = (
+                self.env["ir.attachment"].create(attachment_vals).id
+            )
         return vals
 
     def _get_additional_button_values(self, button):
@@ -844,6 +991,7 @@ class UnimsgTemplate(models.Model):
             "template_type",
             "status",
             "quality",
+            "variable_type",
         )
         vals = self._get_template_vals_from_response(remote, self.account_id)
         update_vals = {name: vals[name] for name in update_fields}
@@ -866,10 +1014,13 @@ class UnimsgTemplate(models.Model):
         update_vals["button_ids"] = [Command.clear()] + [
             Command.create(button) for button in vals["button_ids"]
         ]
-        if not self.header_attachment_ids or self.header_type != vals["header_type"]:
-            update_vals["header_attachment_ids"] = [Command.clear()] + [
-                Command.create(att) for att in vals["header_attachment_ids"]
-            ]
+        if not self.header_attachment_id or self.header_type != vals["header_type"]:
+            attachment_vals = vals["header_attachment_vals"]
+            update_vals["header_attachment_id"] = (
+                self.env["ir.attachment"].create(attachment_vals).id
+                if attachment_vals
+                else False
+            )
         self.write(update_vals)
 
     def _get_template_vals_from_response(self, remote, account):
@@ -879,7 +1030,7 @@ class UnimsgTemplate(models.Model):
             "button_ids": [],
             "footer_text": False,
             "header_text": False,
-            "header_attachment_ids": [],
+            "header_attachment_vals": False,
             "header_type": "none",
             "lang_code": remote["language"],
             "name": remote["name"].replace("_", " ").title(),
@@ -890,6 +1041,7 @@ class UnimsgTemplate(models.Model):
             "template_name": remote["name"],
             "template_type": self._remote_category(remote["category"]) or "marketing",
             "variable_ids": [],
+            "variable_type": "positional",
             "account_id": account.id,
             "template_uid": str(remote["id"]),
             "review_note": remote.get("rejected_reason") or False,
@@ -900,15 +1052,26 @@ class UnimsgTemplate(models.Model):
                 self._parse_header_component(component, vals, account)
             elif kind == "BODY":
                 vals["body"] = component["text"]
-                examples = (component.get("example") or {}).get("body_text") or [[]]
-                for index, example in enumerate(examples[0]):
-                    vals["variable_ids"].append(
-                        {
-                            "name": "{{%s}}" % (index + 1),
-                            "demo_value": example,
-                            "line_type": "body",
-                        }
-                    )
+                example = component.get("example") or {}
+                if named := example.get("body_text_named_params"):
+                    vals["variable_type"] = "named"
+                    for param in named:
+                        vals["variable_ids"].append(
+                            {
+                                "name": "{{%s}}" % param["param_name"],
+                                "demo_value": param["example"],
+                                "line_type": "body",
+                            }
+                        )
+                else:
+                    for index, value in enumerate((example.get("body_text") or [[]])[0]):
+                        vals["variable_ids"].append(
+                            {
+                                "name": "{{%s}}" % (index + 1),
+                                "demo_value": value,
+                                "line_type": "body",
+                            }
+                        )
             elif kind == "FOOTER":
                 vals["footer_text"] = component["text"]
             elif kind == "BUTTONS":
@@ -943,16 +1106,26 @@ class UnimsgTemplate(models.Model):
         vals["header_type"] = header_format.lower()
         if header_format == "TEXT":
             vals["header_text"] = component["text"]
-            for index, example in enumerate(
-                (component.get("example") or {}).get("header_text", [])
-            ):
-                vals["variable_ids"].append(
-                    {
-                        "name": "{{%s}}" % (index + 1),
-                        "demo_value": example,
-                        "line_type": "header",
-                    }
-                )
+            example = component.get("example") or {}
+            if named := example.get("header_text_named_params"):
+                vals["variable_type"] = "named"
+                for param in named:
+                    vals["variable_ids"].append(
+                        {
+                            "name": "{{%s}}" % param["param_name"],
+                            "demo_value": param["example"],
+                            "line_type": "header",
+                        }
+                    )
+            else:
+                for index, value in enumerate(example.get("header_text", [])):
+                    vals["variable_ids"].append(
+                        {
+                            "name": "{{%s}}" % (index + 1),
+                            "demo_value": value,
+                            "line_type": "header",
+                        }
+                    )
         elif header_format == "LOCATION":
             for name in ("name", "address", "latitude", "longitude"):
                 vals["variable_ids"].append({"name": name, "line_type": "location"})
@@ -974,15 +1147,13 @@ class UnimsgTemplate(models.Model):
                     "DOCUMENT": "application/pdf",
                 }[header_format]
             extension = mimetypes.guess_extension((mimetype or "").split(";")[0]) or ""
-            vals["header_attachment_ids"] = [
-                {
-                    "name": f"{vals['template_name']}{extension}",
-                    "res_model": self._name,
-                    "res_id": self.ids[0] if self else False,
-                    "raw": data,
-                    "mimetype": (mimetype or "").split(";")[0],
-                }
-            ]
+            vals["header_attachment_vals"] = {
+                "name": f"{vals['template_name']}{extension}",
+                "res_model": self._name,
+                "res_id": self.ids[0] if self else False,
+                "raw": data,
+                "mimetype": (mimetype or "").split(";")[0],
+            }
 
     @api.model
     def _cron_poll_pending(self):
@@ -1067,13 +1238,17 @@ class UnimsgTemplate(models.Model):
         """Header component of a template message."""
         header = []
         header_type = self.header_type
-        if header_type == "text" and variables_value.get("header-{{1}}"):
+        header_var = self.variable_ids.filtered(lambda v: v.line_type == "header")[:1]
+        if header_type == "text" and header_var:
             value = (
                 (free_text_json or {}).get("header_text")
-                or variables_value.get("header-{{1}}")
+                or variables_value.get(f"header-{header_var.name}")
                 or " "
             )
-            header = {"type": "header", "parameters": [{"type": "text", "text": value}]}
+            parameter = {"type": "text", "text": value}
+            if self.variable_type == "named":
+                parameter["parameter_name"] = header_var._extract_variable_value()
+            header = {"type": "header", "parameters": [parameter]}
         elif header_type in ["image", "video", "document"]:
             if not self.account_id.platform_id.template_media_header:
                 # the channel cannot carry it: sent apart by the message (D15)
@@ -1110,27 +1285,26 @@ class UnimsgTemplate(models.Model):
 
     def _get_body_component(self, free_text_json, variables_value):
         """Body component: positional ``{{n}}`` parameters."""
-        if not self.variable_ids:
+        body_variables = self.variable_ids.filtered(lambda v: v.line_type == "body")
+        if not body_variables:
             return None
         parameters = []
         free_text_count = 1
-        body_variables = self.variable_ids.filtered(
-            lambda v: v.line_type == "body"
-        ).sorted(key=lambda v: v._extract_variable_index())
-        for var in body_variables:
+        for var in self._sort_body_variables(body_variables):
             free_value = (
                 var.field_type == "free_text"
                 and (free_text_json or {}).get(f"free_text_{free_text_count}")
                 or False
             )
-            parameters.append(
-                {
-                    "type": "text",
-                    "text": free_value
-                    or variables_value.get(f"{var.line_type}-{var.name}")
-                    or " ",
-                }
-            )
+            parameter = {
+                "type": "text",
+                "text": free_value
+                or variables_value.get(f"{var.line_type}-{var.name}")
+                or " ",
+            }
+            if self.variable_type == "named":
+                parameter["parameter_name"] = var._extract_variable_value()
+            parameters.append(parameter)
             if var.field_type == "free_text":
                 free_text_count += 1
         return {"type": "body", "parameters": parameters}
@@ -1171,8 +1345,8 @@ class UnimsgTemplate(models.Model):
         variables_value = self.variable_ids._get_variables_value(record)
         if not attachment and self.report_id:
             attachment = self._generate_attachment_from_report(record)
-        if not attachment and self.header_attachment_ids:
-            attachment = self.header_attachment_ids[0]
+        if not attachment and self.header_attachment_id:
+            attachment = self.header_attachment_id
         components = []
         header = self._get_header_component(free_text_json, variables_value, attachment)
         body = self._get_body_component(free_text_json, variables_value)
@@ -1280,16 +1454,6 @@ class UnimsgTemplate(models.Model):
     # RENDERING
     # ------------------------------------------------------------
 
-    @api.model
-    def _format_markup_to_html(self, body_html):
-        """Convert ``*bold*``, ``_italic_``, ``~strike~`` and monospace markup."""
-        text = str(plaintext2html(body_html))
-        text = re.sub(r"\*(.*?)\*", r"<b>\1</b>", text)
-        text = re.sub(r"\b_([^_\s][^_]*?[^_\s])_\b", r"<i>\1</i>", text)
-        text = re.sub(r"~(.*?)~", r"<s>\1</s>", text)
-        text = re.sub(r"```(.*?)```", r"<code>\1</code>", text)
-        return Markup(text)
-
     def _get_formatted_body(self, demo_fallback=False, variable_values=None):
         """Body (and bold header) with the variables substituted."""
         self.ensure_one()
@@ -1299,9 +1463,10 @@ class UnimsgTemplate(models.Model):
             header = self.header_text
             header_vars = self.variable_ids.filtered(lambda v: v.line_type == "header")
             if header_vars:
+                name = header_vars[0].name
                 fallback = header_vars[0].demo_value if demo_fallback else " "
                 header = header.replace(
-                    "{{1}}", variable_values.get("header-{{1}}", fallback)
+                    name, variable_values.get(f"header-{name}", fallback)
                 )
         body = self.body or ""
         for var in self.variable_ids.filtered(lambda v: v.line_type == "body"):
@@ -1309,7 +1474,7 @@ class UnimsgTemplate(models.Model):
             body = body.replace(
                 var.name, variable_values.get(f"{var.line_type}-{var.name}", fallback)
             )
-        return self._format_markup_to_html(f"*{header}*\n\n{body}" if header else body)
+        return format_markup_to_html(f"*{header}*\n\n{body}" if header else body)
 
     def _get_degraded_text(self, demo_fallback=True):
         """Plain text a channel without markup/buttons support receives."""
@@ -1377,3 +1542,71 @@ class UnimsgTemplate(models.Model):
         if account:
             domain.append(("account_id", "=", account.id))
         return self.search(domain, limit=1)
+
+    def _find_variables(self, text):
+        """Placeholders (with braces) of the current variable type found in text."""
+        self.ensure_one()
+        return re.findall(self._get_variable_regex(), text or "")
+
+    def _get_variable_format_example(self):
+        self.ensure_one()
+        if self.variable_type == "named":
+            return "{{customer_name}}, {{order_id}}, ..."
+        return "{{1}}, {{2}}, ..."
+
+    def _get_variable_regex(self, with_braces=True):
+        self.ensure_one()
+        if self.variable_type == "named":
+            return NAMED_VARIABLE_REGEX if with_braces else NAMED_VARIABLE_VALUE_REGEX
+        return NUMBER_VARIABLE_REGEX if with_braces else NUMBER_VARIABLE_VALUE_REGEX
+
+    def _is_valid_variable(self, variable, with_braces=True):
+        self.ensure_one()
+        return bool(
+            re.fullmatch(self._get_variable_regex(with_braces=with_braces), variable)
+        )
+
+    def _sort_body_variables(self, variables):
+        """Body variables in the order Meta expects their values.
+
+        Named variables follow their first appearance in the body, positional
+        ones their number.
+        """
+        self.ensure_one()
+        if self.variable_type == "named":
+            body = self.body or ""
+            return variables.sorted(key=lambda v: body.find(v.name))
+        return variables.sorted(key=lambda v: v._extract_variable_value() or 0)
+
+    def get_template_demo_values(self):
+        """Demo values used as placeholders in the composer free-text fields.
+
+        Returns:
+            dict: ``{"free_text_1": demo, "header_text_1": demo, ...}``.
+        """
+        self.ensure_one()
+        demo_values = {}
+        if self.header_type == "text":
+            header_variable = next(
+                (
+                    v
+                    for v in self.variable_ids
+                    if v.line_type == "header" and v.field_type == "free_text"
+                ),
+                None,
+            )
+            if header_variable:
+                demo_values["header_text_1"] = header_variable.demo_value
+        body_variables = self._sort_body_variables(
+            self.variable_ids.filtered(
+                lambda v: v.line_type == "body" and v.field_type == "free_text"
+            )
+        )
+        for index, variable in enumerate(body_variables, start=1):
+            demo_values[f"free_text_{index}"] = variable.demo_value
+        button_variables = self.variable_ids.filtered(
+            lambda v: v.line_type == "button" and v.field_type == "free_text"
+        ).sorted(key=lambda v: v.button_id.sequence)
+        for index, variable in enumerate(button_variables, start=1):
+            demo_values[f"button_dynamic_url_{index}"] = variable.demo_value
+        return demo_values

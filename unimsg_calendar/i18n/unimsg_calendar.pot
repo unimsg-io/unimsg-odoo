@@ -1,0 +1,105 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* unimsg_calendar
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 13:53+0000\n"
+"PO-Revision-Date: 2026-12-16 13:53+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: unimsg_calendar
+#: model:ir.module.module,description:base.module_unimsg_calendar
+msgid ""
+"# Unimsg Calendar\n"
+"\n"
+"Send unimsg messages as event reminders.\n"
+"\n"
+"Adds the *Unimsg Message* alarm type to calendar alarms. The alarm uses an\n"
+"approved `unimsg.template` on `calendar.attendee`; the reminders are queued by\n"
+"the calendar alarm cron and sent by the unimsg send cron.\n"
+msgstr ""
+
+#. module: unimsg_calendar
+#: model:ir.model,name:unimsg_calendar.model_calendar_attendee
+msgid "Calendar Attendee Information"
+msgstr ""
+
+#. module: unimsg_calendar
+#: model:ir.model,name:unimsg_calendar.model_calendar_event
+msgid "Calendar Event"
+msgstr ""
+
+#. module: unimsg_calendar
+#: model_terms:ir.ui.view,arch_db:unimsg_calendar.calendar_alarm_view_form
+msgid "Choose a template..."
+msgstr ""
+
+#. module: unimsg_calendar
+#: model:ir.model.fields,field_description:unimsg_calendar.field_calendar_alarm__display_name
+#: model:ir.model.fields,field_description:unimsg_calendar.field_calendar_alarm_manager__display_name
+#: model:ir.model.fields,field_description:unimsg_calendar.field_calendar_attendee__display_name
+#: model:ir.model.fields,field_description:unimsg_calendar.field_calendar_event__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: unimsg_calendar
+#: model:ir.model,name:unimsg_calendar.model_calendar_alarm
+msgid "Event Alarm"
+msgstr ""
+
+#. module: unimsg_calendar
+#: model:ir.model,name:unimsg_calendar.model_calendar_alarm_manager
+msgid "Event Alarm Manager"
+msgstr ""
+
+#. module: unimsg_calendar
+#: model:ir.model.fields,field_description:unimsg_calendar.field_calendar_alarm__id
+#: model:ir.model.fields,field_description:unimsg_calendar.field_calendar_alarm_manager__id
+#: model:ir.model.fields,field_description:unimsg_calendar.field_calendar_attendee__id
+#: model:ir.model.fields,field_description:unimsg_calendar.field_calendar_event__id
+msgid "ID"
+msgstr ""
+
+#. module: unimsg_calendar
+#: model:ir.module.module,summary:base.module_unimsg_calendar
+msgid "Send unimsg messages as event reminders."
+msgstr ""
+
+#. module: unimsg_calendar
+#: model:ir.model.fields,help:unimsg_calendar.field_calendar_alarm__unimsg_template_id
+msgid "Template used to render unimsg reminder content."
+msgstr ""
+
+#. module: unimsg_calendar
+#. odoo-python
+#: code:addons/unimsg_calendar/models/calendar_alarm_manager.py:0
+msgid "The %s reminder was sent"
+msgstr ""
+
+#. module: unimsg_calendar
+#: model:ir.model.fields,field_description:unimsg_calendar.field_calendar_alarm__alarm_type
+msgid "Type"
+msgstr ""
+
+#. module: unimsg_calendar
+#: model:ir.module.module,shortdesc:base.module_unimsg_calendar
+msgid "Unimsg Calendar"
+msgstr ""
+
+#. module: unimsg_calendar
+#: model:ir.model.fields.selection,name:unimsg_calendar.selection__calendar_alarm__alarm_type__unimsg
+msgid "Unimsg Message"
+msgstr ""
+
+#. module: unimsg_calendar
+#: model:ir.model.fields,field_description:unimsg_calendar.field_calendar_alarm__unimsg_template_id
+msgid "Unimsg Template"
+msgstr ""

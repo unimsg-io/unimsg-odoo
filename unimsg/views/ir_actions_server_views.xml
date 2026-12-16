@@ -5,12 +5,15 @@
         <field name="model">ir.actions.server</field>
         <field name="inherit_id" ref="base.view_server_action_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='link_field_id']" position="after">
-                <field name="unimsg_template_id"
-                    placeholder="Choose a template..."
-                    invisible="state != 'unimsg'"
-                    required="state == 'unimsg'"
-                    options="{'no_create': True}"/>
+            <xpath expr="//t[@name='action_content']//notebook" position="before">
+                <group invisible="state != 'unimsg'">
+                    <group>
+                        <field name="unimsg_template_id"
+                            placeholder="Choose a template..."
+                            options="{'no_create': True}"
+                            required="state == 'unimsg'"/>
+                    </group>
+                </group>
             </xpath>
         </field>
     </record>

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 23:50+0000\n"
+"POT-Creation-Date: 2026-12-16 13:53+0000\n"
 "PO-Revision-Date: 2026-12-15 23:50+0000\n"
 "Last-Translator: \n"
 "Language-Team: Persian\n"
@@ -17,9 +17,56 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #. module: unimsg_website_sale
+#: model:ir.model.fields,field_description:unimsg_website_sale.field_res_config_settings__unimsg_sale_cart_recovery_template_id
+#: model:ir.model.fields,field_description:unimsg_website_sale.field_website__unimsg_sale_cart_recovery_template_id
+msgid "Abandoned Cart Template"
+msgstr "قالب سبد خرید رهاشده"
+
+#. module: unimsg_website_sale
+#: model:ir.model.fields,field_description:unimsg_website_sale.field_website__send_abandoned_cart_unimsg_activation_time
+msgid "Abandoned cart Unimsg follow-up activation time"
+msgstr "زمان فعال‌سازی پیگیری Unimsg برای سبد خرید رهاشده"
+
+#. module: unimsg_website_sale
+#: model:ir.model.fields,field_description:unimsg_website_sale.field_sale_order__cart_recovery_unimsg_sent
+msgid "Cart recovery Unimsg already sent"
+msgstr "پیام Unimsg بازیابی سبد خرید قبلاً ارسال شده است"
+
+#. module: unimsg_website_sale
 #: model:ir.model,name:unimsg_website_sale.model_res_config_settings
 msgid "Config Settings"
 msgstr "تنظیمات پیکربندی"
+
+#. module: unimsg_website_sale
+#: model:ir.model.fields,field_description:unimsg_website_sale.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:unimsg_website_sale.field_sale_order__display_name
+#: model:ir.model.fields,field_description:unimsg_website_sale.field_website__display_name
+msgid "Display Name"
+msgstr "نام نمایشی"
+
+#. module: unimsg_website_sale
+#: model_terms:ir.ui.view,arch_db:unimsg_website_sale.unimsg_sale_order_abandoned_cart_search
+msgid "Follow-up Sent"
+msgstr "پیگیری ارسال شد"
+
+#. module: unimsg_website_sale
+#: model_terms:ir.ui.view,arch_db:unimsg_website_sale.unimsg_sale_order_abandoned_cart_search
+msgid "Follow-up to send"
+msgstr "پیگیری برای ارسال"
+
+#. module: unimsg_website_sale
+#: model:ir.model.fields,field_description:unimsg_website_sale.field_res_config_settings__id
+#: model:ir.model.fields,field_description:unimsg_website_sale.field_sale_order__id
+#: model:ir.model.fields,field_description:unimsg_website_sale.field_website__id
+msgid "ID"
+msgstr "شناسه"
+
+#. module: unimsg_website_sale
+#: model:ir.model.fields,help:unimsg_website_sale.field_website__send_abandoned_cart_unimsg_activation_time
+msgid "Only carts created after this time receive the Unimsg follow-up."
+msgstr ""
+"فقط سبدهای خریدی که پس از این زمان ایجاد شوند، پیگیری Unimsg را دریافت "
+"می‌کنند."
 
 #. module: unimsg_website_sale
 #: model:ir.model.fields,field_description:unimsg_website_sale.field_res_config_settings__unimsg_sale_template_id
@@ -28,14 +75,28 @@ msgid "Order Confirmation Template"
 msgstr "قالب تأیید سفارش"
 
 #. module: unimsg_website_sale
+#: model:ir.module.module,description:base.module_unimsg_website_sale
+msgid ""
+"Pick unimsg templates per website: order confirmation and abandoned cart."
+msgstr ""
+"قالب‌های unimsg را برای هر وب‌سایت انتخاب کنید: تأیید سفارش و سبد خرید "
+"رهاشده."
+
+#. module: unimsg_website_sale
 #: model:ir.model,name:unimsg_website_sale.model_sale_order
 msgid "Sales Order"
 msgstr "سفارش فروش"
 
 #. module: unimsg_website_sale
-#: model_terms:ir.ui.view,arch_db:unimsg_website_sale.unimsg_website_sale_res_config_settings_view_form
-msgid "Send order details using Unimsg"
-msgstr "ارسال جزئیات سفارش با Unimsg"
+#: model:ir.module.module,summary:base.module_unimsg_website_sale
+msgid "Send order details and abandoned-cart reminders through unimsg"
+msgstr "ارسال جزئیات سفارش و یادآوری سبد خرید رهاشده از طریق unimsg"
+
+#. module: unimsg_website_sale
+#: model:ir.model.fields,help:unimsg_website_sale.field_res_config_settings__unimsg_sale_cart_recovery_template_id
+#: model:ir.model.fields,help:unimsg_website_sale.field_website__unimsg_sale_cart_recovery_template_id
+msgid "Sent to the customer to recover an abandoned cart."
+msgstr "برای بازیابی سبد خرید رهاشده به مشتری ارسال می‌شود."
 
 #. module: unimsg_website_sale
 #: model:ir.model.fields,help:unimsg_website_sale.field_res_config_settings__unimsg_sale_template_id
@@ -45,8 +106,18 @@ msgstr "وقتی سفارشی در این وب‌سایت تأیید شود، ب
 
 #. module: unimsg_website_sale
 #: model_terms:ir.ui.view,arch_db:unimsg_website_sale.unimsg_website_sale_res_config_settings_view_form
-msgid "Unimsg Template"
-msgstr "قالب Unimsg"
+msgid "Unimsg"
+msgstr "Unimsg"
+
+#. module: unimsg_website_sale
+#: model:ir.module.module,shortdesc:base.module_unimsg_website_sale
+msgid "Unimsg - Website Sale"
+msgstr "Unimsg - فروش وب‌سایت"
+
+#. module: unimsg_website_sale
+#: model:ir.actions.server,name:unimsg_website_sale.ir_actions_server_unimsg_website_sale_setup_templates
+msgid "Unimsg: set up unimsg_website_sale demo templates"
+msgstr "Unimsg: راه‌اندازی قالب‌های نمونهٔ unimsg_website_sale"
 
 #. module: unimsg_website_sale
 #: model:ir.model,name:unimsg_website_sale.model_website
@@ -54,6 +125,16 @@ msgid "Website"
 msgstr "تارنما"
 
 #. module: unimsg_website_sale
-#: model_terms:ir.ui.view,arch_db:unimsg_website_sale.unimsg_website_sale_res_config_settings_view_form
-msgid "Unimsg"
-msgstr "Unimsg"
+#: model:ir.actions.server,name:unimsg_website_sale.ir_cron_send_abandoned_cart_unimsg_ir_actions_server
+msgid ""
+"eCommerce: send Unimsg follow-up messages to customers about their abandoned "
+"cart"
+msgstr ""
+"فروشگاه اینترنتی: ارسال پیام‌های پیگیری Unimsg به مشتریان دربارهٔ سبد خرید "
+"رهاشدهٔ آن‌ها"
+
+#~ msgid "Send order details using Unimsg"
+#~ msgstr "ارسال جزئیات سفارش با Unimsg"
+
+#~ msgid "Unimsg Template"
+#~ msgstr "قالب Unimsg"

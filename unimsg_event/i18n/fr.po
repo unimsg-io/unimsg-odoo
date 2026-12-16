@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 23:51+0000\n"
+"POT-Creation-Date: 2026-12-16 13:53+0000\n"
 "PO-Revision-Date: 2026-12-15 23:51+0000\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
@@ -15,6 +15,23 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: unimsg_event
+#: model:ir.module.module,description:base.module_unimsg_event
+msgid ""
+"\n"
+"Send event registration messages (tickets, reminders) through unimsg\n"
+"templates, from the event communication schedulers.\n"
+msgstr ""
+
+#. module: unimsg_event
+#: model:ir.model.fields,field_description:unimsg_event.field_event_mail__display_name
+#: model:ir.model.fields,field_description:unimsg_event.field_event_mail_registration__display_name
+#: model:ir.model.fields,field_description:unimsg_event.field_event_registration__display_name
+#: model:ir.model.fields,field_description:unimsg_event.field_event_type_mail__display_name
+#: model:ir.model.fields,field_description:unimsg_event.field_unimsg_template__display_name
+msgid "Display Name"
+msgstr ""
 
 #. module: unimsg_event
 #: model:ir.model.fields,field_description:unimsg_event.field_event_registration__date_tz
@@ -30,6 +47,15 @@ msgstr "Envois automatisés pour un événement"
 #: model:ir.model,name:unimsg_event.model_event_registration
 msgid "Event Registration"
 msgstr "Inscription à l'événement"
+
+#. module: unimsg_event
+#: model:ir.model.fields,field_description:unimsg_event.field_event_mail__id
+#: model:ir.model.fields,field_description:unimsg_event.field_event_mail_registration__id
+#: model:ir.model.fields,field_description:unimsg_event.field_event_registration__id
+#: model:ir.model.fields,field_description:unimsg_event.field_event_type_mail__id
+#: model:ir.model.fields,field_description:unimsg_event.field_unimsg_template__id
+msgid "ID"
+msgstr ""
 
 #. module: unimsg_event
 #: model:ir.model.fields,help:unimsg_event.field_event_registration__date_tz
@@ -57,6 +83,11 @@ msgid "Send"
 msgstr "Envoyer"
 
 #. module: unimsg_event
+#: model:ir.module.module,summary:base.module_unimsg_event
+msgid "Send event tickets and reminders through Unimsg"
+msgstr ""
+
+#. module: unimsg_event
 #: model:ir.actions.server,name:unimsg_event.unimsg_event_action_setup_demo
 msgid "Set up demo templates (events)"
 msgstr "Configurer les modèles de démonstration (événements)"
@@ -71,10 +102,13 @@ msgstr "Modèle"
 #: model_terms:ir.ui.view,arch_db:unimsg_event.unimsg_event_template_view_form
 msgid ""
 "The location header is only native on WhatsApp. On this platform\n"
-"                    the venue is sent as a text line (name, address and map link)."
+"                    the venue is sent as a text line (name, address and map "
+"link)."
 msgstr ""
-"L’en-tête de localisation n’est natif que sur WhatsApp. Sur cette plateforme,\n"
-"                    le lieu est envoyé sous forme de ligne de texte (nom, adresse et lien de la carte)."
+"L’en-tête de localisation n’est natif que sur WhatsApp. Sur cette "
+"plateforme,\n"
+"                    le lieu est envoyé sous forme de ligne de texte (nom, "
+"adresse et lien de la carte)."
 
 #. module: unimsg_event
 #: model:ir.model.fields.selection,name:unimsg_event.selection__event_mail__notification_type__unimsg
@@ -85,6 +119,11 @@ msgid "Unimsg"
 msgstr "Unimsg"
 
 #. module: unimsg_event
+#: model:ir.module.module,shortdesc:base.module_unimsg_event
+msgid "Unimsg Events"
+msgstr ""
+
+#. module: unimsg_event
 #: model:ir.model,name:unimsg_event.model_unimsg_template
 msgid "Unimsg Template"
 msgstr "Modèle Unimsg"
@@ -92,7 +131,12 @@ msgstr "Modèle Unimsg"
 #. module: unimsg_event
 #. odoo-python
 #: code:addons/unimsg_event/models/event_mail.py:0
-msgid "Unimsg templates in events must have a phone field set."
+msgid ""
+"Unimsg templates in events require either using default recipients or "
+"setting a phone field."
 msgstr ""
-"Les modèles Unimsg dans les événements doivent avoir un champ téléphone "
-"défini."
+
+#~ msgid "Unimsg templates in events must have a phone field set."
+#~ msgstr ""
+#~ "Les modèles Unimsg dans les événements doivent avoir un champ téléphone "
+#~ "défini."

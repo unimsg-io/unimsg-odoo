@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 23:50+0000\n"
+"POT-Creation-Date: 2026-12-16 13:53+0000\n"
 "PO-Revision-Date: 2026-12-15 23:50+0000\n"
 "Last-Translator: \n"
 "Language-Team: Arabic\n"
@@ -14,7 +14,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: unimsg_payment
+#: model:ir.module.module,description:base.module_unimsg_payment
+msgid "Adds a Send by Unimsg button to the payment link wizard."
+msgstr ""
 
 #. module: unimsg_payment
 #: model:ir.model.fields,field_description:unimsg_payment.field_payment_link_wizard__can_send_unimsg
@@ -22,9 +28,25 @@ msgid "Can Send Unimsg"
 msgstr "يمكنه إرسال Unimsg"
 
 #. module: unimsg_payment
+#: model:ir.model.fields,field_description:unimsg_payment.field_payment_link_wizard__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: unimsg_payment
 #: model:ir.model,name:unimsg_payment.model_payment_link_wizard
 msgid "Generate Sales Payment Link"
 msgstr "إنشاء رابط دفع المبيعات "
+
+#. module: unimsg_payment
+#: model:ir.model.fields,field_description:unimsg_payment.field_payment_link_wizard__id
+msgid "ID"
+msgstr ""
+
+#. module: unimsg_payment
+#. odoo-python
+#: code:addons/unimsg_payment/wizard/payment_link_wizard.py:0
+msgid "Payment link of %s has been generated for unimsg"
+msgstr ""
 
 #. module: unimsg_payment
 #: model_terms:ir.ui.view,arch_db:unimsg_payment.unimsg_payment_link_wizard_view_form
@@ -32,6 +54,16 @@ msgid "Send by Unimsg"
 msgstr "الإرسال عبر Unimsg"
 
 #. module: unimsg_payment
+#: model:ir.module.module,summary:base.module_unimsg_payment
+msgid "Send payment links to customers through unimsg"
+msgstr ""
+
+#. module: unimsg_payment
 #: model:ir.actions.server,name:unimsg_payment.unimsg_payment_action_setup_demo
 msgid "Set up payment demo templates"
 msgstr "إعداد قوالب تجريبية للدفع"
+
+#. module: unimsg_payment
+#: model:ir.module.module,shortdesc:base.module_unimsg_payment
+msgid "Unimsg - Payment"
+msgstr ""

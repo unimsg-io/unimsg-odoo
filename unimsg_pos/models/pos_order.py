@@ -6,21 +6,25 @@ from odoo import _, models
 class PosOrder(models.Model):
     _inherit = "pos.order"
 
-    def action_sent_receipt_on_unimsg(self, phone):
+    def _get_unimsg_receipt_template(self):
+        """Receipt template of the POS config, if unimsg is enabled on it."""
+        if self.config_id.unimsg_enabled:
+            return self.config_id.unimsg_receipt_template_id
+        return self.env["unimsg.template"]
+
+    def action_sent_receipt_on_unimsg(self, phone, template=None):
         """Send the receipt image (and the invoice, if any) to ``phone``.
 
-        Called by the POS receipt popup. Does nothing unless unimsg is enabled
-        on the POS config with a receipt template and a phone was typed.
+        Called by the POS receipt popup. Does nothing unless a receipt template
+        is available (``template`` or the enabled POS config's one) and a phone
+        was typed. The ticket image is generated here. With an explicit
+        ``template`` the invoice is not sent.
         """
-        config = self.config_id
-        if (
-            not self
-            or not config.unimsg_enabled
-            or not config.unimsg_receipt_template_id
-            or not phone
-        ):
-            return
         self.ensure_one()
+        config = self.config_id
+        receipt_template = template or self._get_unimsg_receipt_template()
+        if not receipt_template or not phone:
+            return
         receipt = self.env["ir.attachment"].create(
             {
                 "name": f"Receipt-{self.name}.jpg",
@@ -35,14 +39,19 @@ class PosOrder(models.Model):
             {
                 "attachment_id": receipt.id,
                 "phone": phone,
-                "template_id": config.unimsg_receipt_template_id.id,
+                "template_id": receipt_template.id,
                 "res_model": "pos.order",
                 "res_ids": json.dumps(self.ids),
             }
         )
         composer._send_unimsg_template()
         self.mobile = phone
-        if self.to_invoice and config.unimsg_invoice_template_id and self.account_move:
+        if (
+            not template
+            and self.to_invoice
+            and config.unimsg_invoice_template_id
+            and self.account_move
+        ):
             invoice_composer = self.env["unimsg.composer"].create(
                 {
                     "phone": phone,

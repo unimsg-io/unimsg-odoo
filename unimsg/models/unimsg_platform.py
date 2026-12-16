@@ -33,7 +33,7 @@ class UnimsgPlatform(models.Model):
     sequence = fields.Integer(default=10)
     icon = fields.Char(help="Icon name, e.g. oi_whatsapp.")
     icon_url = fields.Char(
-        string="Icon",
+        string="Icon URL",
         compute="_compute_icon_url",
         help="Platform icon URL, the compact variant when one exists.",
     )

@@ -5,6 +5,7 @@ from markupsafe import Markup
 
 from odoo import Command, _, api, fields, models, modules, tools
 from odoo.exceptions import ValidationError
+from odoo.fields import Domain
 
 from odoo.addons.mail.tools.discuss import Store
 from odoo.addons.unimsg.tools.unimsg_api import UnimsgApi
@@ -89,6 +90,37 @@ class DiscussChannel(models.Model):
     # ------------------------------------------------------------
     # CONSTRAINTS / COMPUTES
     # ------------------------------------------------------------
+
+    def _unimsg_shown_identifier(self, identifier=None, kind=None):
+        """Return the identifier as shown to agents (E.164 for phone kinds)."""
+        identifier = identifier or self.unimsg_identifier
+        if not identifier:
+            return False
+        kind = kind or self.unimsg_identity_id.identifier_kind
+        if kind == "phone" or self.unimsg_platform == "whatsapp":
+            return f"+{identifier}"
+        return identifier
+
+    @staticmethod
+    def _unimsg_compose_name(partner_name, shown_identifier):
+        """``name (identifier)``, without duplicate when both are the same."""
+        if partner_name and shown_identifier and partner_name != shown_identifier:
+            return f"{partner_name} ({shown_identifier})"
+        return partner_name or shown_identifier
+
+    @api.depends("unimsg_partner_id", "unimsg_identifier")
+    def _compute_display_name(self):
+        unimsg_channels = self.filtered(
+            lambda c: c.channel_type == "unimsg" and c.unimsg_partner_id
+        )
+        for channel in unimsg_channels:
+            partner = channel.unimsg_partner_id
+            shown = channel._unimsg_shown_identifier() or partner.phone
+            partner_name = partner.name if partner.name != partner.phone else False
+            channel.display_name = (
+                self._unimsg_compose_name(partner_name, shown) or channel.name
+            )
+        super(DiscussChannel, self - unimsg_channels)._compute_display_name()
 
     @api.constrains("channel_type", "unimsg_identifier", "unimsg_identity_id")
     def _check_unimsg_identifier(self):
@@ -340,15 +372,17 @@ class DiscussChannel(models.Model):
     # CHANNEL LOOKUP / CREATION
     # ------------------------------------------------------------
 
-    def _get_unimsg_channel_domain(self, account, identifiers):
+    def _get_unimsg_channel_domain(self, account, identifiers) -> Domain:
         """Domain of the channel holding ``identifiers`` on ``account``."""
         if identifiers.get("identifier"):
-            return [
-                ("channel_type", "=", "unimsg"),
-                ("unimsg_account_id", "=", account.id),
-                ("unimsg_identifier", "=", identifiers["identifier"]),
-            ]
-        return []
+            return Domain(
+                [
+                    ("channel_type", "=", "unimsg"),
+                    ("unimsg_account_id", "=", account.id),
+                    ("unimsg_identifier", "=", identifiers["identifier"]),
+                ]
+            )
+        return Domain.FALSE
 
     def _get_unimsg_channel_create_values(
         self, account, identifiers, sender_name=False
@@ -366,8 +400,13 @@ class DiscussChannel(models.Model):
             identifiers, default_name, account
         )
         identity = partner._get_unimsg_identity(account, identifiers.get("identifier"))
+        identifier = identifiers.get("identifier")
+        shown = self._unimsg_shown_identifier(
+            identifier=identifier, kind=identity.identifier_kind
+        )
+        recipient_name = partner.name if partner.name != partner.phone else False
         return {
-            "name": default_name,
+            "name": self._unimsg_compose_name(recipient_name, shown) or default_name,
             "channel_type": "unimsg",
             "unimsg_account_id": account.id,
             "unimsg_partner_id": partner.id,
@@ -389,7 +428,7 @@ class DiscussChannel(models.Model):
         people responsible for the document the template was sent from.
         """
         domain = self._get_unimsg_channel_domain(account, identifiers)
-        if not domain:
+        if domain.is_false():
             return self.env["discuss.channel"]
         related_record = False
         responsible = self.env["res.partner"]
@@ -410,26 +449,14 @@ class DiscussChannel(models.Model):
             )
 
         partners_to_notify = responsible
-        record_name = None
-        if related_message:
-            record_name = related_message.record_name
-            if not record_name and related_message.res_id:
-                record_name = (
-                    self.env[related_message.model]
-                    .browse(related_message.res_id)
-                    .display_name
-                )
         if not channel and create_if_not_found:
             values = self._get_unimsg_channel_create_values(
                 account, identifiers, sender_name
             )
-            name = (
-                f"{values['name']} ({record_name})" if record_name else values["name"]
-            )
             channel = (
                 self.sudo()
                 .with_context(tools.clean_context(self.env.context))
-                .create(values | {"name": name})
+                .create(values)
             )
             partners_to_notify |= channel.unimsg_partner_id
             if related_message:
@@ -493,12 +520,17 @@ class DiscussChannel(models.Model):
     # OVERRIDES
     # ------------------------------------------------------------
 
+    def _phone_get_number_fields(self):
+        return ["unimsg_identifier"]
+
     def _store_channel_fields(self, res: Store.FieldList):
         super()._store_channel_fields(res)
         res.one("group_public_id", ["full_name"], predicate=is_unimsg_channel)
         res.attr("unimsg_channel_valid_until", predicate=is_unimsg_channel)
         res.one("unimsg_partner_id", [], predicate=is_unimsg_channel)
         res.attr("unimsg_platform", predicate=is_unimsg_channel)
+        # sudo: discuss.channel - reading the account is allowed for multi-company users
+        res.one("unimsg_account_id", ["name"], predicate=is_unimsg_channel, sudo=True)
         res.attr("unimsg_window_enforced", predicate=is_unimsg_channel)
         res.attr(
             "window_hours",

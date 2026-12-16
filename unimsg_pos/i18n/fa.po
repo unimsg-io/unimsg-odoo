@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 23:51+0000\n"
+"POT-Creation-Date: 2026-12-16 13:53+0000\n"
 "PO-Revision-Date: 2026-12-15 23:51+0000\n"
 "Last-Translator: \n"
 "Language-Team: Persian\n"
@@ -17,9 +17,60 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #. module: unimsg_pos
+#: model:ir.module.module,description:base.module_unimsg_pos
+msgid ""
+"# Unimsg - Point of Sale\n"
+"\n"
+"Bridge between `unimsg` and `point_of_sale`.\n"
+"\n"
+"- POS settings: enable unimsg, receipt template (image header + phone field),\n"
+"  optional invoice template (must have a phone field).\n"
+"- Receipt screen: a button sends the receipt image to the typed phone number;\n"
+"  invoiced orders also queue the invoice template by cron.\n"
+"- POS order form: button to send a marketing template to the order's mobile.\n"
+"\n"
+"## Follow-up\n"
+"Decision D15 (send the receipt image as a separate media message on platforms\n"
+"that degrade template media headers) is **not implemented**: core exposes only\n"
+"the `degraded` flag on the message after sending, not a hook to react to it.\n"
+msgstr ""
+"# Unimsg - Point of Sale\n"
+"\n"
+"پل ارتباطی میان `unimsg` و `point_of_sale`.\n"
+"\n"
+"- تنظیمات نقطهٔ فروش: فعال‌سازی unimsg، قالب رسید (سرصفحهٔ تصویری + فیلد تلفن)،\n"
+"  و قالب فاکتور اختیاری (باید فیلد تلفن داشته باشد).\n"
+"- صفحهٔ رسید: یک دکمه تصویر رسید را به شمارهٔ تلفن واردشده ارسال می‌کند؛\n"
+"  برای سفارش‌های فاکتورشده، قالب فاکتور نیز با کرون در صف ارسال قرار می‌گیرد.\n"
+"- فرم سفارش نقطهٔ فروش: دکمه‌ای برای ارسال قالب بازاریابی به شمارهٔ موبایل سفارش.\n"
+"\n"
+"## پیگیری\n"
+"تصمیم D15 (ارسال تصویر رسید به‌صورت پیام رسانهٔ جداگانه در پلتفرم‌هایی\n"
+"که سرصفحهٔ رسانه‌ای قالب را تضعیف می‌کنند) **پیاده‌سازی نشده است**: هسته پس از ارسال فقط\n"
+"پرچم `degraded` را روی پیام ارائه می‌دهد و هوکی برای واکنش به آن ندارد.\n"
+
+#. module: unimsg_pos
 #: model:ir.model,name:unimsg_pos.model_res_config_settings
 msgid "Config Settings"
 msgstr "تنظیمات پیکربندی"
+
+#. module: unimsg_pos
+#: model:ir.model.fields,field_description:unimsg_pos.field_pos_config__display_name
+#: model:ir.model.fields,field_description:unimsg_pos.field_pos_order__display_name
+#: model:ir.model.fields,field_description:unimsg_pos.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:unimsg_pos.field_unimsg_composer__display_name
+#: model:ir.model.fields,field_description:unimsg_pos.field_unimsg_template__display_name
+msgid "Display Name"
+msgstr "نام نمایشی"
+
+#. module: unimsg_pos
+#: model:ir.model.fields,field_description:unimsg_pos.field_pos_config__id
+#: model:ir.model.fields,field_description:unimsg_pos.field_pos_order__id
+#: model:ir.model.fields,field_description:unimsg_pos.field_res_config_settings__id
+#: model:ir.model.fields,field_description:unimsg_pos.field_unimsg_composer__id
+#: model:ir.model.fields,field_description:unimsg_pos.field_unimsg_template__id
+msgid "ID"
+msgstr "شناسه"
 
 #. module: unimsg_pos
 #: model:ir.model.fields,field_description:unimsg_pos.field_pos_config__unimsg_invoice_template_id
@@ -34,14 +85,19 @@ msgstr "پیکربندی پایانه فروش"
 
 #. module: unimsg_pos
 #: model:ir.model,name:unimsg_pos.model_pos_order
-msgid "Point of Sale Orders"
-msgstr "سفارشات پایانه فروش"
+msgid "Point of Sale Order"
+msgstr "سفارش نقطهٔ فروش"
 
 #. module: unimsg_pos
 #: model:ir.model.fields,field_description:unimsg_pos.field_pos_config__unimsg_receipt_template_id
 #: model:ir.model.fields,field_description:unimsg_pos.field_res_config_settings__pos_unimsg_receipt_template_id
 msgid "Receipt template"
 msgstr "قالب رسید"
+
+#. module: unimsg_pos
+#: model:ir.module.module,summary:base.module_unimsg_pos
+msgid "Send Point of Sale receipts and invoices through unimsg"
+msgstr "ارسال رسیدها و فاکتورهای نقطهٔ فروش از طریق unimsg"
 
 #. module: unimsg_pos
 #. odoo-python
@@ -62,14 +118,10 @@ msgstr "ارسال رسید با unimsg"
 #. module: unimsg_pos
 #. odoo-python
 #: code:addons/unimsg_pos/models/res_config_settings.py:0
-msgid "The invoice template must have a phone field."
-msgstr "قالب فاکتور باید فیلد تلفن داشته باشد."
-
-#. module: unimsg_pos
-#. odoo-python
-#: code:addons/unimsg_pos/models/res_config_settings.py:0
-msgid "The receipt template must have a phone field."
-msgstr "قالب رسید باید فیلد تلفن داشته باشد."
+msgid ""
+"The invoice template must use the default recipient or have a phone field."
+msgstr ""
+"قالب فاکتور باید از گیرندهٔ پیش‌فرض استفاده کند یا فیلد تلفن داشته باشد."
 
 #. module: unimsg_pos
 #. odoo-python
@@ -78,9 +130,21 @@ msgid "The receipt template must have an Image header type."
 msgstr "قالب رسید باید سرصفحه از نوع تصویر داشته باشد."
 
 #. module: unimsg_pos
+#. odoo-python
+#: code:addons/unimsg_pos/models/res_config_settings.py:0
+msgid ""
+"The receipt template must use the default recipient or have a phone field."
+msgstr "قالب رسید باید از گیرندهٔ پیش‌فرض استفاده کند یا فیلد تلفن داشته باشد."
+
+#. module: unimsg_pos
 #: model_terms:ir.ui.view,arch_db:unimsg_pos.unimsg_pos_order_form
 msgid "Unimsg"
 msgstr "Unimsg"
+
+#. module: unimsg_pos
+#: model:ir.module.module,shortdesc:base.module_unimsg_pos
+msgid "Unimsg - Point of Sale"
+msgstr "Unimsg - نقطهٔ فروش"
 
 #. module: unimsg_pos
 #: model:ir.model.fields,field_description:unimsg_pos.field_pos_config__unimsg_enabled
@@ -98,3 +162,12 @@ msgstr "قالب Unimsg"
 #: code:addons/unimsg_pos/models/unimsg_composer.py:0
 msgid "Unimsg messages triggered successfully!"
 msgstr "پیام‌های Unimsg با موفقیت ارسال شدند!"
+
+#~ msgid "Point of Sale Orders"
+#~ msgstr "سفارشات پایانه فروش"
+
+#~ msgid "The invoice template must have a phone field."
+#~ msgstr "قالب فاکتور باید فیلد تلفن داشته باشد."
+
+#~ msgid "The receipt template must have a phone field."
+#~ msgstr "قالب رسید باید فیلد تلفن داشته باشد."

@@ -14,3 +14,6 @@ from . import test_preview_theme
 from . import test_async_send
 from . import test_fake_graph
 from . import test_hardening
+from . import test_enterprise20_parity
+from . import test_text_formatting
+from . import test_template_enterprise20

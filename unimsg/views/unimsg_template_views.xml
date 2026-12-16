@@ -5,7 +5,6 @@
         <field name="model">unimsg.template</field>
         <field name="arch" type="xml">
             <form string="Unimsg Template">
-                <field name="has_invalid_button_number" invisible="1"/>
                 <field name="header_warning" invisible="1"/>
                 <header>
                     <field name="has_action" invisible="1"/>
@@ -35,8 +34,8 @@
                         context="{'active_id': id, 'dialog_size': 'medium'}"/>
                     <field name="status" widget="statusbar" statusbar_visible="draft,pending,approved"/>
                 </header>
-                <div class="alert alert-warning mb0 pb8" role="alert" invisible="not has_invalid_button_number">
-                    The phone number set in "Buttons" does not look correct.
+                <div class="alert alert-warning mb0 pb8" role="alert" invisible="not warning_message">
+                    <field name="warning_message" readonly="1" nolabel="1"/>
                 </div>
                 <div class="alert alert-warning mb0 pb8" role="alert" invisible="not header_warning">
                     <field name="header_warning" readonly="1" nolabel="1"/>
@@ -65,13 +64,23 @@
                             <field name="platform" readonly="1" invisible="not account_id"/>
                             <field name="model" invisible="1"/>
                             <field name="model_id"/>
-                            <field name="phone_field"
-                                widget="field_selector"
-                                options="{'model': 'model'}"/>
+                            <label for="use_default_recipient"/>
+                            <div class="o_row">
+                                <field name="use_default_recipient"/>
+                                <div invisible="use_default_recipient" class="ms-3 w-100 d-flex gap-2 align-items-center">
+                                    <label for="phone_field" class="fw-bold text-900 opacity-100"/>
+                                    <field name="phone_field"
+                                        class="mb-0 w-75"
+                                        widget="field_selector"
+                                        required="not use_default_recipient"
+                                        options="{'model': 'model'}"/>
+                                </div>
+                            </div>
                             <field name="template_type" readonly="status != 'draft'"/>
                             <field name="allowed_user_ids"
                                 widget="many2many_tags_avatar"
                                 placeholder="Accessible to all Users"/>
+                            <field name="variable_type" readonly="status != 'draft'"/>
                         </group>
                         <group>
                             <field name="template_name"
@@ -81,27 +90,29 @@
                             <field name="header_type"
                                 readonly="status != 'draft'" required="1"/>
                             <field name="header_text"
-                                invisible="header_type != 'text'" required="header_type == 'text'" readonly="status != 'draft'"
+                                invisible="header_type != 'text' or variable_type != 'positional'" required="header_type == 'text'" readonly="status != 'draft'"
                                 placeholder="e.g. Invitation for {{1}}"/>
-                            <field name="header_attachment_ids"
-                                widget="many2many_binary"
-                                options="{'accepted_file_extensions': 'image/jpeg, image/png', 'number_of_files': 1}"
+                            <field name="header_text"
+                                invisible="header_type != 'text' or variable_type != 'named'" required="header_type == 'text'" readonly="status != 'draft'"
+                                placeholder="e.g. Invitation for {{user_name}}"/>
+                            <field name="header_attachment_id"
+                                widget="many2one_binary"
+                                options="{'accepted_file_extensions': 'image/jpeg, image/png'}"
                                 invisible="header_type != 'image'"/>
-                            <field name="header_attachment_ids"
-                                widget="many2many_binary"
+                            <field name="header_attachment_id"
+                                widget="many2one_binary"
                                 options="{
                                     'accepted_file_extensions': 'text/plain, application/pdf, application/vnd.ms-powerpoint, application/msword, application/vnd.ms-excel,
                                     application/vnd.openxmlformats-officedocument.wordprocessingml.document, application/vnd.openxmlformats-officedocument.presentationml.presentation,
-                                    application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                    'number_of_files': 1
+                                    application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
                                 }"
                                 invisible="header_type != 'document' or report_id != False"/>
-                            <field name="header_attachment_ids"
-                                widget="many2many_binary"
-                                options="{'accepted_file_extensions': 'video/mp4', 'number_of_files': 1}"
+                            <field name="header_attachment_id"
+                                widget="many2one_binary"
+                                options="{'accepted_file_extensions': 'video/mp4'}"
                                 invisible="header_type != 'video'"/>
                             <field name="report_id"
-                                invisible="header_type != 'document' or header_attachment_ids"/>
+                                invisible="header_type != 'document' or header_attachment_id"/>
                             <field name="footer_text"
                                 readonly="status != 'draft'"/>
                             <field name="quality" widget="priority"
@@ -113,7 +124,10 @@
                         <page id="body" name="Body">
                             <field name="body" widget="unimsg_text_variables"
                                 placeholder="Hello {{1}}, here is your order with the reference {{2}} ..."
-                                readonly="status != 'draft'" required="1"/>
+                                readonly="status != 'draft'" required="1" invisible="variable_type != 'positional'"/>
+                            <field name="body"
+                                placeholder="Hello {{customer_name}}, here is your order with the reference {{reference_id}} ..."
+                                readonly="status != 'draft'" required="1" invisible="variable_type != 'named'"/>
                         </page>
                         <page id="buttons" name="Buttons">
                             <field name="button_ids" readonly="status != 'draft'">
@@ -158,7 +172,7 @@
         <field name="name">unimsg.template.view.list</field>
         <field name="model">unimsg.template</field>
         <field name="arch" type="xml">
-            <list string="Unimsg Template">
+            <list string="Unimsg Template" default_order="sequence asc, write_date desc, id asc">
                 <field name="sequence" widget="handle"/>
                 <field name="name"/>
                 <field name="model_id"/>

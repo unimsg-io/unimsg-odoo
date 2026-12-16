@@ -18,6 +18,16 @@ patch(Message.prototype, {
     get canReplyTo() {
         return super.canReplyTo && !this.thread?.composer?.threadExpired;
     },
+    get isTranslatable() {
+        return (
+            super.isTranslatable ||
+            (this.store.hasMessageTranslationFeature &&
+                !this.isEmpty &&
+                !this.isBodyEmpty &&
+                this.channel_id?.channel_type === "unimsg" &&
+                this.store.self_user?.share === false)
+        );
+    },
     showSeenIndicator(thread) {
         return super.showSeenIndicator(thread) && this.unimsgStatus !== "error";
     },

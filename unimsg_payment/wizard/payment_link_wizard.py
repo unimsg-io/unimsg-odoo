@@ -1,4 +1,5 @@
 from odoo import api, fields, models
+from odoo.tools import format_amount
 
 
 class PaymentLinkWizard(models.TransientModel):
@@ -21,6 +22,14 @@ class PaymentLinkWizard(models.TransientModel):
         The composer reads ``active_model``/``active_id``, not ``default_res_*``.
         """
         self.ensure_one()
+        record = self.env[self.res_model].browse(self.res_id)
+        if "message_ids" in record._fields:
+            record._message_log(
+                body=self.env._(
+                    "Payment link of %s has been generated for unimsg",
+                    format_amount(self.env, self.amount, self.currency_id),
+                )
+            )
         return {
             "type": "ir.actions.act_window",
             "res_model": "unimsg.composer",
