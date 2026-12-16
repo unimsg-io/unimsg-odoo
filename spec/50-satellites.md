@@ -117,3 +117,40 @@ Unimsg adaptations:
 
 ## 50.11 `test_whatsapp` → `test_unimsg`
 Test-only models (not installable in production; `auto_install` False): `whatsapp.test.base` (mail.thread; `name, country_id, customer_id, guest_ids, phone (computed from customer), user_id, datetime, selection_id, selection_field`; `_mail_get_partner_fields = [customer_id, guest_ids]`; phone-safe fields `customer_id.phone`, `guest_ids.phone`), `.nothread` (no thread, no responsible), `.nothread.noname` (`_rec_name = customer_id`), `.responsible` (+`user_ids`), `.selection`, `.timezone` (`tz`). Access CSV 11 rows. Dependencies `contacts, mail, portal, phone_validation, whatsapp`. Port 1:1 with `unimsg.test.*` names.
+
+## 50.12 Odoo 20.0 parity map (enterprise 20.0 `whatsapp*` → `unimsg*`)
+
+Reference read: enterprise `20.0` @ `7d5b993` (all 17 `whatsapp*` modules) against community `20.0`. Every enterprise module has a unimsg counterpart:
+
+| Enterprise 20.0 module | unimsg module | Status |
+|---|---|---|
+| `whatsapp` | `unimsg` | 18→20 deltas ported (see below) |
+| `whatsapp_identifiers` | `unimsg` (`unimsg.contact.identity`, §50.1) | folded into the base, as before |
+| `whatsapp_account` | `unimsg_account` | updated (default recipient) |
+| `whatsapp_account_followup` | `unimsg_account_followup` | **new** |
+| `whatsapp_calendar` | `unimsg_calendar` | **new** |
+| `whatsapp_crm` | `unimsg_crm` | **new** |
+| `whatsapp_delivery` | `unimsg_delivery` | updated (default recipient) |
+| `whatsapp_event` | `unimsg_event` | updated (default recipient constraint, `@api.private fetch`) |
+| `whatsapp_hr_referral` | `unimsg_hr_referral` | updated (`_phone_get_number_fields`) |
+| `whatsapp_payment` | `unimsg_payment` | updated (log on the source record) |
+| `whatsapp_planning` | `unimsg_planning` | **new** |
+| `whatsapp_pos` | `unimsg_pos` | updated (`template` argument, single header attachment) |
+| `whatsapp_pos_self_order` | `unimsg_pos_self_order` | **new** |
+| `whatsapp_sale` | `unimsg_sale` | updated (default recipient) |
+| `whatsapp_sign` | `unimsg_sign` | **new** (own download route so both can be installed) |
+| `whatsapp_stock` | `unimsg_stock` | **new** (selection value `unimsg` next to enterprise `whatsapp`) |
+| `whatsapp_website_sale` | `unimsg_website_sale` | updated (abandoned-cart recovery) |
+
+### Base changes taken from enterprise 18.0 → 20.0
+- `unimsg.template.use_default_recipient` (default on; recipient from core `_phone_get_recipients_info()`); `phone_field` defaults to `phone` only, no longer required. Migration `20.0.1.3.0` keeps explicit phone fields on existing templates.
+- `user_mobile` variable type → `user_phone`; `header_attachment_ids` (m2m) → `header_attachment_id` (m2o, template-owned, copied when owned elsewhere); both migrated.
+- Named template variables (`variable_type`), `warning_message`, `get_template_demo_values()`, relative button URLs, `Domain`-returning lookups, channel display name, `phone_mobile_search`, account debug logging (`ir.logging`), Odoo-20 server-action form anchor, ImStatus registry, revive action and closed-window banner, public/portal asset bundles.
+
+### Deliberately not ported
+- Interactive templates / interactive composer (no unimsg model; the Graph facade has none).
+- Meta Embedded Signup / OAuth onboarding, proxy webhook signature, register-phone wizard (unimsg accounts use a per-account callback URL).
+- Meta-side blocklist sync (`whatsapp.blocklist`, block/unblock endpoint): opt-out stays on `phone.blacklist` + identity flags.
+- `whatsapp.base.template` abstract split (only needed by interactive templates).
+- Composer placeholder widgets (`get_template_demo_values` exists server-side; the composer keeps its server-seeded free texts).
+- Named variables are implemented but **not verified against the live unimsg Graph facade** (`parameter_format` is only sent for named templates).
