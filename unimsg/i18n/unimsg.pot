@@ -3651,3 +3651,10 @@ msgid ""
 "You are about to leave this conversation and will no longer have access to "
 "it unless you are invited again. Are you sure you want to continue?"
 msgstr ""
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.template_message_preview
+msgid ""
+"<i class=\"oi fs-5\" data-icon=\"format_list_bulleted\" role=\"img\" aria-"
+"hidden=\"true\"/> See all options"
+msgstr ""

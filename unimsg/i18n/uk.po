@@ -3637,3 +3637,10 @@ msgstr ""
 #: code:addons/unimsg/static/src/components/unimsg_variables_text_field/unimsg_variables_text_field.xml:0
 msgid "variable"
 msgstr ""
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.template_message_preview
+msgid ""
+"<i class=\"oi fs-5\" data-icon=\"format_list_bulleted\" role=\"img\" aria-"
+"hidden=\"true\"/> See all options"
+msgstr ""

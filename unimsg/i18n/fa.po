@@ -3744,3 +3744,12 @@ msgid ""
 msgstr ""
 "در حال ترک این گفت‌وگو هستید و تا دوباره دعوت نشوید به آن دسترسی نخواهید "
 "داشت. آیا مطمئنید که می‌خواهید ادامه دهید؟"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.template_message_preview
+msgid ""
+"<i class=\"oi fs-5\" data-icon=\"format_list_bulleted\" role=\"img\" aria-"
+"hidden=\"true\"/> See all options"
+msgstr ""
+"<i class=\"oi fs-5\" data-icon=\"format_list_bulleted\" role=\"img\" aria-"
+"hidden=\"true\"/> مشاهدهٔ همهٔ گزینه‌ها"
