@@ -43,9 +43,9 @@ class UnimsgMaCampaignCase(UnimsgMaCommon):
         return cls.env["marketing.activity"].create(vals)
 
     def _run_campaign(self):
-        self.campaign.action_synchronize_participants()
+        self.campaign._synchronize_participants()
         with self.mockUnimsgGateway():
-            self.campaign.action_execute_activities()
+            self.campaign._execute_activities()
         return self.env["marketing.trace"].search(
             [("activity_id", "=", self.activity.id)]
         )
@@ -239,7 +239,7 @@ class TestUnimsgMarketing(UnimsgMaCampaignCase):
 
     def test_campaign_run_only_queues_messages(self):
         """The scheduler never waits for unimsg: the messages stay queued."""
-        self.campaign.action_synchronize_participants()
+        self.campaign._synchronize_participants()
         traces = self.env["marketing.trace"].search(
             [("activity_id", "=", self.activity.id)]
         )
@@ -248,7 +248,7 @@ class TestUnimsgMarketing(UnimsgMaCampaignCase):
             raise AssertionError("unimsg was called by the campaign run")
 
         with patch.object(UnimsgApi, "send_message", _forbidden):
-            self.campaign.action_execute_activities()
+            self.campaign._execute_activities()
         self.assertEqual(traces.state, "processed")
         self.assertEqual(traces.unimsg_message_id.state, "outgoing")
 
@@ -260,11 +260,11 @@ class TestUnimsgMarketing(UnimsgMaCampaignCase):
             real(composer, force_create=force_create)  # creates the messages ...
             raise RuntimeError("boom")  # ... then fails
 
-        self.campaign.action_synchronize_participants()
+        self.campaign._synchronize_participants()
         with patch.object(
             type(self.env["unimsg.composer"]), "_create_unimsg_messages", _boom
         ):
-            self.campaign.action_execute_activities()
+            self.campaign._execute_activities()
         traces = self.env["marketing.trace"].search(
             [("activity_id", "=", self.activity.id)]
         )
@@ -309,9 +309,9 @@ class TestUnimsgMarketing(UnimsgMaCampaignCase):
             parent_id=self.activity.id,
             name="Reply",
         )
-        self.campaign.action_synchronize_participants()
+        self.campaign._synchronize_participants()
         with self.mockUnimsgGateway(responses=[UnimsgError("(#130429) rate", 130429)]):
-            self.campaign.action_execute_activities()
+            self.campaign._execute_activities()
         trace = self.env["marketing.trace"].search(
             [("activity_id", "=", self.activity.id)]
         )

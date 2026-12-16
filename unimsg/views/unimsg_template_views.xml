@@ -66,7 +66,7 @@
                             <field name="model" invisible="1"/>
                             <field name="model_id"/>
                             <field name="phone_field"
-                                widget="DynamicModelFieldSelectorChar"
+                                widget="field_selector"
                                 options="{'model': 'model'}"/>
                             <field name="template_type" readonly="status != 'draft'"/>
                             <field name="allowed_user_ids"
@@ -138,7 +138,7 @@
                                     <field name="demo_value" required="1"/>
                                     <field name="field_type"/>
                                     <field name="field_name"
-                                        widget="DynamicModelFieldSelectorChar"
+                                        widget="field_selector"
                                         required="field_type == 'field'" readonly="field_type != 'field'" invisible="field_type != 'field'"
                                         options="{'model': 'model'}"/>
                                     <field name="model" column_invisible="True"/>
