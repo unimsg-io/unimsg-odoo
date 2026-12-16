@@ -1,6 +1,12 @@
-import { click, contains, start, startServer } from "@mail/../tests/mail_test_helpers";
+import {
+    MENU_ACTIVE_IDS,
+    click,
+    contains,
+    openMessagingMenu,
+    start,
+    startServer,
+} from "@mail/../tests/mail_test_helpers";
 import { describe, test } from "@odoo/hoot";
-import { Command, serverState } from "@web/../tests/web_test_helpers";
 import { defineUnimsgModels } from "@unimsg/../tests/unimsg_test_helpers";
 
 describe.current.tags("desktop");
@@ -13,7 +19,7 @@ test("WhatsApp Channel notification items should have thread icon", async () => 
         channel_type: "unimsg",
     });
     await start();
-    await click(".o_menu_systray i[aria-label='Messages']");
+    await openMessagingMenu(MENU_ACTIVE_IDS.UNIMSG);
     await contains(".o-mail-NotificationItem .o-mail-ThreadIcon");
 });
 
@@ -22,15 +28,16 @@ test("Notification items should have unread counter for unread messages", async 
     const channelId = pyEnv["discuss.channel"].create({
         name: "WhatsApp 1",
         channel_type: "unimsg",
-        channel_member_ids: [Command.create({ partner_id: serverState.partnerId })],
     });
     pyEnv["mail.message"].create({
-        body: "Unimsg Message",
+        body: "WhatsApp Message",
         model: "discuss.channel",
         res_id: channelId,
         message_type: "unimsg_message",
     });
     await start();
     await click(".o_menu_systray i[aria-label='Messages']");
-    await contains(".o-mail-MessagingMenu-counter", { text: "1" });
+    await contains(
+        ".o-mail-MessagingMenu-tab[aria-label='Unimsg'] .o-mail-MessagingMenu-tabCounter:text('1')",
+    );
 });

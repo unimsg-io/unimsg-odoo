@@ -1,13 +1,14 @@
 import {
+    MENU_ACTIVE_IDS,
     click,
     contains,
     insertText,
     openDiscuss,
     start,
     startServer,
+    triggerHotkey,
 } from "@mail/../tests/mail_test_helpers";
 import { describe, test } from "@odoo/hoot";
-import { mockDate } from "@odoo/hoot-mock";
 import { deserializeDateTime } from "@web/core/l10n/dates";
 import { getOrigin } from "@web/core/utils/urls";
 import { Command, serverState } from "@web/../tests/web_test_helpers";
@@ -16,7 +17,7 @@ import { defineUnimsgModels } from "@unimsg/../tests/unimsg_test_helpers";
 describe.current.tags("desktop");
 defineUnimsgModels();
 
-test("Join whatsapp channels from add channel button", async () => {
+test("Can join whatsapp channels from the command palette", async () => {
     const pyEnv = await startServer();
     pyEnv["discuss.channel"].create([
         {
@@ -37,35 +38,37 @@ test("Join whatsapp channels from add channel button", async () => {
     ]);
     await start();
     await openDiscuss();
-    await click(".o-mail-DiscussSidebarCategory-unimsg .o-mail-DiscussSidebarCategory-add");
-    await insertText(".o-discuss-ChannelSelector input", "WhatsApp 2");
-    await click(".o-mail-ChannelSelector-suggestion", { text: "WhatsApp 2" });
-    await contains(".o-mail-DiscussSidebarChannel", { text: "WhatsApp 2" });
+    await triggerHotkey("control+k");
+    await contains(".o_command_name", { count: 4 });
+    await contains(".o_command_name:eq(0):text('WhatsApp 2')");
+    await contains(".o_command_name:eq(1):text('WhatsApp 1')");
+    await contains(".o_command_name:eq(2):text('Mitchell Admin')");
+    await contains(".o_command_name:eq(3):text('View hidden conversations')");
+    await insertText(
+        ".o_command_palette_search input[placeholder='Search conversations']",
+        "WhatsApp 2",
+    );
+    await contains(".o_command_name", { count: 3 });
+    await contains(".o_command_name:eq(0):text('WhatsApp 2')");
+    await contains(".o_command_name:eq(1):text('Create Channel')");
+    await contains(".o_command_name:eq(2):text('View hidden conversations')");
+    await click(".o_command_name", { text: "WhatsApp 2" });
+    await contains(".o-mail-MessagingMenuItem:has(:text('WhatsApp 2'))");
 });
 
-test("Clicking on cross icon in whatsapp sidebar category item unpins the channel", async () => {
+test("can unpin whatsapp channel", async () => {
     const pyEnv = await startServer();
     pyEnv["discuss.channel"].create({
         name: "WhatsApp 1",
         channel_type: "unimsg",
     });
     await start();
-    await openDiscuss();
-    await click("[title='Unpin Conversation']", {
-        parent: [
-            ".o-mail-DiscussSidebarChannel",
-            {
-                contains: [["span", { text: "WhatsApp 1" }], [".o-mail-ThreadIcon img.o-unimsg-platformIcon[title='WhatsApp']"]],
-            },
-        ],
-    });
-    await contains(".o-mail-DiscussSidebarChannel", {
-        count: 0,
-        contains: ["span", { text: "WhatsApp 1" }],
-    });
-    await contains(".o_notification", {
-        text: "You unpinned your conversation with WhatsApp 1",
-    });
+    await openDiscuss(MENU_ACTIVE_IDS.UNIMSG);
+    await click(
+        ".o-mail-NotificationItem:has(:text('WhatsApp 1')):has(.o-mail-ThreadIcon.o-unimsg-platformIcon[title='WhatsApp']) [title='Chat Actions']",
+    );
+    await click(".o-dropdown-item:text('Hide Until New Message')");
+    await contains(".o-mail-NotificationItem");
 });
 
 test("Message unread counter in whatsapp channels", async () => {
@@ -73,7 +76,6 @@ test("Message unread counter in whatsapp channels", async () => {
     const channelId = pyEnv["discuss.channel"].create({
         name: "WhatsApp 1",
         channel_type: "unimsg",
-        channel_member_ids: [Command.create({ partner_id: serverState.partnerId })],
     });
     pyEnv["mail.message"].create({
         author_id: serverState.partnerId,
@@ -82,66 +84,16 @@ test("Message unread counter in whatsapp channels", async () => {
         res_id: channelId,
     });
     await start();
-    await openDiscuss(channelId);
-    await contains(".o-mail-DiscussSidebarChannel", {
-        contains: [
-            ["span", { text: "WhatsApp 1" }],
-            [".badge", { text: "1" }],
-        ],
-    });
-});
-
-test("whatsapp are sorted by last activity time in the sidebar: most recent at the top", async () => {
-    mockDate("2024-05-02 12:00:00");
-    const pyEnv = await startServer();
-    const [partnerId1, partnerId2] = pyEnv["res.partner"].create([
-        { name: "George" },
-        { name: "Claude" },
-    ]);
-    pyEnv["discuss.channel"].create([
-        {
-            name: "WhatsApp 1",
-            channel_member_ids: [
-                Command.create({
-                    last_interest_dt: "2021-01-01 10:00:00",
-                    partner_id: serverState.partnerId,
-                }),
-                Command.create({ partner_id: partnerId1 }),
-            ],
-            channel_type: "unimsg",
-        },
-        {
-            name: "WhatsApp 2",
-            channel_member_ids: [
-                Command.create({
-                    last_interest_dt: "2021-02-01 10:00:00",
-                    partner_id: serverState.partnerId,
-                }),
-                Command.create({ partner_id: partnerId2 }),
-            ],
-            channel_type: "unimsg",
-        },
-    ]);
-    await start();
-    await openDiscuss();
-    await contains(".o-mail-DiscussSidebarChannel", { count: 2 });
-    await contains(":nth-child(1 of .o-mail-DiscussSidebarChannel-container)", {
-        text: "WhatsApp 2",
-    });
-    await click(".o-mail-DiscussSidebarChannel", { text: "WhatsApp 1" });
-    await insertText(".o-mail-Composer-input", "Blabla");
-    await click(".o-mail-Composer-send:enabled");
-    await contains(":nth-child(1 of .o-mail-DiscussSidebarChannel-container)", {
-        text: "WhatsApp 1",
-    });
-    await contains(":nth-child(2 of .o-mail-DiscussSidebarChannel-container)", {
-        text: "WhatsApp 2",
-    });
+    await openDiscuss(MENU_ACTIVE_IDS.UNIMSG);
+    await contains(".o-mail-MessagingMenu-tab:has(:text(Unimsg)) .badge:text(1)");
+    await click("[title='Chat Actions']");
+    await click("button:text('Mark Read')");
+    await contains(".o-mail-MessagingMenu-tab:has(:text(Unimsg)):not(:has(.badge:text(1)))");
 });
 
 test("Whatsapp - Sidebar channel icons should have the whatsapp partner's avatar", async () => {
     const pyEnv = await startServer();
-    const [memberPartnerId, unimsgPartnerId] = pyEnv["res.partner"].create([
+    const [memberPartnerId, whatsappPartnerId] = pyEnv["res.partner"].create([
         { name: "Operator" },
         { name: "Demo" },
     ]);
@@ -149,17 +101,56 @@ test("Whatsapp - Sidebar channel icons should have the whatsapp partner's avatar
         channel_member_ids: [
             Command.create({ partner_id: serverState.partnerId }),
             Command.create({ partner_id: memberPartnerId }),
-            Command.create({ partner_id: unimsgPartnerId }),
+            Command.create({ partner_id: whatsappPartnerId }),
         ],
         channel_type: "unimsg",
-        unimsg_partner_id: unimsgPartnerId,
+        unimsg_partner_id: whatsappPartnerId,
     });
-    const [partner] = pyEnv["res.partner"].search_read([["id", "=", unimsgPartnerId]]);
+    const [partner] = pyEnv["res.partner"].search_read([["id", "=", whatsappPartnerId]]);
     await start();
-    await openDiscuss();
+    await openDiscuss(MENU_ACTIVE_IDS.UNIMSG);
     await contains(
-        `.o-mail-DiscussSidebar-item img[data-src='${getOrigin()}/web/image/res.partner/${unimsgPartnerId}/avatar_128?unique=${
+        `.o-mail-MessagingMenuItem img[data-src='${getOrigin()}/web/image/res.partner/${whatsappPartnerId}/avatar_128?unique=${
             deserializeDateTime(partner.write_date).ts
-        }']`
+        }']`,
     );
+});
+
+test("cannot leave whatsapp channel if current user is last agent", async () => {
+    const pyEnv = await startServer();
+    const whatsappPartnerId = pyEnv["res.partner"].create({ name: "WhatsApp Customer" });
+    const agentPartnerId = pyEnv["res.partner"].create({ name: "Batman" });
+    pyEnv["discuss.channel"].create([
+        {
+            name: "WhatsApp 1",
+            channel_type: "unimsg",
+            channel_member_ids: [
+                Command.create({ partner_id: serverState.partnerId }),
+                Command.create({ partner_id: whatsappPartnerId }),
+            ],
+            unimsg_partner_id: whatsappPartnerId,
+        },
+        {
+            name: "WhatsApp 2",
+            channel_type: "unimsg",
+            channel_member_ids: [
+                Command.create({ partner_id: serverState.partnerId }),
+                Command.create({ partner_id: agentPartnerId }),
+                Command.create({ partner_id: whatsappPartnerId }),
+            ],
+            unimsg_partner_id: whatsappPartnerId,
+        },
+    ]);
+    await start();
+    await openDiscuss(MENU_ACTIVE_IDS.UNIMSG);
+    await click(".o-mail-NotificationItem:has(:text('WhatsApp 1')) [title='Chat Actions']");
+    await contains(".dropdown-item:text(Invite People)");
+    await contains(".dropdown-item:text('Leave Conversation')", { count: 0 });
+    await click(".o-mail-NotificationItem:has(:text('WhatsApp 2')) [title='Chat Actions']");
+    await click(".o-dropdown-item:contains('Leave Conversation')");
+    await contains(
+        ".modal-body:text('You are about to leave this conversation and will no longer have access to it unless you are invited again. Are you sure you want to continue?')",
+    );
+    await click(".o_dialog button:text('Leave Conversation')");
+    await contains(".o-mail-NotificationItem:has(:text('WhatsApp 2'))", { count: 0 });
 });

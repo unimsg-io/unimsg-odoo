@@ -1,5 +1,6 @@
 import { Composer } from "@mail/core/common/composer";
 import {
+    click,
     contains,
     dragenterFiles,
     dropFiles,
@@ -10,7 +11,7 @@ import {
     start,
     startServer,
 } from "@mail/../tests/mail_test_helpers";
-import { mailDataHelpers } from "@mail/../tests/mock_server/mail_mock_server";
+import { Store } from "@mail/../tests/mock_server/store";
 
 import { beforeEach, describe, test } from "@odoo/hoot";
 import { serializeDateTime } from "@web/core/l10n/dates";
@@ -43,22 +44,21 @@ test("Allow only single attachment in every message", async () => {
         new File(["hello, world"], "text.txt", { type: "text/plain" }),
         new File(["hello, world"], "text2.txt", { type: "text/plain" }),
     ];
-
     await contains(".o-mail-Composer");
-    await contains("button[title='Attach files']");
-    await inputFiles(".o-mail-Composer-coreMain .o_input_file", [file1]);
-    await contains(".o-mail-AttachmentCard");
-    await contains(".o-mail-AttachmentCard:not(.o-isUploading):contains(text.txt) .fa-check");
-    await contains("button[title='Attach files']:disabled");
-
+    await click(".o-mail-Composer button[title='More Actions']"); // open
+    await contains(".dropdown-item:contains('Attach Files')");
+    await click(".o-mail-Composer button[title='More Actions']"); // close
+    await inputFiles(".o-mail-Composer .o_input_file", [file1]);
+    await contains(".o-mail-AttachmentContainer");
+    await contains(".o-mail-AttachmentContainer:not(.o-isUploading):contains(text.txt)");
+    await contains(".o-mail-Composer button[title='More Actions']", { count: 0 });
     await pasteFiles(".o-mail-Composer-input", [file2]);
-    await contains(".o-mail-AttachmentCard");
-    await contains(".o-mail-AttachmentCard:not(.o-isUploading):contains(text.txt) .fa-check");
-
+    await contains(".o-mail-AttachmentContainer");
+    await contains(".o-mail-AttachmentContainer:not(.o-isUploading):contains(text.txt)");
     await dragenterFiles(".o-mail-Composer-input", [file2]);
     await dropFiles(".o-Dropzone", [file2]);
-    await contains(".o-mail-AttachmentCard");
-    await contains(".o-mail-AttachmentCard:not(.o-isUploading):contains(text.txt) .fa-check");
+    await contains(".o-mail-AttachmentContainer");
+    await contains(".o-mail-AttachmentContainer:not(.o-isUploading):contains(text.txt)");
 });
 
 test("Can not add attachment after copy pasting an attachment", async () => {
@@ -74,18 +74,17 @@ test("Can not add attachment after copy pasting an attachment", async () => {
         new File(["hello, world"], "text2.txt", { type: "text/plain" }),
     ];
     await pasteFiles(".o-mail-Composer-input", [file1]);
-    await contains("button[title='Attach files']:disabled");
-    await contains(".o-mail-AttachmentCard");
-    await contains(".o-mail-AttachmentCard:not(.o-isUploading):contains(text.txt) .fa-check");
-
+    await click(".o-mail-Composer button[title='More Actions']");
+    await contains(".dropdown-item:contains('Attach Files')", { count: 0 });
+    await contains(".o-mail-AttachmentContainer");
+    await contains(".o-mail-AttachmentContainer:not(.o-isUploading):contains(text.txt)");
     await pasteFiles(".o-mail-Composer-input", [file2]);
-    await contains(".o-mail-AttachmentCard");
-    await contains(".o-mail-AttachmentCard:not(.o-isUploading):contains(text.txt) .fa-check");
-
+    await contains(".o-mail-AttachmentContainer");
+    await contains(".o-mail-AttachmentContainer:not(.o-isUploading):contains(text.txt)");
     await dragenterFiles(".o-mail-Composer-input", [file2]);
     await dropFiles(".o-Dropzone", [file2]);
-    await contains(".o-mail-AttachmentCard");
-    await contains(".o-mail-AttachmentCard:not(.o-isUploading):contains(text.txt) .fa-check");
+    await contains(".o-mail-AttachmentContainer");
+    await contains(".o-mail-AttachmentContainer:not(.o-isUploading):contains(text.txt)");
 });
 
 test("Can not add attachment after drag dropping an attachment", async () => {
@@ -102,13 +101,13 @@ test("Can not add attachment after drag dropping an attachment", async () => {
     ];
     await dragenterFiles(".o-mail-Composer-input", [file1]);
     await dropFiles(".o-Dropzone", [file1]);
-    await contains("button[title='Attach files']:disabled");
-    await contains(".o-mail-AttachmentCard");
-    await contains(".o-mail-AttachmentCard:not(.o-isUploading):contains(text.txt) .fa-check");
-
+    await click(".o-mail-Composer button[title='More Actions']");
+    await contains(".dropdown-item:contains('Attach Files')", { count: 0 });
+    await contains(".o-mail-AttachmentContainer");
+    await contains(".o-mail-AttachmentContainer:not(.o-isUploading):contains(text.txt)");
     await pasteFiles(".o-mail-Composer-input", [file2]);
-    await contains(".o-mail-AttachmentCard");
-    await contains(".o-mail-AttachmentCard:not(.o-isUploading):contains(text.txt) .fa-check");
+    await contains(".o-mail-AttachmentContainer");
+    await contains(".o-mail-AttachmentContainer:not(.o-isUploading):contains(text.txt)");
 });
 
 test("Can not add multiple attachments simultaneously via drag and drop", async () => {
@@ -129,8 +128,8 @@ test("Can not add multiple attachments simultaneously via drag and drop", async 
     await contains(".o_notification", { text: "Only one attachment is allowed for each message" });
     await dragenterFiles(".o-mail-Composer-input", [file3]);
     await dropFiles(".o-Dropzone", [file3]);
-    await contains(".o-mail-AttachmentCard", { count: 1 });
-    await contains(".o-mail-AttachmentCard:not(.o-isUploading):contains(single.txt) .fa-check");
+    await contains(".o-mail-AttachmentContainer", { count: 1 });
+    await contains(".o-mail-AttachmentContainer:not(.o-isUploading):contains(single.txt)");
 });
 
 test("Can not add multiple attachments simultaneously via paste", async () => {
@@ -149,8 +148,8 @@ test("Can not add multiple attachments simultaneously via paste", async () => {
     await pasteFiles(".o-mail-Composer-input", [file1, file2]);
     await contains(".o_notification", { text: "Only one attachment is allowed for each message" });
     await pasteFiles(".o-mail-Composer-input", [file3]);
-    await contains(".o-mail-AttachmentCard", { count: 1 });
-    await contains(".o-mail-AttachmentCard:not(.o-isUploading):contains(single.txt) .fa-check");
+    await contains(".o-mail-AttachmentContainer", { count: 1 });
+    await contains(".o-mail-AttachmentContainer:not(.o-isUploading):contains(single.txt)");
 });
 
 test("Disabled composer should be enabled after message from whatsapp user", async () => {
@@ -163,23 +162,26 @@ test("Disabled composer should be enabled after message from whatsapp user", asy
     await start();
     await openDiscuss(channelId);
     await contains(".o-mail-Composer-input[readonly]");
-    await contains(".o-mail-Composer-send", { count: 0 });
-    await contains(".o-mail-Composer-actions", { count: 0 });
-    await contains("button[title='Attach files']", { count: 0 });
-
+    await click(".o-mail-Composer button[title='More Actions']:disabled"); // open
+    await contains(".dropdown-item:contains('Attach Files'):disabled");
+    await contains(".dropdown-item:contains('Voice Message'):disabled");
+    await click(".o-mail-Composer button[title='More Actions']"); // close
     // stimulate the notification sent after receiving a message from whatsapp user
     const [channel] = pyEnv["discuss.channel"].search_read([["id", "=", channelId]]);
     pyEnv["bus.bus"]._sendone(
         channel,
         "mail.record/insert",
-        new mailDataHelpers.Store(pyEnv["discuss.channel"].browse(channelId), {
-            unimsg_channel_valid_until: DateTime.utc().plus({ days: 1 }).toSQL(),
-        }).get_result()
+        new Store()
+            .add(pyEnv["discuss.channel"].browse(channelId), (res) =>
+                res.attr("unimsg_channel_valid_until", DateTime.utc().plus({ days: 1 }).toSQL()),
+            )
+            .as_dict(),
     );
-    await contains(".o-mail-Composer-actions");
-    await contains("button[title='Attach files']");
+    await click(".o-mail-Composer button[title='More Actions']:enabled"); // open
+    await contains(".dropdown-item:contains('Attach Files'):enabled");
+    await contains(".dropdown-item:contains('Voice Message'):enabled");
     await insertText(".o-mail-Composer-input:not([readonly])", "Hello");
-    await contains(".o-mail-Composer-send:enabled");
+    await contains(".o-mail-Composer button[title='Send']:enabled");
 });
 
 test("Allow channel commands for whatsapp channels", async () => {
@@ -191,5 +193,5 @@ test("Allow channel commands for whatsapp channels", async () => {
     await start();
     await openDiscuss(channelId);
     await insertText(".o-mail-Composer-input", "/");
-    await contains(".o-mail-NavigableList-item", { text: "leaveLeave this channel" });
+    await contains(".o-mail-NavigableList-item:text('help Show a help message')");
 });

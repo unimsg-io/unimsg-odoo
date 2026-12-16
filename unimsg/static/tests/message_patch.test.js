@@ -1,3 +1,4 @@
+import { waitUntilSubscribe } from "@bus/../tests/bus_test_helpers";
 import {
     click,
     contains,
@@ -6,7 +7,7 @@ import {
     start,
     startServer,
 } from "@mail/../tests/mail_test_helpers";
-import { mailDataHelpers } from "@mail/../tests/mock_server/mail_mock_server";
+import { Store } from "@mail/../tests/mock_server/store";
 
 import { describe, test } from "@odoo/hoot";
 import { serializeDateTime } from "@web/core/l10n/dates";
@@ -25,7 +26,7 @@ test("WhatsApp channels should not have Edit, Delete and Add Reactions button", 
         channel_type: "unimsg",
     });
     pyEnv["mail.message"].create({
-        body: "Unimsg Message",
+        body: "WhatsApp Message",
         model: "discuss.channel",
         res_id: channelId,
         message_type: "unimsg_message",
@@ -40,7 +41,7 @@ test("WhatsApp channels should not have Edit, Delete and Add Reactions button", 
     });
 });
 
-test("WhatsApp error message should be showed with a message header and a platform failure icon", async () => {
+test("WhatsApp error message should be showed with a message header and a whatsapp failure icon", async () => {
     const pyEnv = await startServer();
     const channelId = pyEnv["discuss.channel"].create({
         name: "WhatsApp 1",
@@ -48,13 +49,13 @@ test("WhatsApp error message should be showed with a message header and a platfo
     });
     const messageIds = pyEnv["mail.message"].create([
         {
-            body: "Unimsg Message",
+            body: "WhatsApp Message",
             model: "discuss.channel",
             res_id: channelId,
             message_type: "unimsg_message",
         },
         {
-            body: "Unimsg Message with error",
+            body: "WhatsApp Message with error",
             model: "discuss.channel",
             res_id: channelId,
             message_type: "unimsg_message",
@@ -112,29 +113,27 @@ test("Allow SeenIndicators in WhatsApp Channels", async () => {
         message_type: "unimsg_message",
     });
     const memberIds = pyEnv["discuss.channel.member"].search([["channel_id", "=", channelId]]);
-    pyEnv["discuss.channel.member"].write(memberIds, {
-        fetched_message_id: messageId,
-        seen_message_id: false,
-    });
-    await start();
+    pyEnv["discuss.channel.member"].write(memberIds, { seen_message_id: false });
+    await Promise.all([waitUntilSubscribe(`discuss.channel_${channelId}`), start()]);
     await openDiscuss(channelId);
-    await contains(".o-mail-MessageSeenIndicator[title='Sent']");
-    await contains(".o-mail-MessageSeenIndicator .fa-check", { count: 1 });
-
+    await contains(".o-mail-Message");
+    await contains(".o-mail-MessageSeenIndicator [data-icon='check']", { count: 0 });
     const [channel] = pyEnv["discuss.channel"].search_read([["id", "=", channelId]]);
     // Simulate received channel seen notification
     pyEnv["bus.bus"]._sendone(
         channel,
         "mail.record/insert",
-        new mailDataHelpers.Store(pyEnv["discuss.channel.member"].browse(memberIds[1]), {
-            seen_message_id: messageId,
-        }).get_result()
+        new Store()
+            .add(pyEnv["discuss.channel.member"].browse(memberIds[1]), (res) =>
+                res.attr("seen_message_id", messageId),
+            )
+            .as_dict(),
     );
-    await contains(".o-mail-MessageSeenIndicator .fa-check", { count: 2 });
-    await contains(".o-mail-MessageSeenIndicator[title='Seen by WhatsApp User']");
+    await contains(".o-mail-Thread .o-mail-MessageSeenIndicator [data-icon='check']", { count: 2 });
+    await contains(".o-mail-Thread .o-mail-MessageSeenIndicator[title='Seen by WhatsApp User']");
 });
 
-test("No SeenIndicators if message has unimsg error", async () => {
+test("No SeenIndicators if message has whatsapp error", async () => {
     const pyEnv = await startServer();
     const partnerId2 = pyEnv["res.partner"].create({ name: "WhatsApp User" });
     const channelId = pyEnv["discuss.channel"].create({
@@ -159,10 +158,7 @@ test("No SeenIndicators if message has unimsg error", async () => {
         state: "error",
     });
     const memberIds = pyEnv["discuss.channel.member"].search([["channel_id", "=", channelId]]);
-    pyEnv["discuss.channel.member"].write(memberIds, {
-        fetched_message_id: messageId,
-        seen_message_id: false,
-    });
+    pyEnv["discuss.channel.member"].write(memberIds, { seen_message_id: messageId });
     await start();
     await openDiscuss(channelId);
     await contains(".o-mail-Message .o-unimsg-status.text-danger");
@@ -176,7 +172,7 @@ test("whatsapp template messages should have whatsapp icon in message header", a
         channel_type: "unimsg",
     });
     pyEnv["mail.message"].create({
-        body: "Unimsg Message",
+        body: "WhatsApp Message",
         model: "discuss.channel",
         res_id: channelId,
         message_type: "unimsg_message",
