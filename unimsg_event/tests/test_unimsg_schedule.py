@@ -141,6 +141,29 @@ class TestUnimsgSchedule(EventCase, UnimsgCommon):
             4,
         )
 
+    def test_scheduler_template_needs_recipient(self):
+        """A template with neither default recipient nor phone field is refused."""
+        bad = self._event_template("Bad", "bad_rcpt", "um_bad_rcpt")
+        bad.write({"phone_field": False, "use_default_recipient": False})
+        with self.assertRaisesRegex(exceptions.ValidationError, "default recipients"):
+            self.env["event.mail"].create(
+                {
+                    "event_id": self.test_event.id,
+                    "interval_unit": "now",
+                    "interval_type": "after_sub",
+                    "template_ref": f"unimsg.template,{bad.id}",
+                }
+            )
+        bad.write({"use_default_recipient": True})
+        self.env["event.mail"].create(
+            {
+                "event_id": self.test_event.id,
+                "interval_unit": "now",
+                "interval_type": "after_sub",
+                "template_ref": f"unimsg.template,{bad.id}",
+            }
+        )
+
     def test_portal_url(self):
         """Event page when the website_event field exists, else core fallback."""
         reg = self.test_attendees[0]

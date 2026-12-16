@@ -20,10 +20,16 @@ class EventMail(models.Model):
         for record in self:
             if (
                 record.notification_type == "unimsg"
-                and not record.template_ref.phone_field
+                and not (
+                    record.template_ref.phone_field
+                    or record.template_ref.use_default_recipient
+                )
             ):
                 raise ValidationError(
-                    _("Unimsg templates in events must have a phone field set.")
+                    _(
+                        "Unimsg templates in events require either using default "
+                        "recipients or setting a phone field."
+                    )
                 )
 
     def _compute_notification_type(self):
