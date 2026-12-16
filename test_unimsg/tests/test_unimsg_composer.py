@@ -82,7 +82,7 @@ class UnimsgComposerCase(UnimsgFullCase):
                             {
                                 "name": "{{2}}",
                                 "line_type": "body",
-                                "field_type": "user_mobile",
+                                "field_type": "user_phone",
                                 "demo_value": "+91 12345 12345",
                             },
                         ),
@@ -294,7 +294,7 @@ class UnimsgComposerRendering(UnimsgComposerCase):
         doc_clone = self.document_attachment.copy({"name": "pdf_clone.pdf"})
         self.template_dynamic.write(
             {
-                "header_attachment_ids": [(6, 0, self.document_attachment.ids)],
+                "header_attachment_id": self.document_attachment.id,
                 "header_type": "document",
             }
         )
@@ -421,14 +421,14 @@ class UnimsgComposerRendering(UnimsgComposerCase):
                 "text",
                 {
                     "header_text": "Header {{1}}",
-                    "variable_ids": header_var("user_mobile"),
+                    "variable_ids": header_var("user_phone"),
                 },
                 {},
                 {"body": f"<p><b>Header {self.env.user.phone}</b></p>{hello}"},
             ),
             (
                 "image",
-                {"header_attachment_ids": [(6, 0, self.image_attachment.ids)]},
+                {"header_attachment_id": self.image_attachment.id},
                 {
                     "name": self.image_attachment.name,
                     "raw": self.image_attachment.raw.content,
@@ -438,7 +438,7 @@ class UnimsgComposerRendering(UnimsgComposerCase):
             ),
             (
                 "video",
-                {"header_attachment_ids": [(6, 0, self.video_attachment.ids)]},
+                {"header_attachment_id": self.video_attachment.id},
                 {
                     "name": self.video_attachment.name,
                     "raw": self.video_attachment.raw.content,
@@ -448,7 +448,7 @@ class UnimsgComposerRendering(UnimsgComposerCase):
             ),
             (
                 "document",
-                {"header_attachment_ids": [(6, 0, self.document_attachment.ids)]},
+                {"header_attachment_id": self.document_attachment.id},
                 {
                     "name": self.document_attachment.name,
                     "raw": self.document_attachment.raw.content,
@@ -465,7 +465,7 @@ class UnimsgComposerRendering(UnimsgComposerCase):
             (
                 "document",
                 {
-                    "header_attachment_ids": [(6, 0, self.document_attachment.ids)],
+                    "header_attachment_id": self.document_attachment.id,
                     "report_id": self.test_report.id,
                 },
                 {"name": report_name, "raw": report_raw, **att_common},
@@ -521,7 +521,7 @@ class UnimsgComposerRendering(UnimsgComposerCase):
             with self.subTest(header_type=header_type, vals=list(template_vals)):
                 self.template_dynamic.write(
                     {
-                        "header_attachment_ids": [(5, 0, 0)],
+                        "header_attachment_id": False,
                         "header_type": header_type,
                         "report_id": False,
                         **template_vals,
@@ -546,7 +546,7 @@ class UnimsgComposerSending(UnimsgComposerCase):
         """Duplicates (same recipient, template and parameters) are cancelled."""
         self.template_dynamic.write(
             {
-                "header_attachment_ids": [(6, 0, self.document_attachment.ids)],
+                "header_attachment_id": self.document_attachment.id,
                 "header_type": "document",
             }
         )

@@ -38,6 +38,7 @@ class TestTestModels(UnimsgFullCase):
                     "body": "x",
                     "account_id": self.account.id,
                     "phone_field": "customer_id.email",
+                    "use_default_recipient": False,
                 }
             )
         Template.create(
@@ -47,5 +48,6 @@ class TestTestModels(UnimsgFullCase):
                 "body": "x",
                 "account_id": self.account.id,
                 "phone_field": "customer_id.phone",
+                "use_default_recipient": False,
             }
         )
