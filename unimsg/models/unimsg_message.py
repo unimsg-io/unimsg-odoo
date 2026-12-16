@@ -9,7 +9,7 @@ from datetime import timedelta
 from markupsafe import Markup, escape
 
 from odoo import Command, _, api, fields, models, modules
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools import groupby, html2plaintext, plaintext2html
 
 from odoo.addons.mail.tools.discuss import Store
