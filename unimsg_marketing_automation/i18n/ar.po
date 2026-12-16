@@ -230,25 +230,25 @@ msgstr "الرسائل المرسلة"
 
 #. module: unimsg_marketing_automation
 #. odoo-python
-#: code:addons/unimsg_marketing_automation/models/marketing_trace.py:0
+#: code:addons/unimsg_marketing_automation/models/marketing_activity.py:0
 msgid "Parent message was bounced"
 msgstr "فشل تسليم الرسالة الأصلية"
 
 #. module: unimsg_marketing_automation
 #. odoo-python
-#: code:addons/unimsg_marketing_automation/models/marketing_trace.py:0
+#: code:addons/unimsg_marketing_automation/models/marketing_activity.py:0
 msgid "Parent message was clicked"
 msgstr "تم النقر على الرسالة الأصلية"
 
 #. module: unimsg_marketing_automation
 #. odoo-python
-#: code:addons/unimsg_marketing_automation/models/marketing_trace.py:0
+#: code:addons/unimsg_marketing_automation/models/marketing_activity.py:0
 msgid "Parent message was read"
 msgstr "تمت قراءة الرسالة الأصلية"
 
 #. module: unimsg_marketing_automation
 #. odoo-python
-#: code:addons/unimsg_marketing_automation/models/marketing_trace.py:0
+#: code:addons/unimsg_marketing_automation/models/marketing_activity.py:0
 msgid "Parent message was replied to"
 msgstr "تم الرد على الرسالة الأصلية"
 
@@ -259,6 +259,7 @@ msgid "Participants of %(name)s (%(filter)s)"
 msgstr "مشاركو %(name)s (%(filter)s)"
 
 #. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_activity_view_form_mailing_unimsg
 #: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_activity_view_form_unimsg
 msgid "Pick a Template..."
 msgstr "اختر قالباً..."
@@ -269,22 +270,25 @@ msgid "Platform Reports Read Receipts"
 msgstr "المنصة تبلغ عن إيصالات القراءة"
 
 #. module: unimsg_marketing_automation
-#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_campaign_view_form_unimsg
+#. odoo-javascript
+#: code:addons/unimsg_marketing_automation/static/src/components/campaign_flow_view.xml:0
 msgid "Read"
 msgstr "اقرأ "
 
 #. module: unimsg_marketing_automation
-#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_campaign_view_form_unimsg
+#. odoo-javascript
+#: code:addons/unimsg_marketing_automation/static/src/components/campaign_flow_view.xml:0
 msgid "Replied"
 msgstr "تم الرد "
 
 #. module: unimsg_marketing_automation
-#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_campaign_view_form_unimsg
+#. odoo-javascript
+#: code:addons/unimsg_marketing_automation/static/src/components/campaign_flow_view.xml:0
 msgid "Sent"
 msgstr "تم الإرسال"
 
 #. module: unimsg_marketing_automation
-#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_activity_view_form_unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_activity_view_form_mailing_unimsg
 msgid ""
 "Set the url buttons of this template to \"Tracked\", otherwise\n"
 "                    their clicks are not counted."
@@ -324,8 +328,8 @@ msgstr "نوع المشغل "
 
 #. module: unimsg_marketing_automation
 #: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_category__unimsg
+#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_category_ui__unimsg
 #: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_campaign_view_form_unimsg
-#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_participant_view_form_unimsg
 msgid "Unimsg"
 msgstr "Unimsg"
 
@@ -363,7 +367,7 @@ msgid "Unimsg: clicked"
 msgstr "Unimsg: تم النقر"
 
 #. module: unimsg_marketing_automation
-#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_type__unimsg_bounced
+#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_type__unimsg_bounce
 msgid "Unimsg: message bounced"
 msgstr "Unimsg: فشل تسليم الرسالة"
 
@@ -373,22 +377,22 @@ msgid "Unimsg: not clicked"
 msgstr "Unimsg: لم يتم النقر"
 
 #. module: unimsg_marketing_automation
-#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_type__unimsg_not_read
+#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_type__unimsg_not_open
 msgid "Unimsg: not read"
 msgstr "Unimsg: غير مقروءة"
 
 #. module: unimsg_marketing_automation
-#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_type__unimsg_not_replied
+#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_type__unimsg_not_reply
 msgid "Unimsg: not replied"
 msgstr "Unimsg: دون رد"
 
 #. module: unimsg_marketing_automation
-#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_type__unimsg_read
+#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_type__unimsg_open
 msgid "Unimsg: read"
 msgstr "Unimsg: مقروءة"
 
 #. module: unimsg_marketing_automation
-#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_type__unimsg_replied
+#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_type__unimsg_reply
 msgid "Unimsg: replied"
 msgstr "Unimsg: تم الرد"
 

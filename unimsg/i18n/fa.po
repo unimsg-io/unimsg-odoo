@@ -597,7 +597,7 @@ msgstr "وضعیت اتصال"
 
 #. module: unimsg
 #. odoo-javascript
-#: code:addons/unimsg/static/src/discuss/core/common/channel_member_list_patch.xml:0
+#: code:addons/unimsg/static/src/discuss/core/common/discuss_channel_model_patch.js:0
 #: model:ir.model,name:unimsg.model_res_partner
 msgid "Contact"
 msgstr "مخاطب"
@@ -769,6 +769,14 @@ msgid "Display Identifier"
 msgstr "شناسهٔ نمایشی"
 
 #. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_discuss_channel__display_name
+#: model:ir.model.fields,field_description:unimsg.field_discuss_channel_member__display_name
+#: model:ir.model.fields,field_description:unimsg.field_ir_actions_server__display_name
+#: model:ir.model.fields,field_description:unimsg.field_mail_message__display_name
+#: model:ir.model.fields,field_description:unimsg.field_mail_thread__display_name
+#: model:ir.model.fields,field_description:unimsg.field_res_partner__display_name
+#: model:ir.model.fields,field_description:unimsg.field_res_users__display_name
+#: model:ir.model.fields,field_description:unimsg.field_res_users_settings__display_name
 #: model:ir.model.fields,field_description:unimsg.field_unimsg_account__display_name
 #: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__display_name
 #: model:ir.model.fields,field_description:unimsg.field_unimsg_contact_identity__display_name
@@ -1310,6 +1318,14 @@ msgid "Hungarian"
 msgstr "مجارستانی"
 
 #. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_discuss_channel__id
+#: model:ir.model.fields,field_description:unimsg.field_discuss_channel_member__id
+#: model:ir.model.fields,field_description:unimsg.field_ir_actions_server__id
+#: model:ir.model.fields,field_description:unimsg.field_mail_message__id
+#: model:ir.model.fields,field_description:unimsg.field_mail_thread__id
+#: model:ir.model.fields,field_description:unimsg.field_res_partner__id
+#: model:ir.model.fields,field_description:unimsg.field_res_users__id
+#: model:ir.model.fields,field_description:unimsg.field_res_users_settings__id
 #: model:ir.model.fields,field_description:unimsg.field_unimsg_account__id
 #: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__id
 #: model:ir.model.fields,field_description:unimsg.field_unimsg_contact_identity__id
@@ -2399,7 +2415,7 @@ msgstr "ارسال Unimsg"
 #. module: unimsg
 #. odoo-javascript
 #: code:addons/unimsg/static/src/chatter/web/chatter_patch.js:0
-#: code:addons/unimsg/static/src/components/unimsg_button/unimsg_button.js:0
+#: code:addons/unimsg/static/src/components/phone_field/phone_field.js:0
 #: model:ir.model.fields.selection,name:unimsg.selection__ir_actions_server__state__unimsg
 msgid "Send Unimsg Message"
 msgstr "ارسال پیام Unimsg"
@@ -3050,11 +3066,12 @@ msgstr "خطای پیش‌بینی‌نشده: %s"
 #. module: unimsg
 #. odoo-javascript
 #: code:addons/unimsg/static/src/chatter/web/chatter_patch.xml:0
-#: code:addons/unimsg/static/src/components/unimsg_button/unimsg_button.xml:0
-#: code:addons/unimsg/static/src/core/public_web/discuss_app_model_patch.js:0
-#: code:addons/unimsg/static/src/core/public_web/messaging_menu_patch.js:0
+#: code:addons/unimsg/static/src/components/phone_field/phone_field.js:0
+#: code:addons/unimsg/static/src/core/public_web/messaging_menu_model_patch.js:0
 #: model:ir.model.fields.selection,name:unimsg.selection__mail_message__message_type__unimsg_message
+#: model:ir.module.module,shortdesc:base.module_unimsg
 #: model:ir.ui.menu,name:unimsg.unimsg_menu_main
+#: model:res.groups.privilege,name:unimsg.res_groups_privilege_unimsg
 #: model_terms:ir.ui.view,arch_db:unimsg.res_config_settings_view_form
 msgid "Unimsg"
 msgstr "Unimsg"
@@ -3552,7 +3569,7 @@ msgstr "حداکثر می‌توانید %s متغیر تعیین کنید."
 
 #. module: unimsg
 #. odoo-python
-#: code:addons/unimsg/models/discuss_channel.py:0
+#: code:addons/unimsg/models/discuss_channel_member.py:0
 msgid ""
 "You can't leave this channel. As you are the owner of this conversation, you"
 " can only delete it."
@@ -3691,13 +3708,39 @@ msgid "variable"
 msgstr "متغیر"
 
 #. module: unimsg
-#. odoo-python
-#: code:addons/unimsg/models/unimsg_message.py:0
-msgid "The media retry is reserved to the webhook."
-msgstr "تلاش دوباره برای دریافت رسانه فقط در اختیار وب‌هوک است."
+#: model:res.groups.privilege,placeholder:unimsg.res_groups_privilege_unimsg
+msgid "No"
+msgstr "خیر"
+
+#. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/core/public_web/messaging_menu_model_patch.js:0
+msgid "No Unimsg conversations yet."
+msgstr "هنوز گفت‌وگویی در Unimsg ندارید."
 
 #. module: unimsg
 #. odoo-python
-#: code:addons/unimsg/models/unimsg_message.py:0
-msgid "You can only link your own messages."
-msgstr "فقط می‌توانید پیام‌های خودتان را پیوند دهید."
+#: code:addons/unimsg/models/ir_actions_server.py:0
+msgid "Send %(template_name)s"
+msgstr "ارسال %(template_name)s"
+
+#. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/core/public_web/messaging_menu_model_patch.js:0
+msgid "Unread"
+msgstr "خوانده نشده"
+
+#. module: unimsg
+#: model:res.groups.privilege,description:unimsg.res_groups_privilege_unimsg
+msgid "User access levels for the Unimsg module"
+msgstr "سطوح دسترسی کاربران به ماژول Unimsg"
+
+#. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/discuss/core/common/discuss_channel_model_patch.js:0
+msgid ""
+"You are about to leave this conversation and will no longer have access to "
+"it unless you are invited again. Are you sure you want to continue?"
+msgstr ""
+"در حال ترک این گفت‌وگو هستید و تا دوباره دعوت نشوید به آن دسترسی نخواهید "
+"داشت. آیا مطمئنید که می‌خواهید ادامه دهید؟"
