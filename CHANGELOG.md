@@ -1,3 +1,31 @@
+## 1.0.0 (2026-12-16)
+
+### Features
+
+* **i18n:** add translation templates and 18 languages for every module ([0a94d2f](https://git.owti.ir/odoo/modules/unimsg/commit/0a94d2fca8de71f9b63ca94779b151166c4f80a7))
+* **unimsg_account:** send invoices and payment receipts through unimsg ([eb5cc0d](https://git.owti.ir/odoo/modules/unimsg/commit/eb5cc0d83faf2b0e37d9a27b056a96d772567bab))
+* **unimsg_base_automation:** refuse the Unimsg action on deletion automations ([780275a](https://git.owti.ir/odoo/modules/unimsg/commit/780275a0b7853673b986c4946e57449a4aa357ad))
+* **unimsg_delivery:** send delivery orders through unimsg ([543fbc4](https://git.owti.ir/odoo/modules/unimsg/commit/543fbc4a3370892c4746e20c17f0756c72dbcfb0))
+* **unimsg_event:** send event ticket and reminder messages through unimsg ([a71cb3a](https://git.owti.ir/odoo/modules/unimsg/commit/a71cb3af3a001e858b4dd950c6a696e695df0ae0))
+* **unimsg_hr_referral:** share job referral links through unimsg ([a264d8e](https://git.owti.ir/odoo/modules/unimsg/commit/a264d8e8d2e593174862a6094a69de59f5cf660d))
+* **unimsg_marketing_automation:** add unimsg activities to marketing automation ([28f7baf](https://git.owti.ir/odoo/modules/unimsg/commit/28f7bafb092014e01660ec5717f6e26fef9d42bd))
+* **unimsg_payment:** send payment links through unimsg ([2524a7a](https://git.owti.ir/odoo/modules/unimsg/commit/2524a7a94b3749de30849d00710083b93cc6c4bb))
+* **unimsg_pos:** send POS receipts through unimsg ([4d81efc](https://git.owti.ir/odoo/modules/unimsg/commit/4d81efc3be8a69bb468a436927944f700fc9b57c))
+* **unimsg_sale:** send sale orders through unimsg ([24ced7a](https://git.owti.ir/odoo/modules/unimsg/commit/24ced7a5ca171f76eccd9cd30caeaf3dea934411))
+* **unimsg_website_sale:** send order details on website order confirmation ([ae83989](https://git.owti.ir/odoo/modules/unimsg/commit/ae8398922463bc937af1e44607d6bc958e048c70))
+* **unimsg:** add the core unimsg module ([282ca80](https://git.owti.ir/odoo/modules/unimsg/commit/282ca808032b67a70986a98a71f1d507538012aa))
+* **unimsg:** send asynchronously and harden the send, webhook and API paths ([6b04223](https://git.owti.ir/odoo/modules/unimsg/commit/6b04223afda6a9736db0cb3200e49c998f937ba0))
+
+### Bug Fixes
+
+* **unimsg_hr_referral:** install next to whatsapp_hr_referral ([5431d5c](https://git.owti.ir/odoo/modules/unimsg/commit/5431d5c730bde8e7ae1b7ab696fa9e00fcc5d030))
+* **unimsg:** import the access error on 20.0 ([3e50359](https://git.owti.ir/odoo/modules/unimsg/commit/3e50359f4eb8d3cafc144368c8990373273b1120))
+* **unimsg:** install and pass the tests on 20.0 ([a75a3e0](https://git.owti.ir/odoo/modules/unimsg/commit/a75a3e0239623f8acfb6d70ff8d1078a8ba103a1))
+* **unimsg:** protect the messages of other users and accounts ([43844bc](https://git.owti.ir/odoo/modules/unimsg/commit/43844bcb0e2b7b9640ce35126578af5ca6b0ee8b))
+* **unimsg:** replace the field picker widget removed in 20.0 ([883e46b](https://git.owti.ir/odoo/modules/unimsg/commit/883e46ba8575d38d68f6f7edb195a67a7fcbd778))
+* **unimsg:** treat Bale sender ids as phones and classify recipient_not_on_platform ([67b76ae](https://git.owti.ir/odoo/modules/unimsg/commit/67b76ae746a8c3c3c18a53302c4daac10d602b68))
+* **unimsg:** use the correct Persian names for WhatsApp, Telegram and Bale ([e1afe5d](https://git.owti.ir/odoo/modules/unimsg/commit/e1afe5d3135af73a3c4bb98240dc16dbf890b9ac))
+
 ## [1.2.1](https://git.owti.ir/odoo/modules/unimsg/compare/18.0.1.2.0...18.0.1.2.1) (2026-12-16)
 
 ### Bug Fixes
