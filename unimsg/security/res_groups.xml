@@ -2,7 +2,7 @@
 <odoo>
     <record id="group_unimsg_admin" model="res.groups">
         <field name="name">Administrator</field>
-        <field name="category_id" ref="base.module_category_marketing_unimsg"/>
-        <field name="users" eval="[Command.link(ref('base.user_admin'))]"/>
+        <field name="privilege_id" ref="res_groups_privilege_unimsg"/>
+        <field name="user_ids" eval="[Command.link(ref('base.user_admin'))]"/>
     </record>
 </odoo>

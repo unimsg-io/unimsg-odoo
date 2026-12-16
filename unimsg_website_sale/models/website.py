@@ -10,3 +10,8 @@ class Website(models.Model):
         domain=[("model", "=", "sale.order"), ("status", "=", "approved")],
         help="Sent to the customer when an order of this website is confirmed.",
     )
+
+    def _get_settings_to_copy_onto_new_default_website(self):
+        return super()._get_settings_to_copy_onto_new_default_website() + [
+            "unimsg_sale_template_id"
+        ]

@@ -178,7 +178,7 @@ class UnimsgTemplateVariable(models.Model):
             if variable.field_type == "user_name":
                 value = user.name
             elif variable.field_type == "user_mobile":
-                value = user.mobile
+                value = user.phone
             elif variable.field_type == "field":
                 value = variable._find_value_from_field_chain(record)
             elif variable.field_type == "portal_url":

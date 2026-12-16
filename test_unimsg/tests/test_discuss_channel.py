@@ -181,7 +181,7 @@ class TestDiscussChannelMultiUsers(UnimsgFullCase):
             {
                 "country_id": cls.env.ref("base.be").id,
                 "email": "unimsg.customer@test.example.com",
-                "mobile": "+1 804-555-0268",
+                "phone": "+1 804-555-0268",
                 "name": "Unimsg Customer",
                 "phone": "+1 804-555-0268",
             }

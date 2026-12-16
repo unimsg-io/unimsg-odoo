@@ -1,5 +1,7 @@
 from odoo import fields, models
 
+from odoo.addons.mail.tools.discuss import Store
+
 
 class ResUsersSettings(models.Model):
     _inherit = "res.users.settings"
@@ -16,3 +18,7 @@ class ResUsersSettings(models.Model):
         "With several channels it can get noisy: switch it off to only get the "
         "counter and the notification.",
     )
+
+    def _store_settings_fields(self, res: Store.FieldList):
+        super()._store_settings_fields(res)
+        res.attr("unimsg_auto_open_chat_window")

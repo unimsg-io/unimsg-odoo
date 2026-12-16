@@ -3,7 +3,7 @@
     <record id="unimsg_template_pos_attach" model="ir.attachment">
         <field name="name">receipt.png</field>
         <field name="type">binary</field>
-        <field name="datas" type="bytes" file="unimsg_pos/static/src/img/receipt.png"/>
+        <field name="raw" type="bytes" file="unimsg_pos/static/src/img/receipt.png"/>
         <field name="res_model">unimsg.template</field>
     </record>
 
@@ -14,7 +14,7 @@
         <field name="template_type">utility</field>
         <field name="header_type">image</field>
         <field name="header_attachment_ids" eval="[(4, ref('unimsg_pos.unimsg_template_pos_attach'))]"/>
-        <field name="phone_field">partner_id.mobile</field>
+        <field name="phone_field">partner_id.phone</field>
         <field name="model_id" ref="point_of_sale.model_pos_order"/>
         <field name="body">Dear {{1}}, here is the receipt for your order {{2}} from {{3}}. Thank you for shopping with us.</field>
         <field name="variable_ids" eval="[

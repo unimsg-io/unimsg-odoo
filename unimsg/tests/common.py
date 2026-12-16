@@ -123,7 +123,7 @@ class UnimsgCommon(MailCommon, MockUnimsgGateway):
                 "name": "Unimsg Admin",
                 "login": "unimsg_admin",
                 "email": "unimsg.admin@test.example.com",
-                "groups_id": [
+                "group_ids": [
                     (6, 0, [cls.env.ref("base.group_user").id, cls.group_admin.id])
                 ],
             }
@@ -133,7 +133,7 @@ class UnimsgCommon(MailCommon, MockUnimsgGateway):
                 "name": "Unimsg Employee",
                 "login": "unimsg_employee",
                 "email": "unimsg.employee@test.example.com",
-                "groups_id": [(6, 0, [cls.env.ref("base.group_user").id])],
+                "group_ids": [(6, 0, [cls.env.ref("base.group_user").id])],
             }
         )
         cls.account = cls.env["unimsg.account"].create(
@@ -163,7 +163,7 @@ class UnimsgCommon(MailCommon, MockUnimsgGateway):
         cls.test_partner = cls.env["res.partner"].create(
             {
                 "name": "Test Customer",
-                "mobile": "+32 456 99 88 77",
+                "phone": "+32 456 99 88 77",
                 "country_id": cls.env.ref("base.be").id,
             }
         )
@@ -174,7 +174,7 @@ class UnimsgCommon(MailCommon, MockUnimsgGateway):
             "template_name": "test_template",
             "account_id": self.account.id,
             "model_id": self.env["ir.model"]._get_id("res.partner"),
-            "phone_field": "mobile",
+            "phone_field": "phone",
             "body": "Hello World",
             "status": "approved",
             "template_uid": "tpl_1",

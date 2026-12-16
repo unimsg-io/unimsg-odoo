@@ -121,11 +121,11 @@ class ResPartner(models.Model):
                     identifier_kind=kind,
                 )
             )
-        if kind == "phone" and not self.mobile:
-            self.mobile = f"+{identifier}"
+        if kind == "phone" and not self.phone:
+            self.phone = f"+{identifier}"
 
     def _get_create_values_from_unimsg_identifiers(self, identifiers, account=None):
-        """Creation values: country and mobile for phone identifiers."""
+        """Creation values: country and phone for phone identifiers."""
         if account and self._unimsg_identifier_kind(account, identifiers) != "phone":
             return {}
         formatted = self._format_unimsg_phone(identifiers.get("identifier") or "")
@@ -142,7 +142,7 @@ class ResPartner(models.Model):
             )
         return {
             "country_id": country.id if len(country) == 1 else False,
-            "mobile": formatted,
+            "phone": formatted,
         }
 
     def _format_unimsg_phone(self, number):
@@ -162,7 +162,7 @@ class ResPartner(models.Model):
             return False
 
     def _unimsg_search_phone_mobile(self, operator, number):
-        """Find partners by ``mobile``/``phone`` ignoring separators.
+        """Find partners by ``phone`` ignoring separators.
 
         ``+`` and ``00`` prefixes are equivalent. ``mail.thread.phone``'s search
         is not used because it relies on a stored sanitized field.
@@ -177,28 +177,19 @@ class ResPartner(models.Model):
                     "Please enter at least 3 characters when searching a Phone/Mobile number."
                 )
             )
-        phone_fields = ["mobile", "phone"]
         pattern = r"[\s\\./\(\)\-]"
         sql_operator = "LIKE" if operator == "=like" else "="
+        prefix = "%" if operator == "=like" else ""
         if number.startswith(("+", "00")):
-            where = " OR ".join(f"""partner.{field} IS NOT NULL AND (
-                        REGEXP_REPLACE(partner.{field}, %s, '', 'g') {sql_operator} %s OR
-                        REGEXP_REPLACE(partner.{field}, %s, '', 'g') {sql_operator} %s
-                )""" for field in phone_fields)
             term = re.sub(pattern, "", number[1 if number.startswith("+") else 2 :])
-            if operator == "=like":
-                term = f"%{term}"
-            params = (pattern, "00" + term, pattern, "+" + term) * len(phone_fields)
+            terms = ["00" + term, "+" + term]
         else:
-            where = " OR ".join(
-                f"(partner.{field} IS NOT NULL AND "
-                f"REGEXP_REPLACE(partner.{field}, %s, '', 'g') {sql_operator} %s)"
-                for field in phone_fields
-            )
-            term = re.sub(pattern, "", number)
-            if operator == "=like":
-                term = f"%{term}"
-            params = (pattern, term) * len(phone_fields)
+            terms = [re.sub(pattern, "", number)]
+        where = " OR ".join(
+            f"REGEXP_REPLACE(partner.phone, %s, '', 'g') {sql_operator} %s"
+            for _term in terms
+        )
+        params = [p for term in terms for p in (pattern, prefix + term)]
         self.env.cr.execute(
             f"SELECT partner.id FROM {self._table} partner WHERE {where};", params
         )

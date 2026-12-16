@@ -31,7 +31,7 @@ class UnimsgPlatform(models.Model):
     key = fields.Char(required=True, index=True)
     name = fields.Char(required=True, translate=True)
     sequence = fields.Integer(default=10)
-    icon = fields.Char(help="Font Awesome class, e.g. fa-whatsapp.")
+    icon = fields.Char(help="Icon name, e.g. oi_whatsapp.")
     icon_url = fields.Char(
         string="Icon",
         compute="_compute_icon_url",

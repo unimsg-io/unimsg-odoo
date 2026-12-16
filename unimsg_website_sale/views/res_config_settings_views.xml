@@ -5,16 +5,12 @@
         <field name="model">res.config.settings</field>
         <field name="inherit_id" ref="website_sale.res_config_settings_view_form"/>
         <field name="arch" type="xml">
-            <block id="website_shop_checkout" position="inside">
-                <setting string="Send order details using Unimsg" id="website_sale_unimsg">
-                    <div class="content-group">
-                        <div class="row mt16">
-                            <label class="o_light_label col-lg-3" string="Unimsg Template" for="unimsg_sale_template_id"/>
-                            <field name="unimsg_sale_template_id"/>
-                        </div>
-                    </div>
-                </setting>
-            </block>
+            <xpath expr="//setting[@id='order_confirmation_setting']/div" position="inside">
+                <div class="row">
+                    <label class="o_light_label col-lg-3" string="Unimsg" for="unimsg_sale_template_id"/>
+                    <field name="unimsg_sale_template_id"/>
+                </div>
+            </xpath>
         </field>
     </record>
 </odoo>

@@ -14,7 +14,7 @@ class UnimsgMaCommon(MarketingAutomationCommon, UnimsgCommon, MockIncomingUnimsg
         cls.ma_partner = cls.env["res.partner"].create(
             {
                 "name": "MA Unimsg Partner",
-                "mobile": "+32 499 12 34 56",
+                "phone": "+32 499 12 34 56",
                 "country_id": cls.env.ref("base.be").id,
             }
         )
@@ -26,7 +26,7 @@ class UnimsgMaCommon(MarketingAutomationCommon, UnimsgCommon, MockIncomingUnimsg
             "template_name": "ma_template",
             "account_id": cls.account.id,
             "model_id": cls.env["ir.model"]._get_id("res.partner"),
-            "phone_field": "mobile",
+            "phone_field": "phone",
             "status": "approved",
             "template_uid": "tpl_ma",
             "body": "Hello {{1}}",

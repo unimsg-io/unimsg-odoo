@@ -1,6 +1,6 @@
 import json
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 
 
 class IrActionsServer(models.Model):
@@ -22,6 +22,17 @@ class IrActionsServer(models.Model):
         store=True,
         domain="[('model_id', '=', model_id), ('status', '=', 'approved')]",
     )
+
+    def _name_depends(self):
+        return [*super()._name_depends(), "unimsg_template_id"]
+
+    def _generate_action_name(self):
+        self.ensure_one()
+        if self.state == "unimsg" and self.unimsg_template_id:
+            return _(
+                "Send %(template_name)s", template_name=self.unimsg_template_id.name
+            )
+        return super()._generate_action_name()
 
     @api.depends("model_id", "state")
     def _compute_unimsg_template_id(self):

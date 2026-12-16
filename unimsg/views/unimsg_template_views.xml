@@ -46,7 +46,7 @@
                 </div>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button type="object" name="action_open_messages" class="oe_stat_button" icon="fa-comments">
+                        <button type="object" name="action_open_messages" class="oe_stat_button" icon="forum">
                             <field name="messages_count" string="Messages" widget="statinfo"/>
                         </button>
                     </div>
@@ -199,7 +199,7 @@
                             <div class="d-flex align-items-center">
                                 <field name="quality" widget="priority" readonly="1" class="me-2 lh-1"/>
                                 <field name="create_date" class="me-2"/>
-                                <i class="fa fa-comments me-1" title="Messages Count" aria-label="Messages Count"/>
+                                <i class="oi me-1" data-icon="forum" title="Messages Count" aria-label="Messages Count"/>
                                 <field name="messages_count"/>
                             </div>
                             <field t-if="!selection_mode" name="allowed_user_ids" widget="many2many_avatar_user" class="ms-auto"/>
@@ -227,7 +227,7 @@
                 <filter string="Approved" name="approved" domain="[('status', '=', 'approved')]"/>
                 <separator/>
                 <filter string="Archived" name="filter_archived" domain="[('active', '=', False)]"/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter string="Model" name="model_id" domain="[]" context="{'group_by': 'model_id'}"/>
                     <filter string="Status" name="status" domain="[]" context="{'group_by': 'status'}"/>
                     <filter string="Account" name="groupby_account_id" domain="[]" context="{'group_by': 'account_id'}"/>

@@ -12,7 +12,7 @@
                        decoration-success="state == 'done'"
                        decoration-danger="state == 'error'"/>
                 <field name="error"/>
-                <button name="action_retry" type="object" string="Retry" icon="fa-repeat"
+                <button name="action_retry" type="object" string="Retry" icon="redo"
                         invisible="state not in ('error', 'skipped')"/>
             </list>
         </field>

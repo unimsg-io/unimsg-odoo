@@ -14,7 +14,7 @@
         </record>
         <record id="demo_unimsg_partner" model="res.partner">
             <field name="name">Brandon Freeman</field>
-            <field name="mobile">+1 555 687 3262</field>
+            <field name="phone">+1 555 687 3262</field>
             <field name="country_id" ref="base.us"/>
         </record>
         <record model="discuss.channel" id="demo_unimsg_channel">

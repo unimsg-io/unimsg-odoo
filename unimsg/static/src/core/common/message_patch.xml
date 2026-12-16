@@ -19,10 +19,10 @@
                         t-att-title="getUnimsgStatusTitle()" t-att-aria-label="getUnimsgStatusTitle()"/>
                     <span t-if="message.unimsgForwarded" class="o-unimsg-forwarded small ms-1"
                         title="Forwarded message" aria-label="Forwarded message">
-                        <i class="fa fa-share" role="img"/> Forwarded
+                        <i class="oi" data-icon="share" role="img"/> Forwarded
                     </span>
                     <i t-if="message.unimsgDegraded" role="img"
-                        class="o-unimsg-degraded fa fa-exclamation-triangle text-warning ms-1"
+                        class="o-unimsg-degraded oi text-warning ms-1" data-icon="warning"
                         t-att-title="unimsgDegradedTitle" t-att-aria-label="unimsgDegradedTitle"/>
                 </span>
             </div>

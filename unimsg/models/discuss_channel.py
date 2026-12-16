@@ -1,10 +1,9 @@
 import logging
-import threading
 from datetime import timedelta
 
 from markupsafe import Markup
 
-from odoo import Command, _, api, fields, models, tools
+from odoo import Command, _, api, fields, models, modules, tools
 from odoo.exceptions import ValidationError
 
 from odoo.addons.mail.tools.discuss import Store
@@ -12,6 +11,10 @@ from odoo.addons.unimsg.tools.unimsg_api import UnimsgApi
 from odoo.addons.unimsg.tools.unimsg_exception import UnimsgError
 
 _logger = logging.getLogger(__name__)
+
+
+def is_unimsg_channel(channel):
+    return channel.channel_type == "unimsg"
 
 
 class DiscussChannel(models.Model):
@@ -159,7 +162,7 @@ class DiscussChannel(models.Model):
     @api.model
     def _cron_send_read_receipts(self):
         """Tell unimsg which customer messages agents read (best effort)."""
-        commit = not getattr(threading.current_thread(), "testing", False)
+        commit = not modules.module.current_test
         channels = self.sudo().search(
             [
                 "|",
@@ -197,7 +200,7 @@ class DiscussChannel(models.Model):
             return super()._get_notify_valid_parameters() | {"unimsg_inbound_msg_uid"}
         return super()._get_notify_valid_parameters()
 
-    def _notify_thread(self, message, msg_vals=False, **kwargs):
+    def _notify_thread(self, message, **kwargs):
         parent_msg_id = kwargs.pop("parent_msg_id", False)
         extra = kwargs.pop("unimsg_inbound_extra", None) or {}
         # the unimsg message must exist before notifying to be part of the store
@@ -208,7 +211,7 @@ class DiscussChannel(models.Model):
                     message, uid, parent_msg_id, extra
                 )
             )
-        return super()._notify_thread(message, msg_vals=msg_vals, **kwargs)
+        return super()._notify_thread(message, **kwargs)
 
     def _get_inbound_unimsg_message_values(
         self, mail_message, uid, parent_msg_id=False, extra=None
@@ -265,7 +268,7 @@ class DiscussChannel(models.Model):
 
         messages = None
         # a single media per message: audio is sent apart from the text
-        if not kwargs.get("unimsg_inbound_msg_uid") and attachment_ids and body:
+        if not kwargs.get("unimsg_inbound_msg_uid") and attachment_ids and not tools.is_html_empty(body):
             audio_types = self.env["unimsg.message"]._SUPPORTED_ATTACHMENT_TYPE["audio"]
             attachments = self.env["ir.attachment"].browse(attachment_ids)
             audio = attachments.filtered(lambda a: a.mimetype in audio_types)
@@ -302,12 +305,8 @@ class DiscussChannel(models.Model):
                 outbound_vals.append(self._get_outbound_unimsg_message_values(new_msg))
         if messages.author_id == self.unimsg_partner_id:
             self.last_unimsg_mail_message_id = new_msg
-            self._bus_send_store(
-                self,
-                {
-                    "unimsg_channel_valid_until": self.unimsg_channel_valid_until,
-                    "unimsg_window_enforced": self.unimsg_window_enforced,
-                },
+            Store(bus_channel=self).add(
+                self, ["unimsg_channel_valid_until", "unimsg_window_enforced"]
             )
         if outbound_vals:
             self.env["unimsg.message"].create(outbound_vals)._send()
@@ -446,7 +445,7 @@ class DiscussChannel(models.Model):
                 Command.create({"partner_id": partner.id})
                 for partner in partners_to_notify
             ]
-            channel._broadcast(partners_to_notify.ids)
+            channel._broadcast(partners_to_notify.user_ids)
         return channel
 
     def _post_related_document_notes(self, channel, related_message, related_record):
@@ -498,77 +497,34 @@ class DiscussChannel(models.Model):
                 _("This join method is not possible for regular channels.")
             )
         self.check_access("write")
-        partner = self.env.user.partner_id
-        member = self.channel_member_ids.filtered(lambda m: m.partner_id == partner)
+        member = self.self_member_id
         if member:
-            if not member.is_pinned:
-                member.write({"unpin_dt": False})
+            member.filtered(lambda m: not m.is_pinned).unpin_dt = False
         else:
-            new_member = (
-                self.env["discuss.channel.member"]
-                .with_context(tools.clean_context(self.env.context))
-                .sudo()
-                .create([{"partner_id": partner.id, "channel_id": self.id}])
+            self.with_context(tools.clean_context(self.env.context)).sudo()._add_members(
+                users=self.env.user
             )
-            new_member.channel_id.message_post(
-                body=Markup('<div class="o_mail_notification">{}</div>').format(
-                    _("joined the channel")
-                ),
-                message_type="notification",
-                subtype_xmlid="mail.mt_comment",
-            )
-            self._bus_send_store(
-                Store(new_member).add(self, {"memberCount": self.member_count})
-            )
-        return Store(self).get_result()
+        return Store().add(self, "_store_channel_fields")
 
     # ------------------------------------------------------------
     # OVERRIDES
     # ------------------------------------------------------------
 
-    def _action_unfollow(self, partner=None, guest=None):
-        if (
-            partner
-            and self.channel_type == "unimsg"
-            and next(
-                (
-                    m.partner_id
-                    for m in self.channel_member_ids
-                    if not m.partner_id.partner_share
-                ),
-                self.env["res.partner"],
-            )
-            == partner
-        ):
-            msg = _(
-                "You can't leave this channel. As you are the owner of this "
-                "conversation, you can only delete it."
-            )
-            partner._bus_send_transient_message(self, msg)
-            return
-        super()._action_unfollow(partner, guest)
-
-    def _to_store(self, store: Store):
-        super()._to_store(store)
-        for channel in self.filtered(lambda c: c.channel_type == "unimsg"):
-            store.add(
-                channel,
-                {
-                    "unimsg_channel_valid_until": channel.unimsg_channel_valid_until,
-                    "unimsg_partner_id": Store.one(
-                        channel.unimsg_partner_id, only_id=True
-                    ),
-                    "unimsg_platform": channel.unimsg_platform,
-                    "unimsg_window_enforced": channel.unimsg_window_enforced,
-                    "window_hours": channel.unimsg_account_id.window_hours,
-                },
-            )
+    def _store_channel_fields(self, res: Store.FieldList):
+        super()._store_channel_fields(res)
+        res.one("group_public_id", ["full_name"], predicate=is_unimsg_channel)
+        res.attr("unimsg_channel_valid_until", predicate=is_unimsg_channel)
+        res.one("unimsg_partner_id", [], predicate=is_unimsg_channel)
+        res.attr("unimsg_platform", predicate=is_unimsg_channel)
+        res.attr("unimsg_window_enforced", predicate=is_unimsg_channel)
+        res.attr(
+            "window_hours",
+            lambda c: c.unimsg_account_id.window_hours,
+            predicate=is_unimsg_channel,
+        )
 
     def _types_allowing_seen_infos(self):
         return super()._types_allowing_seen_infos() + ["unimsg"]
 
-    def execute_command_leave(self, **kwargs):
-        if self.channel_type == "unimsg":
-            self.action_unfollow()
-        else:
-            super().execute_command_leave(**kwargs)
+    def _types_allowing_unfollow(self):
+        return super()._types_allowing_unfollow() + ["unimsg"]

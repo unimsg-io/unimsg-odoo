@@ -147,7 +147,7 @@ class UnimsgComposerRendering(UnimsgComposerCase):
             test_record,
             fields_values={
                 "body": f"<p>Hello I am {user.name},<br>Here my mobile number: "
-                f"{user.mobile},<br>You are coming from "
+                f"{user.phone},<br>You are coming from "
                 f"{test_record.country_id.name}.<br>Welcome to {free_text} office</p>",
             },
         )
@@ -194,28 +194,28 @@ class UnimsgComposerRendering(UnimsgComposerCase):
                 self.test_base_records[0],
                 "Asia/Kolkata",
                 base_model,
-                "Jan 19, 2024, 5:30:00 AM Asia/Kolkata",
+                "01/19/2024 05:30:00 AM Asia/Kolkata",
             ),
             (
                 self.test_base_records[0],
                 False,
                 base_model,
-                "Jan 19, 2024, 12:00:00 AM UTC",
+                "01/19/2024 12:00:00 AM UTC",
             ),
             (
                 record_tz,
                 "Asia/Kolkata",
                 tz_model,
-                "Jan 19, 2024, 1:00:00 AM Europe/Brussels",
+                "01/19/2024 01:00:00 AM Europe/Brussels",
             ),
-            (record_tz, False, tz_model, "Jan 19, 2024, 1:00:00 AM Europe/Brussels"),
+            (record_tz, False, tz_model, "01/19/2024 01:00:00 AM Europe/Brussels"),
             (
                 record_tz_false,
                 "Asia/Kolkata",
                 tz_model,
-                "Jan 19, 2024, 5:30:00 AM Asia/Kolkata",
+                "01/19/2024 05:30:00 AM Asia/Kolkata",
             ),
-            (record_tz_false, False, tz_model, "Jan 19, 2024, 12:00:00 AM UTC"),
+            (record_tz_false, False, tz_model, "01/19/2024 12:00:00 AM UTC"),
             (record_datetime_false, "Asia/Kolkata", tz_model, ""),
         ]:
             with self.subTest(record=test_record, user_tz=user_tz, model=model_id):
@@ -424,14 +424,14 @@ class UnimsgComposerRendering(UnimsgComposerCase):
                     "variable_ids": header_var("user_mobile"),
                 },
                 {},
-                {"body": f"<p><b>Header {self.env.user.mobile}</b></p>{hello}"},
+                {"body": f"<p><b>Header {self.env.user.phone}</b></p>{hello}"},
             ),
             (
                 "image",
                 {"header_attachment_ids": [(6, 0, self.image_attachment.ids)]},
                 {
                     "name": self.image_attachment.name,
-                    "datas": self.image_attachment.datas,
+                    "raw": self.image_attachment.raw.content,
                     **att_common,
                 },
                 {},
@@ -441,7 +441,7 @@ class UnimsgComposerRendering(UnimsgComposerCase):
                 {"header_attachment_ids": [(6, 0, self.video_attachment.ids)]},
                 {
                     "name": self.video_attachment.name,
-                    "datas": self.video_attachment.datas,
+                    "raw": self.video_attachment.raw.content,
                     **att_common,
                 },
                 {},
@@ -451,7 +451,7 @@ class UnimsgComposerRendering(UnimsgComposerCase):
                 {"header_attachment_ids": [(6, 0, self.document_attachment.ids)]},
                 {
                     "name": self.document_attachment.name,
-                    "datas": self.document_attachment.datas,
+                    "raw": self.document_attachment.raw.content,
                     **att_common,
                 },
                 {},

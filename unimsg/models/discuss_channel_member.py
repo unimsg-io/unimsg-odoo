@@ -1,11 +1,32 @@
 from datetime import timedelta
 
-from odoo import api, fields, models
-from odoo.osv import expression
+from odoo import _, api, fields, models
+from odoo.exceptions import UserError
+from odoo.fields import Domain
 
 
 class DiscussChannelMember(models.Model):
     _inherit = "discuss.channel.member"
+
+    @api.ondelete(at_uninstall=False)
+    def _unlink_except_unimsg_channel_owner(self):
+        """The first internal member owns the conversation and cannot leave it."""
+        if self.env.su:
+            return
+        for member in self:
+            channel = member.channel_id
+            if not member.is_self or channel.channel_type != "unimsg":
+                continue
+            internal = channel.channel_member_ids.filtered(
+                lambda m: not m.partner_id.partner_share
+            )
+            if member == internal[:1]:
+                raise UserError(
+                    _(
+                        "You can't leave this channel. As you are the owner of this "
+                        "conversation, you can only delete it."
+                    )
+                )
 
     def _set_last_seen_message(self, message, notify=True):
         """Tell unimsg (queued) that an agent read the customer's messages."""
@@ -37,11 +58,11 @@ class DiscussChannelMember(models.Model):
         one_day_ago = now - timedelta(days=1)
         five_days_ago = now - timedelta(days=5)
         members = self.search(
-            expression.AND(
+            Domain.AND(
                 [
                     [("is_pinned", "=", True)],
                     [("channel_id.channel_type", "=", "unimsg")],
-                    expression.OR(
+                    Domain.OR(
                         [
                             [("last_seen_dt", "<", one_day_ago)],
                             [
@@ -60,5 +81,5 @@ class DiscussChannelMember(models.Model):
             or (m.last_seen_dt and m.last_seen_dt <= five_days_ago)
         )
         to_unpin.unpin_dt = now
-        for member in to_unpin:
-            member._bus_send("discuss.channel/unpin", {"id": member.channel_id.id})
+        for member, store in to_unpin._get_member_store_list():
+            store.add(member.channel_id, {"close_chat_window": True})

@@ -20,7 +20,7 @@ class TestSmoke(UnimsgCommon):
         self.assertNotIn("amount", self.env["account.move"]._get_unimsg_safe_fields())
         self.assertEqual(
             self.env["account.payment"]._get_unimsg_safe_fields(),
-            {"partner_id.mobile", "currency_id.symbol"},
+            {"partner_id.phone", "currency_id.symbol"},
         )
         for xml_id in (
             "unimsg_account.unimsg_template_invoice",
@@ -40,7 +40,7 @@ class TestSmoke(UnimsgCommon):
         used = {v.field_name for v in template.variable_ids if v.field_type == "field"}
         self.assertLessEqual(used, safe)
         # the constraint passes for a plain employee, not only for admins
-        self.user_employee_unimsg.groups_id |= self.env.ref(
+        self.user_employee_unimsg.group_ids |= self.env.ref(
             "account.group_account_invoice"
         )
         template.variable_ids.with_user(self.user_employee_unimsg)._check_field_name()

@@ -24,11 +24,9 @@ COMMON_PHONE_SAFE_FIELDS = {
     "mobile",
     "phone",
     "phone_sanitized",
-    "partner_id.mobile",
     "partner_id.phone",
     "x_studio_mobile",
     "x_studio_phone",
-    "x_studio_partner_id.mobile",
     "x_studio_partner_id.phone",
     "x_studio_partner_id.phone_sanitized",
 }

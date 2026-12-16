@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_groups_privilege_unimsg" model="res.groups.privilege">
+        <field name="name">Unimsg</field>
+        <field name="description">User access levels for the Unimsg module</field>
+        <field name="sequence">111</field>
+        <field name="category_id" ref="base.module_category_marketing"/>
+    </record>
+</odoo>

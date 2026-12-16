@@ -2,15 +2,14 @@ import json
 import logging
 import mimetypes
 import re
-import threading
 import time
 import uuid
 from datetime import timedelta
 
 from markupsafe import Markup, escape
 
-from odoo import Command, _, api, fields, models
-from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo import Command, _, api, fields, models, modules
+from odoo.exceptions import UserError, ValidationError
 from odoo.tools import groupby, html2plaintext, plaintext2html
 
 from odoo.addons.mail.tools.discuss import Store
@@ -197,7 +196,8 @@ class UnimsgMessage(models.Model):
         param = (
             self.env["ir.config_parameter"]
             .sudo()
-            .get_param("unimsg.optout_keywords", DEFAULT_OPT_OUT_KEYWORDS)
+            .get_str("unimsg.optout_keywords")
+            or DEFAULT_OPT_OUT_KEYWORDS
         )
         return {_word_key(word) for word in param.split(",") if _word_key(word)}
 
@@ -243,17 +243,14 @@ class UnimsgMessage(models.Model):
             mail_message = message.mail_message_id
             if mail_message.model != "discuss.channel" or not mail_message.res_id:
                 continue
-            store = Store()
-            store.add(
+            channel = self.env["discuss.channel"].browse(mail_message.res_id)
+            Store(bus_channel=channel).add(
                 mail_message,
                 {
                     "unimsgStatus": message.state,
                     "unimsgDegraded": message.degraded,
                     "unimsgPlatformKey": message.platform or False,
                 },
-            )
-            self.env["discuss.channel"].browse(mail_message.res_id)._bus_send_store(
-                store
             )
 
     def _apply_opt_out_rules(self):
@@ -263,9 +260,11 @@ class UnimsgMessage(models.Model):
             return
         keyword = _word_key(html2plaintext(self.body or ""))
         opt_out = keyword in self._get_opt_out_message()
-        opt_in_allowed = self.env["ir.config_parameter"].sudo().get_param(
-            "unimsg.optin_on_inbound", "True"
-        ) not in ("False", "0", "")
+        opt_in_allowed = (
+            self.env["ir.config_parameter"]
+            .sudo()
+            .get_bool("unimsg.optin_on_inbound", True)
+        )
         if not opt_out and not opt_in_allowed:
             return
         self._set_opted_out(opt_out)
@@ -428,12 +427,12 @@ class UnimsgMessage(models.Model):
             }
         )
         self.write({"media_retry_json": False, "media_retry_after": False})
-        mail_message._bus_send_store(
+        Store(bus_channel=mail_message).add(
             mail_message,
-            {
-                "attachment_ids": Store.many(mail_message.attachment_ids.sorted("id")),
-                "body": mail_message.body,
-            },
+            lambda res: (
+                res.many("attachment_ids", "_store_attachment_fields", sort="id"),
+                res.attr("body"),
+            ),
         )
 
     @api.autovacuum
@@ -522,8 +521,7 @@ class UnimsgMessage(models.Model):
         unreachable unimsg never holds the cron past its time limit.
         """
         started = time.monotonic()
-        with_commit = not getattr(threading.current_thread(), "testing", False)
-        done = 0
+        with_commit = not modules.module.current_test
         seen = set()
         while True:
             now = fields.Datetime.now()
@@ -545,8 +543,8 @@ class UnimsgMessage(models.Model):
                 break
             seen.update(records.ids)
             records._send_message(with_commit=with_commit)
-            done += len(records)
-            self.env["ir.cron"]._notify_progress(done=done, remaining=0)
+            if with_commit:
+                self.env["ir.cron"]._commit_progress(len(records), remaining=0)
 
     def _send(self):
         """Queue the messages; never call unimsg in the caller's transaction.
@@ -1018,28 +1016,11 @@ class UnimsgMessage(models.Model):
         )[:1]
         if not member:
             return
-        notification_type = None
         if self.state == "read":
             member.write(
                 {
-                    "fetched_message_id": max(
-                        member.fetched_message_id.id, self.mail_message_id.id
-                    ),
                     "seen_message_id": self.mail_message_id.id,
                     "last_seen_dt": fields.Datetime.now(),
                 }
             )
-            notification_type = "discuss.channel.member/seen"
-        elif self.state == "delivered":
-            member.write({"fetched_message_id": self.mail_message_id.id})
-            notification_type = "discuss.channel.member/fetched"
-        if notification_type:
-            channel._bus_send(
-                notification_type,
-                {
-                    "channel_id": channel.id,
-                    "id": member.id,
-                    "last_message_id": self.mail_message_id.id,
-                    "partner_id": channel.unimsg_partner_id.id,
-                },
-            )
+        Store(bus_channel=channel).add(member, "_store_seen_fields")

@@ -19,7 +19,7 @@ class UnimsgMaCampaignCase(UnimsgMaCommon):
             {
                 "name": "Unimsg Campaign",
                 "model_id": cls.env["ir.model"]._get_id("res.partner"),
-                "domain": [("id", "in", cls.ma_partner.ids)],
+                "enroll_domain": [("id", "in", cls.ma_partner.ids)],
             }
         )
         cls.template = cls._make_ma_template()
@@ -43,9 +43,9 @@ class UnimsgMaCampaignCase(UnimsgMaCommon):
         return cls.env["marketing.activity"].create(vals)
 
     def _run_campaign(self):
-        self.campaign.sync_participants()
+        self.campaign.action_synchronize_participants()
         with self.mockUnimsgGateway():
-            self.campaign.execute_activities()
+            self.campaign.action_execute_activities()
         return self.env["marketing.trace"].search(
             [("activity_id", "=", self.activity.id)]
         )
@@ -65,7 +65,7 @@ class TestUnimsgMarketing(UnimsgMaCampaignCase):
         self.assertIn(self.group_admin, group.implied_ids)
         child = self._create_activity(
             self.campaign,
-            trigger_type="unimsg_replied",
+            trigger_type="unimsg_reply",
             parent_id=self.activity.id,
             name="Child",
         )
@@ -96,7 +96,7 @@ class TestUnimsgMarketing(UnimsgMaCampaignCase):
     def test_reply_cancels_not_replied_child(self):
         child = self._create_activity(
             self.campaign,
-            trigger_type="unimsg_not_replied",
+            trigger_type="unimsg_not_reply",
             parent_id=self.activity.id,
             name="Not replied",
             interval_number=1,
@@ -232,14 +232,14 @@ class TestUnimsgMarketing(UnimsgMaCampaignCase):
         self.assertFalse(activity.unimsg_error)
 
     def test_missing_phone_marks_trace_error(self):
-        self.ma_partner.mobile = False
+        self.ma_partner.phone = False
         traces = self._run_campaign()
         self.assertEqual(traces.state, "error")
         self.assertEqual(traces.unimsg_message_id.failure_type, "phone_invalid")
 
     def test_campaign_run_only_queues_messages(self):
         """The scheduler never waits for unimsg: the messages stay queued."""
-        self.campaign.sync_participants()
+        self.campaign.action_synchronize_participants()
         traces = self.env["marketing.trace"].search(
             [("activity_id", "=", self.activity.id)]
         )
@@ -248,7 +248,7 @@ class TestUnimsgMarketing(UnimsgMaCampaignCase):
             raise AssertionError("unimsg was called by the campaign run")
 
         with patch.object(UnimsgApi, "send_message", _forbidden):
-            self.campaign.execute_activities()
+            self.campaign.action_execute_activities()
         self.assertEqual(traces.state, "processed")
         self.assertEqual(traces.unimsg_message_id.state, "outgoing")
 
@@ -260,11 +260,11 @@ class TestUnimsgMarketing(UnimsgMaCampaignCase):
             real(composer, force_create=force_create)  # creates the messages ...
             raise RuntimeError("boom")  # ... then fails
 
-        self.campaign.sync_participants()
+        self.campaign.action_synchronize_participants()
         with patch.object(
             type(self.env["unimsg.composer"]), "_create_unimsg_messages", _boom
         ):
-            self.campaign.execute_activities()
+            self.campaign.action_execute_activities()
         traces = self.env["marketing.trace"].search(
             [("activity_id", "=", self.activity.id)]
         )
@@ -299,19 +299,19 @@ class TestUnimsgMarketing(UnimsgMaCampaignCase):
         """A rate limited message is retried: traces are neither bounced nor canceled."""
         child = self._create_activity(
             self.campaign,
-            trigger_type="unimsg_bounced",
+            trigger_type="unimsg_bounce",
             parent_id=self.activity.id,
             name="Bounce",
         )
         other = self._create_activity(
             self.campaign,
-            trigger_type="unimsg_replied",
+            trigger_type="unimsg_reply",
             parent_id=self.activity.id,
             name="Reply",
         )
-        self.campaign.sync_participants()
+        self.campaign.action_synchronize_participants()
         with self.mockUnimsgGateway(responses=[UnimsgError("(#130429) rate", 130429)]):
-            self.campaign.execute_activities()
+            self.campaign.action_execute_activities()
         trace = self.env["marketing.trace"].search(
             [("activity_id", "=", self.activity.id)]
         )
@@ -330,7 +330,7 @@ class TestUnimsgMarketing(UnimsgMaCampaignCase):
     def test_read_trigger_event(self):
         child = self._create_activity(
             self.campaign,
-            trigger_type="unimsg_not_read",
+            trigger_type="unimsg_not_open",
             parent_id=self.activity.id,
             name="Not read",
             interval_number=1,
@@ -385,13 +385,13 @@ class TestUnimsgMarketing(UnimsgMaCampaignCase):
         with self.assertRaises(ValidationError):
             self._create_activity(
                 self.campaign,
-                trigger_type="unimsg_read",
+                trigger_type="unimsg_open",
                 parent_id=ig_activity.id,
                 name="IG read",
             )
         ok = self._create_activity(
             self.campaign,
-            trigger_type="unimsg_read",
+            trigger_type="unimsg_open",
             parent_id=self.activity.id,
             name="WA read",
         )

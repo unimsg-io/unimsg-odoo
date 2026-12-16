@@ -16,6 +16,7 @@ class UnimsgWebhookCase(UnimsgFullCase):
         cls.user_salesperson = cls.user_salesperson_1
 
     def _reset_channels(self):
+        self.env.cr.flush()  # bus notifications still refer to the channels
         self.env["discuss.channel"].search([("channel_type", "=", "unimsg")]).unlink()
 
 
@@ -272,9 +273,8 @@ class TestUnimsgWebhookFlow(UnimsgWebhookCase):
             channel.channel_partner_ids,
             self.user_unimsg_admin.partner_id + new_partner,
         )
-        self.assertEqual(new_partner.mobile, "+32499123456")
+        self.assertEqual(new_partner.phone, "+32499123456")
         self.assertEqual(new_partner.name, "+32499123456")
-        self.assertFalse(new_partner.phone)
 
     def test_responsible_with_template(self):
         """Who is notified when a customer answers a template."""

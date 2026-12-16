@@ -26,7 +26,7 @@ its WhatsApp-Cloud compatible Graph API.
     "external_dependencies": {"python": ["phonenumbers"]},
     "data": [
         # data
-        "data/ir_module_category_data.xml",
+        "data/res_groups_privilege_data.xml",
         # security
         "security/res_groups.xml",
         # data
