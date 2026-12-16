@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="unimsg_template_abandoned_cart" model="unimsg.template" forcecreate="0">
+        <field name="name">Abandoned Cart</field>
+        <field name="template_name">abandoned_cart</field>
+        <field name="lang_code">en</field>
+        <field name="template_type">utility</field>
+        <field name="header_type">text</field>
+        <field name="header_text">Your cart is waiting for you!</field>
+        <field name="footer_text">Reply 'stop' to stop receiving messages</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="body">Hello {{1}},
+
+You left something in your cart. Complete your order here: {{2}}
+
+Thank you.</field>
+        <field name="variable_ids" eval="[
+            (5, 0, 0),
+            (0, 0, {
+                'name': '{{1}}',
+                'demo_value': 'John Doe',
+                'line_type': 'body',
+                'field_type': 'field',
+                'field_name': 'partner_id.name'
+            }),
+            (0, 0, {
+                'name': '{{2}}',
+                'demo_value': 'https://...',
+                'line_type': 'body',
+                'field_type': 'portal_url'
+            }),
+        ]"/>
+    </record>
+    <record id="ir_actions_server_unimsg_website_sale_setup_templates" model="ir.actions.server">
+        <field name="name">Unimsg: set up unimsg_website_sale demo templates</field>
+        <field name="model_id" ref="unimsg.model_unimsg_account"/>
+        <field name="binding_model_id" ref="unimsg.model_unimsg_account"/>
+        <field name="binding_type">action</field>
+        <field name="binding_view_types">form,list</field>
+        <field name="state">code</field>
+        <field name="code">
+for xml_id in ['unimsg_website_sale.unimsg_template_abandoned_cart']:
+    template = env.ref(xml_id, raise_if_not_found=False)
+    if template and template.status == 'draft':
+        template.write({'account_id': records[:1].id})
+        </field>
+    </record>
+</odoo>
