@@ -154,18 +154,14 @@ class UnimsgAccount(models.Model):
     templates_count = fields.Integer(compute="_compute_templates_count")
     messages_count = fields.Integer(compute="_compute_messages_count")
 
-    _sql_constraints = [
-        (
-            "phone_uid_unique",
-            "unique(phone_uid, graph_base_url)",
-            "The same phone number ID already exists",
-        ),
-        (
-            "verify_token_unique",
-            "unique(webhook_verify_token)",
-            "The webhook verify token must be unique.",
-        ),
-    ]
+    _phone_uid_unique = models.Constraint(
+        'unique(phone_uid, graph_base_url)',
+        "The same phone number ID already exists",
+    )
+    _verify_token_unique = models.Constraint(
+        'unique(webhook_verify_token)',
+        "The webhook verify token must be unique.",
+    )
 
     # ------------------------------------------------------------
     # CONSTRAINTS / COMPUTES
@@ -182,7 +178,7 @@ class UnimsgAccount(models.Model):
         allow_http = (
             self.env["ir.config_parameter"]
             .sudo()
-            .get_param("unimsg.allow_insecure_http")
+            .get_bool("unimsg.allow_insecure_http")
         )
         for account in self:
             parts = urlsplit(account.graph_base_url or "")
@@ -211,7 +207,7 @@ class UnimsgAccount(models.Model):
         the request signature is still verified with the account's App secret.
         """
         self.ensure_one()
-        secret = self.env["ir.config_parameter"].sudo().get_param("database.secret")
+        secret = self.env["ir.config_parameter"].sudo().get_str("database.secret")
         mac = hmac.new(
             (secret or "").encode(),
             msg=f"unimsg-webhook:{self.id}".encode(),
@@ -725,7 +721,7 @@ class UnimsgAccount(models.Model):
                 "https://maps.google.com/maps?q={latitude},{longitude}"
             ).format(latitude=location["latitude"], longitude=location["longitude"])
             body = Markup(
-                '<a target="_blank" href="{url}"> <i class="fa fa-map-marker"/> '
+                '<a target="_blank" href="{url}"> <i class="oi" data-icon="location_on"/> '
                 "{label} </a>"
             ).format(url=url, label=_("Location"))
             if location.get("name"):
@@ -736,7 +732,7 @@ class UnimsgAccount(models.Model):
         elif message_type == "contacts":
             body = Markup("")
             for contact in msg["contacts"]:
-                body += Markup("<i class='fa fa-address-book'/> {name} <br/>").format(
+                body += Markup("<i class='oi' data-icon='contact_page'/> {name} <br/>").format(
                     name=(contact.get("name") or {}).get("formatted_name", "")
                 )
                 for phone in contact.get("phones") or []:

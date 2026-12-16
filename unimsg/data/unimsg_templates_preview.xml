@@ -29,14 +29,14 @@
                     <t t-set="show_all_options_button" t-value="len(buttons) &gt;= 4"/>
                     <t t-foreach="filtered_buttons" t-as="button">
                         <span class="o_unimsg_message_link d-block text-center my-3">
-                            <i t-if="button.button_type == 'phone_number'" class="fa fs-5 fa-phone" role="img" aria-hidden="true"/>
-                            <i t-elif="button.button_type == 'url'" class="fa fs-5 fa-external-link" role="img" aria-hidden="true"/>
-                            <i t-else="" class="fa fs-5 fa-reply" role="img" aria-hidden="true"/>
+                            <i t-if="button.button_type == 'phone_number'" class="oi fs-5" data-icon="phone" role="img" aria-hidden="true"/>
+                            <i t-elif="button.button_type == 'url'" class="oi fs-5" data-icon="open_in_new" role="img" aria-hidden="true"/>
+                            <i t-else="" class="oi fs-5" data-icon="reply" role="img" aria-hidden="true"/>
                             <t t-out="button.name"/>
                         </span>
                     </t>
                     <span t-if="show_all_options_button" class="o_unimsg_message_link d-block text-center my-3">
-                        <i class="fa fs-5 fa-list-ul" role="img" aria-hidden="true"/> See all options
+                        <i class="oi fs-5" data-icon="format_list_bulleted" role="img" aria-hidden="true"/> See all options
                     </span>
                 </div>
             </div>

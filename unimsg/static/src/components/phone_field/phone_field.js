@@ -1,20 +1,51 @@
-import { _t } from "@web/core/l10n/translation";
-import { patch } from "@web/core/utils/patch";
-import { PhoneField, phoneField, formPhoneField } from "@web/views/fields/phone/phone_field";
-import { SendUnimsgButton } from "../unimsg_button/unimsg_button";
+import { t } from "@odoo/owl";
 
-patch(PhoneField, {
-    components: {
-        ...PhoneField.components,
-        SendUnimsgButton,
+import { _t } from "@web/core/l10n/translation";
+import { user } from "@web/core/user";
+import { useService } from "@web/core/utils/hooks";
+import { patch } from "@web/core/utils/patch";
+import { PhoneField, phoneField, phoneFieldProps } from "@web/views/fields/phone/phone_field";
+
+phoneFieldProps.enableUnimsgButton = t.boolean().optional(true);
+
+patch(PhoneField.prototype, {
+    setup() {
+        super.setup();
+        this.action = useService("action");
     },
-    defaultProps: {
-        ...PhoneField.defaultProps,
-        enableUnimsgButton: true,
+    get actionButtons() {
+        if (!this.props.enableUnimsgButton || !this.value) {
+            return super.actionButtons;
+        }
+        return [
+            ...super.actionButtons,
+            { icon: "forum", name: _t("Unimsg"), onSelected: () => this.openUnimsgComposer() },
+        ];
     },
-    props: {
-        ...PhoneField.props,
-        enableUnimsgButton: { type: Boolean, optional: true },
+    async openUnimsgComposer() {
+        const { record, name } = this.props;
+        await record.save();
+        this.action.doAction(
+            {
+                type: "ir.actions.act_window",
+                target: "new",
+                name: _t("Send Unimsg Message"),
+                res_model: "unimsg.composer",
+                views: [[false, "form"]],
+                context: {
+                    ...user.context,
+                    active_model: record.resModel,
+                    active_id: record.resId,
+                    default_phone: record.data[name],
+                },
+            },
+            {
+                onClose: () => {
+                    record.load();
+                    record.model.notify();
+                },
+            }
+        );
     },
 });
 
@@ -36,4 +67,3 @@ const patchDescr = {
 };
 
 patch(phoneField, patchDescr);
-patch(formPhoneField, patchDescr);

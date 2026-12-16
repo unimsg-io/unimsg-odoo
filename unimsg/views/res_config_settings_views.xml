@@ -8,7 +8,7 @@
             <setting id="tenor_api_key" position="before">
                 <setting id="module_unimsg" string="Unimsg" help="Send and receive messages on WhatsApp, Telegram, Instagram, Bale, Rubika, Eitaa and live chat through unimsg.">
                     <div class="mt16">
-                        <button name="%(unimsg.unimsg_account_action)d" string="Configure Unimsg Accounts" type="action" class="oe_link" icon="oi-arrow-right"/>
+                        <button name="%(unimsg.unimsg_account_action)d" string="Configure Unimsg Accounts" type="action" class="oe_link" icon="east"/>
                     </div>
                 </setting>
             </setting>

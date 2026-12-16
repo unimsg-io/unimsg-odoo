@@ -8,14 +8,37 @@
     object-fit: contain;
 }
 
-// The unimsg logo as an icon: replaces the generic speech bubble everywhere a
-// Discuss "unimsg" entry is drawn (sidebar category, messaging menu, buttons).
+// The unimsg logo as an icon: replaces the generic speech bubble
+// in the messaging menu and on the smart buttons.
 .o-unimsg-logoIcon {
     display: inline-block;
     inline-size: 1em;
     block-size: 1em;
     vertical-align: -0.125em;
-    background: url("/unimsg/static/img/logo/unimsg.svg") center / contain no-repeat;
+    background-image: url("/unimsg/static/img/logo/unimsg.svg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+// Tab of the messaging menu: core pads the icon and owns its background.
+.o-mail-MessagingMenu-tabIcon.o-unimsg-logoIcon {
+    display: block;
+    block-size: auto;
+
+    &::before {
+        content: "";
+        display: block;
+        block-size: 1em;
+        background: url("/unimsg/static/img/logo/unimsg.svg") center / contain no-repeat;
+    }
+}
+
+// Badge in the corner of an avatar: core sizes every image of the header.
+.o-mail-DiscussAvatar .o-unimsg-platformIcon {
+    display: block !important;
+    inline-size: 14px !important;
+    block-size: 14px !important;
 }
 
 // Smart buttons: the logo is a compact 20px mark, not a full-size stat icon.

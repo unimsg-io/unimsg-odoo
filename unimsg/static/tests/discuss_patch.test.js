@@ -2,13 +2,13 @@ import {
     SIZES,
     click,
     contains,
-    insertText,
     openDiscuss,
     patchUiSize,
     start,
     startServer,
 } from "@mail/../tests/mail_test_helpers";
 import { describe, test } from "@odoo/hoot";
+import { waitFor } from "@odoo/hoot-dom";
 import { Command, serverState } from "@web/../tests/web_test_helpers";
 import { defineUnimsgModels } from "@unimsg/../tests/unimsg_test_helpers";
 
@@ -17,18 +17,52 @@ defineUnimsgModels();
 
 test("Basic topbar rendering for whatsapp channels", async () => {
     const pyEnv = await startServer();
+    const whatasspUser = pyEnv["res.partner"].create({ name: "Branden Freeman" });
     const channelId = pyEnv["discuss.channel"].create({
-        name: "WhatsApp 1",
+        channel_member_ids: [
+            Command.create({ partner_id: serverState.partnerId }),
+            Command.create({ partner_id: whatasspUser }),
+        ],
         channel_type: "unimsg",
+        name: "WhatsApp 1",
+        unimsg_partner_id: whatasspUser,
     });
     await start();
     await openDiscuss(channelId);
-    await contains(".o-mail-Discuss-header .o-mail-ThreadIcon img.o-unimsg-platformIcon[title='WhatsApp']");
-    await contains(".o-mail-Discuss-threadName", { value: "WhatsApp 1" });
-    await contains(".o-mail-Discuss-header button[title='Invite People']");
-    await contains(".o-mail-Discuss-header button[name='member-list']");
-    await contains(".o-mail-Discuss-header button[name='call']", { count: 0 });
-    await contains(".o-mail-Discuss-header button[name='settings']", { count: 0 });
+    await contains(
+        ".o-mail-DiscussContent-header .o-mail-ThreadIcon.o-unimsg-platformIcon[title='WhatsApp']",
+    );
+    await contains(".o-mail-DiscussContent-threadName", { value: "WhatsApp 1" });
+    await waitFor(".o-mail-DiscussContent-header button:count(5)");
+    await contains(".o-mail-DiscussContent-header button:eq(0)[title='Mute Conversation']");
+    await contains(".o-mail-DiscussContent-header button:eq(1)[title='Search Messages']");
+    await contains(".o-mail-DiscussContent-header button:eq(2)[title='Attachments']");
+    await contains(".o-mail-DiscussContent-header button:eq(3)[title='Pinned Messages']");
+    await contains(".o-mail-DiscussContent-header button:eq(4)[title='Members']");
+});
+
+test("whatsapp conversations: basic actions rendering", async () => {
+    const pyEnv = await startServer();
+    const whatsappUser = pyEnv["res.partner"].create({ name: "Branden Freeman" });
+    const channelId = pyEnv["discuss.channel"].create({
+        channel_member_ids: [
+            Command.create({ partner_id: serverState.partnerId }),
+            Command.create({ partner_id: whatsappUser }),
+        ],
+        channel_type: "unimsg",
+        name: "WhatsApp 1",
+        unimsg_partner_id: whatsappUser,
+    });
+    await start();
+    await openDiscuss(channelId);
+    await contains(".o-mail-DiscussContent-threadName", { value: "WhatsApp 1" });
+    await click("[title='Chat Actions']");
+    await contains(".o-dropdown-item", { count: 5 });
+    await contains(".o-dropdown-item:text('Invite People')");
+    await contains(".o-dropdown-item:text('Add to Favorites')");
+    await contains(".o-dropdown-item:text('Mute Conversation')");
+    await contains(".o-dropdown-item:text('View Recordings')");
+    await contains(".o-dropdown-item:text('Hide Until New Message')");
 });
 
 test("Invite users into whatsapp channel", async () => {
@@ -41,9 +75,10 @@ test("Invite users into whatsapp channel", async () => {
     pyEnv["res.users"].create({ partner_id: partnerId });
     await start();
     await openDiscuss(channelId);
-    await click(".o-mail-Discuss-header button[title='Invite People']");
+    await contains(".o-discuss-ChannelMemberList"); // wait for auto-open of this panel
+    await click("button[title='Add People']");
     await click(".o-discuss-ChannelInvitation-selectable");
-    await click("button[title='Invite']:enabled");
+    await click(".o-discuss-ChannelInvitation button:text('Invite'):enabled");
     await contains(".o_mail_notification", { text: "invited WhatsApp User to the channel" });
 });
 
@@ -63,9 +98,9 @@ test("Shows whatsapp user in member list", async () => {
     await openDiscuss(channelId);
     await contains(".o-discuss-ChannelMember.cursor-pointer", { text: "Mitchell Admin" });
     await contains(".o-discuss-ChannelMemberList h6", { text: "Contact" });
-    await contains(".o-discuss-ChannelMember:not(.cursor-pointer)", {
+    await contains(".o-discuss-ChannelMember.cursor-pointer", {
         text: "WhatsApp Partner",
-        contains: [".o-mail-ImStatus [title='WhatsApp User']"],
+        contains: ["img.o-unimsg-platformIcon[title='WhatsApp User']"],
     });
 });
 
@@ -79,7 +114,7 @@ test("Mobile has WhatsApp category", async () => {
     await contains(".o-mail-NotificationItem", { text: "WhatsApp 1" });
 });
 
-test('"Search conversation" item selection opens WhatsApp channel', async () => {
+test("Can search whatsapp conversations on mobile", async () => {
     const pyEnv = await startServer();
     pyEnv["discuss.channel"].create({
         name: "slytherins",
@@ -89,8 +124,33 @@ test('"Search conversation" item selection opens WhatsApp channel', async () => 
     await start();
     await openDiscuss();
     await click("button", { text: "Unimsg" });
-    await click("button", { text: "Search conversation" });
-    await insertText("input[placeholder='Search conversation']", "slytherins");
-    await click(".o-mail-ChannelSelector-suggestion");
+    await click(".o-mail-DiscussSearch-inputContainer");
+    await click(".o-mail-NotificationItem-name:text(slytherins)");
     await contains(".o-mail-ChatWindow-header div[title='slytherins']");
+});
+
+test("open whatsapp user's partner profile", async () => {
+    const pyEnv = await startServer();
+    const partner = pyEnv["res.partner"].create({ name: "Branden Freeman" });
+    const channel = pyEnv["discuss.channel"].create({
+        channel_member_ids: [
+            Command.create({ partner_id: serverState.partnerId }),
+            Command.create({ partner_id: partner }),
+        ],
+        channel_type: "unimsg",
+        unimsg_partner_id: partner,
+    });
+    pyEnv["mail.message"].create({
+        author_id: partner,
+        model: "discuss.channel",
+        message_type: "unimsg_message",
+        body: "<p>HELLO</p>",
+        res_id: channel,
+    });
+
+    await start();
+    await openDiscuss(channel);
+    await click(".o-mail-Message-author");
+    await click("button:text('View Profile')");
+    await contains("div.o_field_widget input:value(Branden Freeman)");
 });

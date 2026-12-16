@@ -3,7 +3,6 @@
  * `svg` is the full brand artwork (static/img/platforms); `small` is a flat
  * glyph tuned for 12-24px (static/img/platforms/small), used in the chatter, the
  * thread lists and forms. Platforms without a `small` file use `svg` for both.
- * `icon` is a FontAwesome fallback for unknown platforms.
  */
 const IMG = "unimsg/static/img/platforms";
 export const PLATFORMS = {
@@ -19,8 +18,6 @@ export const PLATFORMS = {
 const FALLBACK = {
     label: "Unimsg",
     svg: "unimsg/static/img/logo/unimsg.svg",
-    icon: "o-unimsg-logoIcon",
-    color: "",
     maxAttachments: 1,
     window: false,
     reactions: false,
@@ -28,11 +25,11 @@ const FALLBACK = {
 
 /**
  * @param {string|false|undefined} key
- * @returns {typeof FALLBACK & {key: string, svg?: string, small?: string, src: string, smallSrc: string}}
+ * @returns {typeof FALLBACK & {key: string, small?: string, src: string, smallSrc: string}}
  */
 export function getPlatform(key) {
     const platform = PLATFORMS[key] || FALLBACK;
-    const src = platform.svg ? `/${platform.svg}` : "";
+    const src = `/${platform.svg}`;
     const smallSrc = platform.small ? `/${platform.small}` : src;
     return { key: key || "", ...platform, src, smallSrc };
 }

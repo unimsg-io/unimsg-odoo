@@ -29,8 +29,8 @@ class TestFakeGraph(UnimsgCommon, MockIncomingUnimsg):
             phone_uid="3101", waba_uid="2101", token="tok_fake"
         ).start()
         cls.addClassCleanup(cls.server.stop)
-        cls.env["ir.config_parameter"].sudo().set_param(
-            "unimsg.allow_insecure_http", "True"
+        cls.env["ir.config_parameter"].sudo().set_bool(
+            "unimsg.allow_insecure_http", True
         )
         cls.fake = cls.env["unimsg.account"].create(
             {
@@ -262,7 +262,7 @@ class TestFakeGraph(UnimsgCommon, MockIncomingUnimsg):
         self.assertFalse(message.media_retry_json)
         mail_message = channel.message_ids[0]
         self.assertEqual(len(mail_message.attachment_ids), 1)
-        self.assertEqual(mail_message.attachment_ids.raw, PNG)
+        self.assertEqual(mail_message.attachment_ids.raw.content, PNG)
         self.assertIn("look", mail_message.body)
         self.assertNotIn("unavailable", mail_message.body)
 
@@ -294,10 +294,10 @@ class TestFakeGraph(UnimsgCommon, MockIncomingUnimsg):
         message = self.env["unimsg.message"].search([("msg_uid", "=", "wamid.fw1")])
         self.assertTrue(message.forwarded)
         store = Store()
-        message.mail_message_id._to_store(store)
+        store.add(message.mail_message_id, "_store_message_fields")
         record = next(
             r
-            for r in store.get_result()["mail.message"]
+            for r in store._build_result()["mail.message"]
             if r["id"] == message.mail_message_id.id
         )
         self.assertTrue(record["unimsgForwarded"], "the front end gets the badge")

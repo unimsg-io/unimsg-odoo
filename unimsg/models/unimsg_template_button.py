@@ -45,13 +45,10 @@ class UnimsgTemplateButton(models.Model):
         copy=True,
     )
 
-    _sql_constraints = [
-        (
-            "unique_name_per_template",
-            "UNIQUE(name, template_id)",
-            "Button names must be unique in a given template",
-        )
-    ]
+    _unique_name_per_template = models.Constraint(
+        "UNIQUE(name, template_id)",
+        "Button names must be unique in a given template",
+    )
 
     @api.depends("button_type", "call_number")
     def _compute_has_invalid_number(self):

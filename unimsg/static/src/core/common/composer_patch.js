@@ -8,18 +8,15 @@ patch(Composer.prototype, {
     setup() {
         super.setup();
         this.composerDisableCheckTimeout = null;
-        useEffect(
-            () => {
-                clearTimeout(this.composerDisableCheckTimeout);
-                this.checkComposerDisabled();
-            },
-            () => [this.thread?.unimsg_channel_valid_until, this.thread?.unimsg_window_enforced]
-        );
+        useEffect(() => {
+            clearTimeout(this.composerDisableCheckTimeout);
+            this.checkComposerDisabled();
+        });
         onWillDestroy(() => clearTimeout(this.composerDisableCheckTimeout));
     },
 
     get isUnimsgThread() {
-        return this.thread?.channel_type === "unimsg";
+        return this.thread?.channel?.channel_type === "unimsg";
     },
 
     get isUnimsgInactive() {
@@ -30,7 +27,7 @@ patch(Composer.prototype, {
         if (this.isUnimsgInactive && this.props.composer.threadExpired) {
             return _t(
                 "Can't send message as it has been %s hours since the last message of the User.",
-                this.thread.window_hours || 24
+                this.thread.channel.window_hours || 24
             );
         }
         return super.placeholder;
@@ -40,14 +37,13 @@ patch(Composer.prototype, {
         if (!this.isUnimsgThread) {
             return;
         }
-        if (!this.thread.unimsgWindowActive) {
+        if (!this.thread.channel.unimsgWindowActive) {
             // No reply window on this platform: never disable.
             this.state.active = true;
             this.props.composer.threadExpired = false;
             return;
         }
-        const datetime = this.thread.unimsgChannelValidUntilDatetime;
-        const delta = datetime.ts - Date.now();
+        const delta = this.thread.channel.unimsg_channel_valid_until.ts - Date.now();
         if (delta <= 0) {
             this.state.active = false;
             this.props.composer.threadExpired = true;
@@ -62,11 +58,22 @@ patch(Composer.prototype, {
         }
     },
 
-    get hasSendButtonNonEditing() {
-        if (this.isUnimsgInactive) {
-            return false;
-        }
-        return super.hasSendButtonNonEditing;
+    get areAllActionsDisabled() {
+        return super.areAllActionsDisabled || this.isUnimsgInactive;
+    },
+
+    get allowUpload() {
+        return (
+            super.allowUpload &&
+            !(
+                this.isUnimsgThread &&
+                this.props.composer.attachments.length >= this.unimsgMaxAttachments
+            )
+        );
+    },
+
+    get isMultiUpload() {
+        return super.isMultiUpload && !(this.isUnimsgThread && this.unimsgMaxAttachments === 1);
     },
 
     /** @override */
@@ -75,7 +82,7 @@ patch(Composer.prototype, {
     },
 
     get unimsgMaxAttachments() {
-        return this.thread?.unimsgPlatform.maxAttachments ?? 1;
+        return this.thread?.channel?.unimsgPlatform.maxAttachments ?? 1;
     },
 
     onDropFile(ev) {

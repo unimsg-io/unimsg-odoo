@@ -7,6 +7,6 @@ class AccountPayment(models.Model):
     def _get_unimsg_safe_fields(self) -> set:
         """Fields a non-admin template author may use."""
         return {
-            "partner_id.mobile",
+            "partner_id.phone",
             "currency_id.symbol",
         }

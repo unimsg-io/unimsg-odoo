@@ -45,13 +45,10 @@ class UnimsgTemplateVariable(models.Model):
         string="Sample Value", default="Sample Value", required=True
     )
 
-    _sql_constraints = [
-        (
-            "name_type_template_unique",
-            "UNIQUE(name, line_type, template_id, button_id)",
-            "Variable names must be unique for a given template",
-        ),
-    ]
+    _name_type_template_unique = models.Constraint(
+        "UNIQUE(name, line_type, template_id, button_id)",
+        "Variable names must be unique for a given template",
+    )
 
     @api.constrains("field_type", "demo_value", "button_id")
     def _check_demo_values(self):
@@ -181,7 +178,7 @@ class UnimsgTemplateVariable(models.Model):
             if variable.field_type == "user_name":
                 value = user.name
             elif variable.field_type == "user_mobile":
-                value = user.mobile
+                value = user.phone
             elif variable.field_type == "field":
                 value = variable._find_value_from_field_chain(record)
             elif variable.field_type == "portal_url":

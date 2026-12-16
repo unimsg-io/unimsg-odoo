@@ -2,7 +2,8 @@ import json
 import logging
 
 from odoo import _, api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessError, ValidationError
+from odoo.fields import Domain
 from odoo.tools import SQL
 
 _logger = logging.getLogger(__name__)
@@ -10,13 +11,13 @@ _logger = logging.getLogger(__name__)
 UNIMSG_TRIGGERS = [
     ("unimsg_click", "Unimsg: clicked"),
     ("unimsg_not_click", "Unimsg: not clicked"),
-    ("unimsg_read", "Unimsg: read"),
-    ("unimsg_not_read", "Unimsg: not read"),
-    ("unimsg_replied", "Unimsg: replied"),
-    ("unimsg_not_replied", "Unimsg: not replied"),
-    ("unimsg_bounced", "Unimsg: message bounced"),
+    ("unimsg_open", "Unimsg: read"),
+    ("unimsg_not_open", "Unimsg: not read"),
+    ("unimsg_reply", "Unimsg: replied"),
+    ("unimsg_not_reply", "Unimsg: not replied"),
+    ("unimsg_bounce", "Unimsg: message bounced"),
 ]
-READ_TRIGGERS = ("unimsg_read", "unimsg_not_read")
+READ_TRIGGERS = ("unimsg_open", "unimsg_not_open")
 # Message states, from the earliest; each state implies the following ones.
 STATE_LADDER = ["sent", "delivered", "read", "replied"]
 
@@ -25,7 +26,7 @@ class MarketingActivity(models.Model):
     _inherit = "marketing.activity"
 
     activity_type = fields.Selection(
-        selection_add=[("unimsg", "Unimsg Message")], ondelete={"unimsg": "cascade"}
+        selection_add=[("unimsg", "Unimsg Message")], ondelete={"unimsg": "set structure"}
     )
     unimsg_template_id = fields.Many2one(
         "unimsg.template",
@@ -37,10 +38,16 @@ class MarketingActivity(models.Model):
     )
     trigger_type = fields.Selection(
         selection_add=UNIMSG_TRIGGERS,
-        ondelete={key: "cascade" for key, _label in UNIMSG_TRIGGERS},
+        ondelete={
+            key: lambda recs: recs._set_default_trigger_type()
+            for key, _label in UNIMSG_TRIGGERS
+        },
     )
     trigger_category = fields.Selection(
         selection_add=[("unimsg", "Unimsg")], compute="_compute_trigger_category"
+    )
+    trigger_category_ui = fields.Selection(
+        selection_add=[("unimsg", "Unimsg")], compute="_compute_trigger_category_ui"
     )
     unimsg_error = fields.Boolean(compute="_compute_unimsg_error", store=True)
     unimsg_read_receipts = fields.Boolean(
@@ -48,6 +55,40 @@ class MarketingActivity(models.Model):
         compute="_compute_unimsg_read_receipts",
         help="Whether the platform of the template reports delivered/read states.",
     )
+
+    def _get_allowed_triggering_activity_types(self):
+        return super()._get_allowed_triggering_activity_types() + ["unimsg"]
+
+    def _search_can_be_triggering_activity(self, operator, value):
+        domain = Domain("activity_type", "=", "unimsg")
+        if (operator == "=" and False in value) or (operator == "!=" and True in value):
+            domain = ~domain
+        return domain | super()._search_can_be_triggering_activity(operator, value)
+
+    @api.depends("activity_type", "unimsg_template_id")
+    def _compute_name(self):
+        unimsg_activities = self.filtered(lambda a: a.activity_type == "unimsg")
+        super(MarketingActivity, self - unimsg_activities)._compute_name()
+        for activity in unimsg_activities:
+            template_name = activity.unimsg_template_id.name
+            activity.name = (
+                _("Send Unimsg: %(template_name)s", template_name=template_name)
+                if template_name
+                else _("Send Unimsg")
+            )
+
+    @api.depends("triggering_activity_id.unimsg_template_id")
+    def _compute_allowed_trigger_type_ui(self):
+        """Do not offer read triggers when the platform has no read receipts."""
+        super()._compute_allowed_trigger_type_ui()
+        for activity in self:
+            parent = activity.triggering_activity_id
+            if parent.unimsg_template_id and not parent.unimsg_read_receipts:
+                activity.allowed_trigger_type_ui = [
+                    key
+                    for key in activity.allowed_trigger_type_ui
+                    if key not in ("open", "not_open")
+                ]
 
     @api.depends("activity_type")
     def _compute_mass_mailing_id(self):
@@ -91,11 +132,11 @@ class MarketingActivity(models.Model):
     def _compute_unimsg_template_id(self):
         self.filtered(lambda a: a.activity_type != "unimsg").unimsg_template_id = False
 
-    @api.constrains("trigger_type", "parent_id")
+    @api.constrains("trigger_type", "parent_id", "triggering_activity_id")
     def _check_unimsg_read_trigger(self):
         """Read triggers need a platform that reports read receipts."""
         for activity in self.filtered(lambda a: a.trigger_type in READ_TRIGGERS):
-            parent = activity.parent_id
+            parent = activity.triggering_activity_id
             if parent.unimsg_template_id and not parent.unimsg_read_receipts:
                 raise ValidationError(
                     _(
@@ -105,9 +146,6 @@ class MarketingActivity(models.Model):
                         activity=activity.name,
                     )
                 )
-
-    def _get_activity_summary_dependencies(self):
-        return super()._get_activity_summary_dependencies() + ["unimsg_template_id"]
 
     def _get_full_statistics(self):
         unimsg_activities = self.filtered(lambda a: a.activity_type == "unimsg")
@@ -154,16 +192,48 @@ class MarketingActivity(models.Model):
 
     def _get_reschedule_trigger_types(self):
         return super()._get_reschedule_trigger_types() | {
-            "unimsg_not_read",
-            "unimsg_not_replied",
+            "unimsg_not_open",
+            "unimsg_not_reply",
             "unimsg_not_click",
         }
 
+    def _get_implied_processed_events(self):
+        return super()._get_implied_processed_events() | {
+            "unimsg_open": {"unimsg_open"},
+            "unimsg_click": {"unimsg_open", "unimsg_click"},
+            "unimsg_reply": {"unimsg_open", "unimsg_click", "unimsg_reply"},
+            "unimsg_bounce": {"unimsg_bounce"},
+        }
+
+    def _get_opposite_trigger_types(self):
+        """(trigger fired) -> (triggers it makes pointless, reason)."""
+        not_bounced = [key for key, _label in UNIMSG_TRIGGERS if key != "unimsg_bounce"]
+        return super()._get_opposite_trigger_types() | {
+            "unimsg_open": (["unimsg_not_open"], _("Parent message was read")),
+            "unimsg_reply": (["unimsg_not_reply"], _("Parent message was replied to")),
+            "unimsg_click": (["unimsg_not_click"], _("Parent message was clicked")),
+            "unimsg_bounce": (
+                [*not_bounced, "activity"],
+                _("Parent message was bounced"),
+            ),
+            "unimsg_not_open": (["unimsg_open"], ""),
+            "unimsg_not_reply": (["unimsg_reply"], ""),
+            "unimsg_not_click": (["unimsg_click"], ""),
+        }
+
     def _execute_unimsg(self, traces):
-        """Send the template of the activity to the records of ``traces``."""
+        """Send the template of the activity to the records of ``traces``.
+
+        :return: the traces processed without error
+        """
         self.ensure_one()
+        if not self.env.is_superuser() and not self.env.user.has_group(
+            "marketing_automation.group_marketing_automation_user"
+        ):
+            raise AccessError(
+                _("Only marketing automation users can run this activity.")
+            )
         res_ids = [res_id for res_id in set(traces.mapped("res_id")) if res_id]
-        now = self.env.cr.now()
         template = self.unimsg_template_id
         try:
             # one savepoint: a failure leaves no half-created messages behind
@@ -197,37 +267,16 @@ class MarketingActivity(models.Model):
             _logger.warning(
                 "Marketing Automation: activity <%s> failed to send: %s", self.id, err
             )
-            traces.write(
-                {
-                    "state": "error",
-                    "schedule_date": now,
-                    "state_msg": _("Exception in Unimsg Marketing: %s", err),
-                }
-            )
-            return True
+            traces.action_set_error(_("Exception in Unimsg Marketing: %s", err))
+            return self.env["marketing.trace"]
 
         cancelled = traces.filtered(lambda t: t.unimsg_message_id.state == "cancel")
         failed = traces.filtered(lambda t: t.unimsg_message_id.state == "error")
-        if cancelled:
-            cancelled.write(
-                {
-                    "state": "canceled",
-                    "schedule_date": now,
-                    "state_msg": _("Message canceled"),
-                }
-            )
-        if failed:
-            failed.write(
-                {
-                    "state": "error",
-                    "schedule_date": now,
-                    "state_msg": _("Message failed"),
-                }
-            )
         done = traces - cancelled - failed
-        if done:
-            done.write({"state": "processed", "schedule_date": now})
-        return True
+        cancelled.action_set_canceled(_("Message canceled"))
+        failed.action_set_error(_("Message failed"))
+        done.action_set_processed()
+        return done
 
     def action_view_sent_unimsg(self):
         return self._action_view_documents_filtered_unimsg("sent")

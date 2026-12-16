@@ -6,7 +6,7 @@
         <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='mobile']" position="after">
-                <button name="action_send_unimsg" icon="fa-comments fa-lg" type="object" class="btn-link" title="Unimsg" invisible="not mobile"/>
+                <button name="action_send_unimsg" icon="forum" icon_class="oi-lg" type="object" class="btn-link" title="Unimsg" invisible="not mobile"/>
             </xpath>
         </field>
     </record>

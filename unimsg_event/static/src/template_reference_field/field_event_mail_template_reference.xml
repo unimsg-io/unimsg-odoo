@@ -2,7 +2,7 @@
 <templates xml:space="preserve">
     <t t-inherit="event.mailTemplateReferenceField" t-inherit-mode="extension">
         <xpath expr="//span[hasclass('event_template_reference_mail')]" position="after">
-            <span class="o_unimsg_event_template_icon fa fa-solid fa-comments" t-if="relation === 'unimsg.template'"/>
+            <span class="o_unimsg_event_template_icon oi" data-icon="forum" t-if="relation === 'unimsg.template'"/>
         </xpath>
     </t>
 </templates>

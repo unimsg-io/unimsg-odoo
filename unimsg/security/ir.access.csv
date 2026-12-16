@@ -1,0 +1,27 @@
+id,name,model_id,group_id/id,operation,domain
+access_ir_model_unimsg_admin,access.ir.model.unimsg.admin,ir.model,unimsg.group_unimsg_admin,r,
+access_unimsg_account_user,access.unimsg.account.user,unimsg.account,base.group_user,r,
+access_unimsg_account_system_admin,access.unimsg.account.system.admin,unimsg.account,base.group_system,crud,
+access_unimsg_account_administrator,access.unimsg.account.admin,unimsg.account,unimsg.group_unimsg_admin,cru,
+security_rule_unimsg_account,Unimsg Account: Restrict to Allowed Companies,unimsg.account,,crud,"[('allowed_company_ids', 'in', company_ids)]"
+access_unimsg_composer_user,access.unimsg.composer,unimsg.composer,base.group_user,crud,
+security_rule_unimsg_composer,Unimsg Composer: Restrict to Own,unimsg.composer,,crud,"[('create_uid', '=', user.id)]"
+security_rule_unimsg_message_admin,Unimsg Message: Un-restrict for Unimsg Admins,unimsg.message,unimsg.group_unimsg_admin,crud,
+security_rule_unimsg_message_user,Unimsg Message: Restrict to Own,unimsg.message,base.group_user,cru,"[('create_uid', '=', user.id)]"
+access_unimsg_preview_user,access.unimsg.preview,unimsg.preview,base.group_user,crud,
+security_rule_unimsg_preview,Unimsg Preview: Restrict to Own,unimsg.preview,,crud,"[('create_uid', '=', user.id)]"
+security_rule_unimsg_template_admin,Unimsg Template: Un-restrict for Unimsg Admins,unimsg.template,unimsg.group_unimsg_admin,crud,
+security_rule_unimsg_template_user,Unimsg Template: Restrict to Allowed Users,unimsg.template,base.group_user,r,"['|', ('allowed_user_ids', '=', False), ('allowed_user_ids', '=', user.id)]"
+security_rule_unimsg_template,Unimsg Template: Restrict to Allowed Companies,unimsg.template,,crud,"['|', ('account_id', '=', False), ('account_id.allowed_company_ids', 'in', company_ids)]"
+security_rule_unimsg_template_button_admin,Unimsg Template Button: Un-restrict for Unimsg Admins,unimsg.template.button,unimsg.group_unimsg_admin,crud,
+security_rule_unimsg_template_button_user,Unimsg Template Button: Restrict to Allowed Users,unimsg.template.button,base.group_user,r,"['|', ('template_id.allowed_user_ids', '=', False), ('template_id.allowed_user_ids', '=', user.id)]"
+security_rule_unimsg_template_button,Unimsg Template Button: Restrict to Allowed Companies,unimsg.template.button,,crud,"['|', ('template_id.account_id', '=', False), ('template_id.account_id.allowed_company_ids', 'in', company_ids)]"
+security_rule_unimsg_template_variable_admin,Unimsg Template Variable: Un-restrict for Unimsg Admins,unimsg.template.variable,unimsg.group_unimsg_admin,crud,
+security_rule_unimsg_template_variable_user,Unimsg Template Variable: Restrict to Allowed Users,unimsg.template.variable,base.group_user,r,"['|', ('template_id.allowed_user_ids', '=', False), ('template_id.allowed_user_ids', '=', user.id)]"
+security_rule_unimsg_template_variable,Unimsg Template Variable: Restrict to Allowed Companies,unimsg.template.variable,,crud,"['|', ('template_id.account_id', '=', False), ('template_id.account_id.allowed_company_ids', 'in', company_ids)]"
+access_unimsg_contact_identity_user,access.unimsg.contact.identity.user,unimsg.contact.identity,base.group_user,r,
+access_unimsg_contact_identity_administrator,access.unimsg.contact.identity.admin,unimsg.contact.identity,unimsg.group_unimsg_admin,crud,
+security_rule_unimsg_identity,Unimsg Identity: Restrict to Allowed Companies,unimsg.contact.identity,,crud,"[('account_id.allowed_company_ids', 'in', company_ids)]"
+access_unimsg_webhook_event_administrator,access.unimsg.webhook.event.admin,unimsg.webhook.event,unimsg.group_unimsg_admin,ru,
+access_unimsg_platform_user,access.unimsg.platform.user,unimsg.platform,base.group_user,r,
+access_unimsg_platform_system_admin,access.unimsg.platform.system.admin,unimsg.platform,base.group_system,crud,

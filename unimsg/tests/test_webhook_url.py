@@ -89,7 +89,7 @@ class TestWebhookUrl(UnimsgCommon, MockIncomingUnimsg, HttpCase):
         self.assertEqual(res.status_code, 403)
 
     def test_registration_sends_the_account_url(self):
-        self.env["ir.config_parameter"].sudo().set_param(
+        self.env["ir.config_parameter"].sudo().set_str(
             "web.base.url", "https://odoo.example.com"
         )
         sent = {}
@@ -110,7 +110,7 @@ class TestWebhookUrl(UnimsgCommon, MockIncomingUnimsg, HttpCase):
     def test_register_refuses_a_non_https_callback(self):
         from odoo.exceptions import UserError
 
-        self.env["ir.config_parameter"].sudo().set_param(
+        self.env["ir.config_parameter"].sudo().set_str(
             "web.base.url", "http://localhost:8069"
         )
         with self.assertRaisesRegex(UserError, "HTTPS"):

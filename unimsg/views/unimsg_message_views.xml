@@ -19,8 +19,8 @@
                 <field name="degraded" optional="hide"/>
                 <field name="failure_type" optional="hide"/>
                 <field name="failure_reason" optional="hide"/>
-                <button name="button_resend" string="Retry" type="object" icon="fa-repeat" invisible="state not in ['error', 'cancel']"/>
-                <button name="button_cancel_send" string="Cancel" type="object" icon="fa-times-circle" invisible="state != 'outgoing'"/>
+                <button name="button_resend" string="Retry" type="object" icon="redo" invisible="state not in ['error', 'cancel']"/>
+                <button name="button_cancel_send" string="Cancel" type="object" icon="cancel" invisible="state != 'outgoing'"/>
             </list>
         </field>
     </record>
@@ -85,12 +85,12 @@
                 <filter string="Failed Messages" name="filter_state_error" domain="[('state', '=', 'error')]"/>
                 <filter string="Degraded" name="filter_degraded" domain="[('degraded', '=', True)]"/>
                 <separator/>
-                <filter string="Last Week" name="last_week" domain="[('create_date', '&gt;=', (context_today() - datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
-                <filter string="Last Month" name="last_month" domain="[('create_date', '&gt;=', (context_today() - datetime.timedelta(days=30)).strftime('%Y-%m-%d'))]"/>
-                <filter string="Last Year" name="last_year" domain="[('create_date', '&gt;=', (context_today() - datetime.timedelta(days=365)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Last Week" name="last_week" domain="[('create_date', '&gt;=', 'today -7d')]"/>
+                <filter string="Last Month" name="last_month" domain="[('create_date', '&gt;=', 'today -30d')]"/>
+                <filter string="Last Year" name="last_year" domain="[('create_date', '&gt;=', 'today -365d')]"/>
                 <separator/>
                 <filter string="Create Date" name="filter_create_date" date="create_date"/>
-                <group string="Group By">
+                <group>
                     <filter string="Sent To" name="groupby_recipient" context="{'group_by': 'recipient'}"/>
                     <filter string="State" name="groupby_state" context="{'group_by': 'state'}"/>
                     <filter string="Template" name="groupby_template_id" context="{'group_by': 'template_id'}"/>

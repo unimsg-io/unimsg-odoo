@@ -30,10 +30,7 @@ class UnimsgContactIdentity(models.Model):
     last_inbound_at = fields.Datetime()
     opted_out = fields.Boolean(default=False)
 
-    _sql_constraints = [
-        (
-            "account_identifier_unique",
-            "unique(account_id, identifier)",
-            "This identifier already exists on the account.",
-        ),
-    ]
+    _account_identifier_unique = models.Constraint(
+        'unique(account_id, identifier)',
+        "This identifier already exists on the account.",
+    )

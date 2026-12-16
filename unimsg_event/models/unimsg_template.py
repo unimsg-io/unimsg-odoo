@@ -1,5 +1,5 @@
 from odoo import api, models
-from odoo.osv import expression
+from odoo.fields import Domain
 
 
 class UnimsgTemplate(models.Model):
@@ -14,7 +14,7 @@ class UnimsgTemplate(models.Model):
         templates of ``event.registration`` are found.
         """
         if self.env.context.get("filter_template_on_event"):
-            domain = expression.AND(
+            domain = Domain.AND(
                 [
                     [("model", "=", "event.registration")],
                     [("status", "=", "approved")],

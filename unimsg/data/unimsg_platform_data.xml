@@ -5,7 +5,7 @@
             <field name="key">whatsapp</field>
             <field name="name">WhatsApp</field>
             <field name="sequence">10</field>
-            <field name="icon">fa-whatsapp</field>
+            <field name="icon">oi_whatsapp</field>
             <field name="recipient_kind">phone</field>
             <field name="max_text">65536</field>
             <field name="max_file_mb">64</field>
@@ -19,7 +19,7 @@
             <field name="key">telegram</field>
             <field name="name">Telegram</field>
             <field name="sequence">20</field>
-            <field name="icon">fa-telegram</field>
+            <field name="icon">oi_telegram</field>
             <field name="recipient_kind">mixed</field>
             <field name="max_text">4096</field>
             <field name="max_file_mb">2048</field>
@@ -30,7 +30,7 @@
             <field name="key">instagram</field>
             <field name="name">Instagram</field>
             <field name="sequence">30</field>
-            <field name="icon">fa-instagram</field>
+            <field name="icon">oi_instagram</field>
             <field name="recipient_kind">username</field>
             <field name="max_text">1000</field>
             <field name="max_file_mb">25</field>
@@ -66,7 +66,7 @@
             <field name="key">webchat</field>
             <field name="name">Live chat</field>
             <field name="sequence">70</field>
-            <field name="icon">fa-comments</field>
+            <field name="icon">forum</field>
             <field name="recipient_kind">username</field>
             <field name="max_text">4000</field>
             <field name="max_file_mb">10</field>

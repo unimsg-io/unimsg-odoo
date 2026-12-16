@@ -1,4 +1,4 @@
-import base64
+from unittest.mock import patch
 
 from odoo.exceptions import ValidationError
 from odoo.tests import tagged
@@ -13,7 +13,7 @@ class TestUnimsgPos(UnimsgCommon):
     def setUpClass(cls):
         super().setUpClass()
         with file_open("unimsg_pos/static/src/img/receipt.png", "rb") as handle:
-            cls.png = base64.b64encode(handle.read())
+            cls.png = handle.read()
 
     def setUp(self):
         super().setUp()
@@ -23,7 +23,7 @@ class TestUnimsgPos(UnimsgCommon):
             template_name="pos_rcpt",
             template_type="utility",
             header_type="image",
-            phone_field="partner_id.mobile",
+            phone_field="partner_id.phone",
         )
         self.marketing_tmpl = self._make_pos_template(
             template_name="pos_mkt", template_type="marketing"
@@ -46,7 +46,7 @@ class TestUnimsgPos(UnimsgCommon):
                     0,
                     {
                         "name": "r.png",
-                        "datas": self.png,
+                        "raw": self.png,
                         "mimetype": "image/png",
                         "res_model": "unimsg.template",
                     },
@@ -115,7 +115,7 @@ class TestUnimsgPos(UnimsgCommon):
         invoice_ok = self._make_template(
             template_name="inv_phone",
             model_id=self.move_model,
-            phone_field="partner_id.mobile",
+            phone_field="partner_id.phone",
         )
         settings = self.env["res.config.settings"].new(
             {"pos_config_id": False, "pos_unimsg_invoice_template_id": invoice_ok.id}
@@ -137,8 +137,13 @@ class TestUnimsgPos(UnimsgCommon):
 
     def test_send_receipt(self):
         order = self._make_order()
-        with self.mockUnimsgGateway():
-            order.action_sent_receipt_on_unimsg("+32456998877", self.png)
+        with (
+            patch.object(
+                type(order), "order_receipt_generate_image", return_value=self.png
+            ),
+            self.mockUnimsgGateway(),
+        ):
+            order.action_sent_receipt_on_unimsg("+32456998877")
         message = self.env["unimsg.message"].search(
             [("template_id", "=", self.receipt_tmpl.id)]
         )
@@ -153,7 +158,7 @@ class TestUnimsgPos(UnimsgCommon):
         order = self._make_order()
         before = order.mobile
         self.config.unimsg_enabled = False
-        order.action_sent_receipt_on_unimsg("+32456998877", self.png)
+        order.action_sent_receipt_on_unimsg("+32456998877")
         self.assertFalse(
             self.env["unimsg.message"].search(
                 [("template_id", "=", self.receipt_tmpl.id)]

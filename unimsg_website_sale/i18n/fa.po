@@ -52,3 +52,8 @@ msgstr "قالب Unimsg"
 #: model:ir.model,name:unimsg_website_sale.model_website
 msgid "Website"
 msgstr "تارنما"
+
+#. module: unimsg_website_sale
+#: model_terms:ir.ui.view,arch_db:unimsg_website_sale.unimsg_website_sale_res_config_settings_view_form
+msgid "Unimsg"
+msgstr "Unimsg"

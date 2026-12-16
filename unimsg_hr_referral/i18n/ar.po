@@ -61,3 +61,12 @@ msgstr "إعداد قوالب تجريبية للإحالة"
 #: code:addons/unimsg_hr_referral/models/hr_job.py:0
 msgid "Share Job By Unimsg"
 msgstr "مشاركة الوظيفة عبر Unimsg"
+
+#. module: unimsg_hr_referral
+#: model_terms:ir.ui.view,arch_db:unimsg_hr_referral.unimsg_hr_job_employee_referral_kanban
+msgid ""
+"<i class=\"oi oi-lg oi-fw me-2 text-center\" data-icon=\"forum\" role=\"img\" aria-label=\"Send by Unimsg\"/>\n"
+"                        Send by Unimsg"
+msgstr ""
+"<i class=\"oi oi-lg oi-fw me-2 text-center\" data-icon=\"forum\" role=\"img\" aria-label=\"إرسال Unimsg\"/>\n"
+"                        إرسال Unimsg"

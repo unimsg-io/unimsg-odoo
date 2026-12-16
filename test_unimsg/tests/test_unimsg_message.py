@@ -1,7 +1,7 @@
 from itertools import product
 from unittest.mock import patch
 
-from odoo.addons.base.models.ir_cron import ir_cron as IrCronModel
+from odoo.addons.base.models.ir_cron import IrCron
 from odoo.addons.mail.tests.common import mail_new_test_user
 from odoo.tests import tagged, users
 
@@ -85,7 +85,6 @@ class TestUnimsgMessage(UnimsgFullCase):
 
     def test_assert_initial_values(self):
         self.assertEqual(self.test_partner.country_id, self.env.ref("base.be"))
-        self.assertEqual(self.test_partner.mobile, "0485001122")
         self.assertEqual(self.test_partner.phone, "0485221100")
         self.assertEqual(self.company_admin.country_id, self.env.ref("base.us"))
         self.assertEqual(self.user_admin.country_id, self.env.ref("base.be"))
@@ -97,7 +96,7 @@ class TestUnimsgMessage(UnimsgFullCase):
         self.company_admin.write({"country_id": self.env.ref("base.de").id})
         self.user_unimsg_admin.write({"country_id": False})
         partner = self.env["res.partner"].create(
-            {"name": "Test Partner", "country_id": False, "mobile": "+32456001122"}
+            {"name": "Test Partner", "country_id": False, "phone": "+32456001122"}
         )
         with self.mockUnimsgGateway():
             self._receive_unimsg_message(self.account, "STOP", "32456001122")
@@ -144,7 +143,7 @@ class TestUnimsgMessage(UnimsgFullCase):
                     mail_message_values={
                         "message_type": "unimsg_message",
                         "partner_ids": partner_ids,
-                        "record_name": False,
+                        "record_name": record.name,
                         "subtype_id": self.env.ref("mail.mt_note"),
                     },
                 )
@@ -165,7 +164,7 @@ class TestUnimsgMessage(UnimsgFullCase):
                     number_wa,
                     new_partner_values={
                         "country_id": country,
-                        "mobile": number_plus,
+                        "phone": number_plus,
                         "name": number_plus,
                     },
                     channel_values={
@@ -207,7 +206,7 @@ class TestUnimsgMessage(UnimsgFullCase):
         ):
             with self.subTest(mobile=mobile, country_id=country_id, incoming=incoming):
                 self.test_partner.write(
-                    {"country_id": country_id, "mobile": mobile, "phone": False}
+                    {"country_id": country_id, "phone": mobile}
                 )
                 with self.mockUnimsgGateway():
                     self._receive_unimsg_message(
@@ -253,7 +252,7 @@ class TestUnimsgMessage(UnimsgFullCase):
 
     def test_receive_attachment(self):
         """Inbound media are downloaded and attached to the posted message."""
-        self._media_store = {"image_doc_id": self.image_attachment.raw}
+        self._media_store = {"image_doc_id": self.image_attachment.raw.content}
         with self.mockUnimsgGateway():
             self._receive_unimsg_message(
                 self.account,
@@ -274,10 +273,10 @@ class TestUnimsgMessage(UnimsgFullCase):
         )
         message = self._new_msgs.filtered(lambda m: m.model == "discuss.channel")
         self.assertEqual(len(message.attachment_ids), 1)
-        self.assertEqual(message.attachment_ids.raw, self.image_attachment.raw)
+        self.assertEqual(message.attachment_ids.raw.content, self.image_attachment.raw.content)
 
         # voice note
-        self._media_store["audio_doc_id"] = self.audio_attachment.raw
+        self._media_store["audio_doc_id"] = self.audio_attachment.raw.content
         with self.mockUnimsgGateway():
             self._receive_unimsg_message(
                 self.account,
@@ -301,7 +300,7 @@ class TestUnimsgMessage(UnimsgFullCase):
         self.assertEqual(len(self._new_msgs), 1)
         attachment = self._new_msgs.attachment_ids
         self.assertEqual(len(attachment), 1)
-        self.assertEqual(attachment.raw, self.audio_attachment.raw)
+        self.assertEqual(attachment.raw.content, self.audio_attachment.raw.content)
         self.assertEqual(attachment.name, "audio.ogg")
         self.assertTrue(attachment.voice_ids)
 
@@ -319,7 +318,7 @@ class TestUnimsgMessage(UnimsgFullCase):
         """Messages created by a public user are still sent by the cron."""
         test_record = self.test_base_records[0].with_user(self.env.user)
         test_record.invalidate_recordset()
-        original_trigger = IrCronModel._trigger
+        original_trigger = IrCron._trigger
         send_cron = self.env.ref("unimsg.ir_cron_send_unimsg_queue")
 
         def patched_cron_trigger(cron, at=None):
@@ -361,8 +360,8 @@ class TestUnimsgMessage(UnimsgFullCase):
                 ],
             }
         )
-        with self.mockUnimsgGateway(), patch(
-            "odoo.addons.base.models.ir_cron.ir_cron._trigger", patched_cron_trigger
+        with self.enter_registry_test_mode(), self.mockUnimsgGateway(), patch(
+            "odoo.addons.base.models.ir_cron.IrCron._trigger", patched_cron_trigger
         ):
             self.env["unimsg.composer"].sudo().create(
                 {

@@ -1,5 +1,5 @@
 from odoo import models
-from odoo.osv import expression
+from odoo.fields import Domain
 
 
 class DiscussChannel(models.Model):
@@ -30,11 +30,11 @@ class DiscussChannel(models.Model):
                 ("recipient_formatted", "=", received.recipient_formatted)
             ]
             if received.identity_id:
-                contact_domain = expression.OR(
+                contact_domain = Domain.OR(
                     [[("identity_id", "=", received.identity_id.id)], contact_domain]
                 )
             parent = Message.search(
-                expression.AND(
+                Domain.AND(
                     [
                         contact_domain,
                         [
@@ -51,6 +51,6 @@ class DiscussChannel(models.Model):
             )
         if parent.marketing_trace_ids:
             for trace in parent.marketing_trace_ids:
-                trace.process_event("unimsg_replied")
+                trace.process_event("unimsg_reply")
             parent.state = "replied"
         return new_msg

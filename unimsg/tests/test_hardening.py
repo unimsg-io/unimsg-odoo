@@ -1,5 +1,6 @@
 import json
 
+from odoo.addons.mail.tools.discuss import Store
 from odoo.addons.unimsg.tools.error_codes import classify
 from odoo.exceptions import AccessError
 from odoo.tests import HttpCase, tagged
@@ -152,9 +153,9 @@ class TestHardening(UnimsgCommon, MockIncomingUnimsg):
         settings = self.env["res.users.settings"]._find_or_create_for_user(user)
         self.assertFalse(settings.unimsg_auto_open_chat_window)
         self.assertFalse(
-            settings._res_users_settings_format(["id", "unimsg_auto_open_chat_window"])[
-                "unimsg_auto_open_chat_window"
-            ]
+            Store()
+            .add(settings, "_store_settings_fields")
+            ._build_result()["res.users.settings"][0]["unimsg_auto_open_chat_window"]
         )
         user.invalidate_recordset()
         self.assertFalse(user.with_user(user).unimsg_auto_open_chat_window)

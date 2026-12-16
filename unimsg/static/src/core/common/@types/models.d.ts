@@ -1,21 +1,32 @@
 declare module "models" {
+    export interface Composer {
+        threadExpired: boolean;
+    }
+    export interface DiscussChannel {
+        unimsg_channel_valid_until: import("luxon").DateTime;
+        unimsg_partner_id: ResPartner;
+        unimsg_platform: string | undefined;
+        unimsg_window_enforced: boolean | undefined;
+        unimsgMember: ChannelMember;
+        unimsgPlatform: ReturnType<typeof import("@unimsg/core/common/platforms").getPlatform>;
+        unimsgWindowActive: boolean;
+        window_hours: number | undefined;
+    }
     export interface Message {
-        unimsgStatus: string,
-        unimsgDegraded: boolean,
-        unimsgPlatformKey: string|false,
-        unimsgForwarded: boolean,
+        unimsgDegraded: boolean | undefined;
+        unimsgForwarded: boolean | undefined;
+        unimsgPlatformKey: string | false | undefined;
+        unimsgStatus: string | undefined;
+    }
+    export interface MessagingMenu {
+        unimsgTab: MessagingMenuTab;
     }
     export interface Thread {
-        unimsg_channel_valid_until: string,
-        unimsg_platform: string,
-        unimsg_account_id: number,
-        unimsg_window_enforced: boolean,
-        unimsgPlatform: import("@unimsg/core/common/platforms").PlatformInfo,
-        unimsgChannelValidUntilDatetime: import("luxon").DateTime|undefined,
-        unimsgWindowActive: boolean,
-        canSendUnimsg: boolean,
+        canSendUnimsg: boolean | undefined;
     }
-    export interface Composer {
-        threadExpired: boolean,
+}
+declare module "menu_tabs" {
+    export interface MenuTabs {
+        UNIMSG: "unimsg";
     }
 }

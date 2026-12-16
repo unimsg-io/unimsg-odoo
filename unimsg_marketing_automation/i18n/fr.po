@@ -230,25 +230,25 @@ msgstr "Messages envoyés"
 
 #. module: unimsg_marketing_automation
 #. odoo-python
-#: code:addons/unimsg_marketing_automation/models/marketing_trace.py:0
+#: code:addons/unimsg_marketing_automation/models/marketing_activity.py:0
 msgid "Parent message was bounced"
 msgstr "Le message parent a rebondi"
 
 #. module: unimsg_marketing_automation
 #. odoo-python
-#: code:addons/unimsg_marketing_automation/models/marketing_trace.py:0
+#: code:addons/unimsg_marketing_automation/models/marketing_activity.py:0
 msgid "Parent message was clicked"
 msgstr "Le message parent a été cliqué"
 
 #. module: unimsg_marketing_automation
 #. odoo-python
-#: code:addons/unimsg_marketing_automation/models/marketing_trace.py:0
+#: code:addons/unimsg_marketing_automation/models/marketing_activity.py:0
 msgid "Parent message was read"
 msgstr "Le message parent a été lu"
 
 #. module: unimsg_marketing_automation
 #. odoo-python
-#: code:addons/unimsg_marketing_automation/models/marketing_trace.py:0
+#: code:addons/unimsg_marketing_automation/models/marketing_activity.py:0
 msgid "Parent message was replied to"
 msgstr "Le message parent a reçu une réponse"
 
@@ -259,6 +259,7 @@ msgid "Participants of %(name)s (%(filter)s)"
 msgstr "Participants de %(name)s (%(filter)s)"
 
 #. module: unimsg_marketing_automation
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_activity_view_form_mailing_unimsg
 #: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_activity_view_form_unimsg
 msgid "Pick a Template..."
 msgstr "Choisir un modèle..."
@@ -269,22 +270,25 @@ msgid "Platform Reports Read Receipts"
 msgstr "La plateforme signale les accusés de lecture"
 
 #. module: unimsg_marketing_automation
-#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_campaign_view_form_unimsg
+#. odoo-javascript
+#: code:addons/unimsg_marketing_automation/static/src/components/campaign_flow_view.xml:0
 msgid "Read"
 msgstr "Lecture"
 
 #. module: unimsg_marketing_automation
-#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_campaign_view_form_unimsg
+#. odoo-javascript
+#: code:addons/unimsg_marketing_automation/static/src/components/campaign_flow_view.xml:0
 msgid "Replied"
 msgstr "Répondu"
 
 #. module: unimsg_marketing_automation
-#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_campaign_view_form_unimsg
+#. odoo-javascript
+#: code:addons/unimsg_marketing_automation/static/src/components/campaign_flow_view.xml:0
 msgid "Sent"
 msgstr "Envoyé"
 
 #. module: unimsg_marketing_automation
-#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_activity_view_form_unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_activity_view_form_mailing_unimsg
 msgid ""
 "Set the url buttons of this template to \"Tracked\", otherwise\n"
 "                    their clicks are not counted."
@@ -324,8 +328,8 @@ msgstr "Type de déclencheur"
 
 #. module: unimsg_marketing_automation
 #: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_category__unimsg
+#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_category_ui__unimsg
 #: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_campaign_view_form_unimsg
-#: model_terms:ir.ui.view,arch_db:unimsg_marketing_automation.marketing_participant_view_form_unimsg
 msgid "Unimsg"
 msgstr "Unimsg"
 
@@ -363,7 +367,7 @@ msgid "Unimsg: clicked"
 msgstr "Unimsg : cliqué"
 
 #. module: unimsg_marketing_automation
-#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_type__unimsg_bounced
+#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_type__unimsg_bounce
 msgid "Unimsg: message bounced"
 msgstr "Unimsg : message rebondi"
 
@@ -373,22 +377,22 @@ msgid "Unimsg: not clicked"
 msgstr "Unimsg : non cliqué"
 
 #. module: unimsg_marketing_automation
-#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_type__unimsg_not_read
+#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_type__unimsg_not_open
 msgid "Unimsg: not read"
 msgstr "Unimsg : non lu"
 
 #. module: unimsg_marketing_automation
-#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_type__unimsg_not_replied
+#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_type__unimsg_not_reply
 msgid "Unimsg: not replied"
 msgstr "Unimsg : sans réponse"
 
 #. module: unimsg_marketing_automation
-#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_type__unimsg_read
+#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_type__unimsg_open
 msgid "Unimsg: read"
 msgstr "Unimsg : lu"
 
 #. module: unimsg_marketing_automation
-#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_type__unimsg_replied
+#: model:ir.model.fields.selection,name:unimsg_marketing_automation.selection__marketing_activity__trigger_type__unimsg_reply
 msgid "Unimsg: replied"
 msgstr "Unimsg : réponse reçue"
 

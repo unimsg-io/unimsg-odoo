@@ -72,24 +72,17 @@ class MailMessage(models.Model):
             )
             self._bus_send_reaction_group(reaction_content)
 
-    def _to_store(self, store: Store, /, **kwargs):
-        super()._to_store(store, **kwargs)
-        unimsg_mail_messages = self.filtered(
-            lambda m: m.message_type == "unimsg_message"
-        )
-        if not unimsg_mail_messages:
-            return
-        for unimsg_message in (
-            self.env["unimsg.message"]
-            .sudo()
-            .search([("mail_message_id", "in", unimsg_mail_messages.ids)])
+    def _store_message_fields(self, res: Store.FieldList, **kwargs):
+        super()._store_message_fields(res, **kwargs)
+        # sudo: unimsg.message - can read the state of accessible messages
+        for key, fname in (
+            ("unimsgStatus", "state"),
+            ("unimsgDegraded", "degraded"),
+            ("unimsgPlatformKey", "platform"),
+            ("unimsgForwarded", "forwarded"),
         ):
-            store.add(
-                unimsg_message.mail_message_id,
-                {
-                    "unimsgStatus": unimsg_message.state,
-                    "unimsgDegraded": unimsg_message.degraded,
-                    "unimsgPlatformKey": unimsg_message.platform or False,
-                    "unimsgForwarded": unimsg_message.forwarded,
-                },
+            res.attr(
+                key,
+                lambda m, fname=fname: m.sudo().unimsg_message_ids[:1][fname],
+                predicate=lambda m: m.message_type == "unimsg_message",
             )

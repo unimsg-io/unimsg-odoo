@@ -1,3 +1,5 @@
+import base64
+
 import itertools
 import json
 from contextlib import contextmanager
@@ -33,7 +35,7 @@ class UnimsgFullCase(UnimsgCommon, MockIncomingUnimsg):
             + cls.user_unimsg_admin
             + cls.user_employee_unimsg
         ):
-            user.mobile = f"+32 485 00 11 {index:02d}"
+            user.phone = f"+32 485 00 11 {index:02d}"
         cls.account_2 = cls.env["unimsg.account"].create(
             {
                 "name": "Test WA 2",
@@ -51,7 +53,6 @@ class UnimsgFullCase(UnimsgCommon, MockIncomingUnimsg):
             {
                 "country_id": country_be.id,
                 "email": "unimsg.customer@test.example.com",
-                "mobile": "0485001122",
                 "name": "Unimsg Customer",
                 "phone": "0485221100",
             }
@@ -117,7 +118,7 @@ class UnimsgFullCase(UnimsgCommon, MockIncomingUnimsg):
             "60e6kgAAAABJRU5ErkJggg=="
         )
         cls.image_attachment = cls.env["ir.attachment"].create(
-            {"name": "image.png", "datas": png, "mimetype": "image/png"}
+            {"name": "image.png", "raw": base64.b64decode(png), "mimetype": "image/png"}
         )
         cls.video_attachment = cls.env["ir.attachment"].create(
             {
@@ -335,6 +336,8 @@ class UnimsgFullCase(UnimsgCommon, MockIncomingUnimsg):
         for fname, expected in (values or {}).items():
             with self.subTest(field=fname, label=label):
                 current = record[fname]
+                if fname == "raw":
+                    current = current.content
                 self.assertEqual(current, expected, f"{fname} mismatch")
 
     def _assertUnimsgMessage(

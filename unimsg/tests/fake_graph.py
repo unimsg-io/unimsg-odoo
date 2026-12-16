@@ -146,10 +146,9 @@ class FakeGraphServer:
     @contextmanager
     def enable_requests(self):
         """Let the real ``UnimsgApi`` use the network inside the test."""
-        thread = SimpleNamespace()  # no ``testing`` attribute
         with patch(
-            "odoo.addons.unimsg.tools.unimsg_api.threading",
-            SimpleNamespace(current_thread=lambda: thread),
+            "odoo.addons.unimsg.tools.unimsg_api.modules",
+            SimpleNamespace(module=SimpleNamespace(current_test=None)),
         ), patch(
             # the test framework's request guard cannot compare a (connect, read)
             # timeout tuple

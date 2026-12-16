@@ -1,17 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates>
     <t t-name="unimsg.ThreadIcon" t-inherit="mail.ThreadIcon" t-inherit-mode="extension">
-        <xpath expr="//*[contains(@class, 'o-mail-ThreadIcon')]" position="inside">
-            <t t-if="props.thread.channel_type === 'unimsg'">
-                <t name="unimsg">
-                    <t name="unimsg_static">
-                        <t t-set="platform" t-value="props.thread.unimsgPlatform"/>
-                        <img t-if="platform.smallSrc" class="o-unimsg-platformIcon" t-att-src="platform.smallSrc"
-                            t-att-title="platform.label" t-att-alt="platform.label"/>
-                        <div t-else="" role="img" t-att-class="platform.icon + ' ' + platform.color"
-                            t-att-title="platform.label" t-att-aria-label="platform.label"/>
-                    </t>
-                </t>
+        <xpath expr="//*[@name='extra']" position="inside">
+            <t t-if="this.channel?.channel_type === 'unimsg'">
+                <t t-set="platform" t-value="this.channel.unimsgPlatform"/>
+                <img class="o-unimsg-platformIcon" t-att="attr" t-att-src="platform.smallSrc"
+                    t-att-title="platform.label" t-att-alt="platform.label"/>
             </t>
         </xpath>
     </t>

@@ -31,7 +31,7 @@ class UnimsgPlatform(models.Model):
     key = fields.Char(required=True, index=True)
     name = fields.Char(required=True, translate=True)
     sequence = fields.Integer(default=10)
-    icon = fields.Char(help="Font Awesome class, e.g. fa-whatsapp.")
+    icon = fields.Char(help="Icon name, e.g. oi_whatsapp.")
     icon_url = fields.Char(
         string="Icon",
         compute="_compute_icon_url",
@@ -68,7 +68,7 @@ class UnimsgPlatform(models.Model):
         help="Default of the account window policy: enforce for this platform.",
     )
 
-    _sql_constraints = [("key_unique", "unique(key)", "The platform key is unique.")]
+    _key_unique = models.Constraint("unique(key)", "The platform key is unique.")
 
     @api.depends("key")
     def _compute_icon_url(self):

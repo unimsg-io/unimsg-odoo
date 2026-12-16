@@ -7,9 +7,8 @@ from .common import MockIncomingUnimsg, UnimsgCommon
 @tagged("unimsg", "post_install", "-at_install")
 class TestStore(UnimsgCommon, MockIncomingUnimsg):
     def _store_data(self, mail_message):
-        store = Store()
-        mail_message._to_store(store)
-        return store.get_result()["mail.message"][0]
+        store = Store().add(mail_message, "_store_message_fields")
+        return store._build_result()["mail.message"][0]
 
     def test_inbound_message_carries_its_platform(self):
         self.account_telegram._process_webhook_event(

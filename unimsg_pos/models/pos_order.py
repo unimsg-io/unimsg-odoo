@@ -6,10 +6,10 @@ from odoo import _, models
 class PosOrder(models.Model):
     _inherit = "pos.order"
 
-    def action_sent_receipt_on_unimsg(self, phone, ticket_image, basic_image=False):
+    def action_sent_receipt_on_unimsg(self, phone):
         """Send the receipt image (and the invoice, if any) to ``phone``.
 
-        Called by the POS receipt screen. Does nothing unless unimsg is enabled
+        Called by the POS receipt popup. Does nothing unless unimsg is enabled
         on the POS config with a receipt template and a phone was typed.
         """
         config = self.config_id
@@ -25,7 +25,7 @@ class PosOrder(models.Model):
             {
                 "name": f"Receipt-{self.name}.jpg",
                 "type": "binary",
-                "datas": ticket_image,
+                "raw": self.order_receipt_generate_image(),
                 "res_model": "pos.order",
                 "res_id": self.id,
                 "mimetype": "image/jpeg",

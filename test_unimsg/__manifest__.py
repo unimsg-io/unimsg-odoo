@@ -1,6 +1,6 @@
 {
     "name": "Unimsg Tests",
-    "version": "18.0.1.2.0",
+    "version": "20.0.1.2.0",
     "category": "Hidden",
     "sequence": 9898,
     "author": "OdooPro",
@@ -13,7 +13,7 @@ real application (composer, discuss channels, server actions, webhook flow).
 Never install it in production.
 """,
     "depends": ["contacts", "mail", "portal", "phone_validation", "unimsg"],
-    "data": ["security/ir.model.access.csv"],
+    "data": ['security/ir.access.csv'],
     "assets": {
         "web.assets_tests": ["test_unimsg/static/tests/tours/**/*"],
     },

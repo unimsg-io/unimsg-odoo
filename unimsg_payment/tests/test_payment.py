@@ -39,7 +39,7 @@ class TestUnimsgPayment(UnimsgCommon):
         self.assertFalse(wizard.can_send_unimsg)
         self._make_template(
             model_id=self.env["ir.model"]._get_id("payment.link.wizard"),
-            phone_field="partner_id.mobile",
+            phone_field="partner_id.phone",
         )
         wizard.invalidate_recordset()
         self.assertTrue(wizard.can_send_unimsg)
@@ -47,7 +47,7 @@ class TestUnimsgPayment(UnimsgCommon):
     def test_send_on_transient_model(self):
         template = self._make_template(
             model_id=self.env["ir.model"]._get_id("payment.link.wizard"),
-            phone_field="partner_id.mobile",
+            phone_field="partner_id.phone",
             body="Pay {{1}}",
             variable_ids=[
                 (
@@ -72,7 +72,7 @@ class TestUnimsgPayment(UnimsgCommon):
         self.assertEqual(composer.res_model, "payment.link.wizard")
         self.assertEqual(composer._get_res_ids(), [wizard.id])
         self.assertEqual(composer.template_id, template)
-        self.assertEqual(composer.phone, self.test_partner.mobile)
+        self.assertEqual(composer.phone, self.test_partner.phone)
         with self.mockUnimsgGateway():
             messages = composer._send_unimsg_template(force_send_by_cron=False)
         self.assertEqual(len(messages), 1)

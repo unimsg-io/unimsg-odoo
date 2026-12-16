@@ -1,6 +1,6 @@
 {
     "name": "Unimsg - Point of Sale",
-    "version": "18.0.1.1.1",
+    "version": "20.0.1.1.1",
     "category": "Marketing/Unimsg",
     "author": "OdooPro",
     "website": "https://www.odoopro.ae/modules/unimsg_pos",
@@ -14,7 +14,7 @@
     ],
     "demo": ["data/point_of_sale_demo.xml"],
     "assets": {
-        "point_of_sale._assets_pos": ["unimsg_pos/static/src/overrides/*"],
+        "point_of_sale._assets_pos": ["unimsg_pos/static/src/**/*.js"],
     },
     "auto_install": True,
 }

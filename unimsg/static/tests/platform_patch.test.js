@@ -1,5 +1,5 @@
 import {
-    click,
+    MENU_ACTIVE_IDS,
     contains,
     insertText,
     openDiscuss,
@@ -27,9 +27,8 @@ test("Platform without reply window never disables the composer", async () => {
     await start();
     await openDiscuss(channelId);
     await contains(".o-mail-Composer-input:not([readonly])");
-    await contains(".o-mail-Composer-actions");
     await insertText(".o-mail-Composer-input", "Hello");
-    await contains(".o-mail-Composer-send:enabled");
+    await contains(".o-mail-Composer button[title='Send']:enabled");
 });
 
 test("Degraded messages show a warning icon with an explanatory title", async () => {
@@ -49,7 +48,7 @@ test("Degraded messages show a warning icon with an explanatory title", async ()
     await openDiscuss(channelId);
     await contains(".o-mail-Message-header .o-unimsg-status.text-success");
     await contains(
-        ".o-mail-Message-header .fa-exclamation-triangle[title='Delivered as plain text on this channel'][aria-label='Delivered as plain text on this channel']"
+        ".o-mail-Message-header [data-icon='warning'][title='Delivered as plain text on this channel'][aria-label='Delivered as plain text on this channel']",
     );
 });
 
@@ -70,24 +69,21 @@ test("Persian text of unimsg messages renders with dir=auto", async () => {
     await contains(".o-mail-Message-richBody[dir='auto']", { text: "سلام، حال شما چطور است؟ ۱۲۳" });
 });
 
-test("Category label and thread icon follow the platform", async () => {
+test("Messaging menu tab and thread icons follow the platform", async () => {
     const pyEnv = await startServer();
     pyEnv["discuss.channel"].create([
         { name: "Telegram 1", ...unimsgChannelValues("telegram") },
         { name: "Eitaa 1", ...unimsgChannelValues("eitaa") },
     ]);
     await start();
-    await openDiscuss();
-    await contains(".o-mail-DiscussSidebarCategory-unimsg", { text: "Unimsg" });
-    await contains(".o-mail-DiscussSidebarCategory-unimsg .o-unimsg-logoIcon");
-    await contains(".o-mail-DiscussSidebarChannel", {
-        text: "Telegram 1",
-        contains: [".o-mail-ThreadIcon img.o-unimsg-platformIcon[title='Telegram'][src$='/unimsg/static/img/platforms/small/telegram.svg']"],
-    });
-    await contains(".o-mail-DiscussSidebarChannel", {
-        text: "Eitaa 1",
-        contains: [".o-mail-ThreadIcon img.o-unimsg-platformIcon[title='Eitaa'][src$='/unimsg/static/img/platforms/eitaa.svg']"],
-    });
+    await openDiscuss(MENU_ACTIVE_IDS.UNIMSG);
+    await contains(".o-mail-MessagingMenu-tab[aria-label='Unimsg'] .o-unimsg-logoIcon");
+    await contains(
+        ".o-mail-NotificationItem:has(:text('Telegram 1')) img.o-unimsg-platformIcon[title='Telegram'][data-src$='/unimsg/static/img/platforms/small/telegram.svg']",
+    );
+    await contains(
+        ".o-mail-NotificationItem:has(:text('Eitaa 1')) img.o-unimsg-platformIcon[title='Eitaa'][data-src$='/unimsg/static/img/platforms/eitaa.svg']",
+    );
 });
 
 test("A record chatter message shows the icon of the channel it went through", async () => {
@@ -110,5 +106,5 @@ test("A record chatter message shows the icon of the channel it went through", a
     // same slot as Odoo's own delivery icon: in the header, just before the date
     await contains(".o-mail-Message-header .o-unimsg-notification + .o-mail-Message-date");
     const icon = document.querySelector(".o-mail-Message-header img.o-unimsg-platformIcon");
-    expect(icon.getAttribute("src")).toBe("/unimsg/static/img/platforms/small/telegram.svg");
+    expect(icon.dataset.src).toBe("/unimsg/static/img/platforms/small/telegram.svg");
 });

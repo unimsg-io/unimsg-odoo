@@ -5,15 +5,13 @@
         <field name="model">hr.job</field>
         <field name="inherit_id" ref="hr_referral.view_hr_job_employee_referral_kanban"/>
         <field name="arch" type="xml">
-            <xpath expr="//a[hasclass('o_hr_referral_job_url')]" position="before">
-                <a role="button"
-                    name="action_open_unimsg_composer"
-                    type="object"
-                    class="btn btn-secondary w-25 o_unimsg_referral_button">
-                    <i class="fa fa-2x fa-comments-o" role="img" aria-label="Send by Unimsg"/>
-                    <br/>
-                    <span title="Send by Unimsg">Send Unimsg</span>
-                </a>
+            <xpath expr="//a[hasclass('o_hr_referral_send_mail')]/.." position="after">
+                <li>
+                    <a class="dropdown-item o_unimsg_referral_button" name="action_open_unimsg_composer" type="object" role="button">
+                        <i class="oi oi-lg oi-fw me-2 text-center" data-icon="forum" role="img" aria-label="Send by Unimsg"/>
+                        Send by Unimsg
+                    </a>
+                </li>
             </xpath>
         </field>
     </record>
