@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 23:50+0000\n"
+"POT-Creation-Date: 2026-12-16 13:53+0000\n"
 "PO-Revision-Date: 2026-12-15 23:50+0000\n"
 "Last-Translator: \n"
 "Language-Team: Polish\n"
@@ -14,7 +14,35 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
+"|| n%100>=20) ? 1 : 2);\n"
+
+#. module: unimsg_account
+#: model:ir.module.module,description:base.module_unimsg_account
+msgid ""
+"# Unimsg Account\n"
+"\n"
+"Send invoices and payment receipts through unimsg templates.\n"
+"\n"
+"Auto-installs with `unimsg`. Demo templates ship without an account; run "
+"the\n"
+"*Unimsg: set up unimsg_account demo templates* action on an account to bind "
+"them.\n"
+msgstr ""
+
+#. module: unimsg_account
+#: model:ir.model.fields,field_description:unimsg_account.field_account_move__display_name
+#: model:ir.model.fields,field_description:unimsg_account.field_account_payment__display_name
+#: model:ir.model.fields,field_description:unimsg_account.field_unimsg_template__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: unimsg_account
+#: model:ir.model.fields,field_description:unimsg_account.field_account_move__id
+#: model:ir.model.fields,field_description:unimsg_account.field_account_payment__id
+#: model:ir.model.fields,field_description:unimsg_account.field_unimsg_template__id
+msgid "ID"
+msgstr ""
 
 #. module: unimsg_account
 #: model:ir.model,name:unimsg_account.model_account_move
@@ -23,8 +51,18 @@ msgstr "Zapis dziennika"
 
 #. module: unimsg_account
 #: model:ir.model,name:unimsg_account.model_account_payment
-msgid "Payments"
-msgstr "Płatności"
+msgid "Payment"
+msgstr ""
+
+#. module: unimsg_account
+#: model:ir.module.module,summary:base.module_unimsg_account
+msgid "Send invoices and payment receipts through unimsg templates."
+msgstr ""
+
+#. module: unimsg_account
+#: model:ir.module.module,shortdesc:base.module_unimsg_account
+msgid "Unimsg Account"
+msgstr ""
 
 #. module: unimsg_account
 #: model:ir.model,name:unimsg_account.model_unimsg_template
@@ -35,3 +73,6 @@ msgstr ""
 #: model:ir.actions.server,name:unimsg_account.ir_actions_server_unimsg_account_setup_templates
 msgid "Unimsg: set up unimsg_account demo templates"
 msgstr ""
+
+#~ msgid "Payments"
+#~ msgstr "Płatności"
