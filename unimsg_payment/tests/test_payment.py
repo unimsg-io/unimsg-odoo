@@ -34,6 +34,16 @@ class TestUnimsgPayment(UnimsgCommon):
         self.assertEqual(demo.status, "draft")
         self.assertEqual(len(demo.variable_ids), 5)
 
+    def test_action_send_logs_on_record(self):
+        wizard = self._wizard()
+        record = self.env[wizard.res_model].browse(wizard.res_id)
+        if "message_ids" not in record._fields:
+            self.skipTest("payment link record has no chatter")
+        before = len(record.message_ids)
+        wizard.action_send_unimsg()
+        self.assertEqual(len(record.message_ids), before + 1)
+        self.assertIn("for unimsg", record.message_ids[0].body)
+
     def test_can_send_flag(self):
         wizard = self._wizard().with_user(self.user_employee_unimsg)
         self.assertFalse(wizard.can_send_unimsg)
