@@ -21,13 +21,13 @@ class UnimsgMessage(models.Model):
             trace.process_event("unimsg_click")
         return self
 
-    def _process_statuses(self, value):
+    def _process_statuses(self, value, account):
         """Fire the marketing event of each processed status.
 
         Only ``read`` has a trigger (``unimsg_read``); ``sent`` and
         ``delivered`` are not triggers, so no event is fired for them.
         """
-        processed = super()._process_statuses(value)
+        processed = super()._process_statuses(value, account)
         for message in processed.filtered(lambda m: m.state == "read"):
             for trace in message.sudo().marketing_trace_ids:
                 trace.process_event("unimsg_read")

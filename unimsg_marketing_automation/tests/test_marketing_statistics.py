@@ -108,7 +108,7 @@ class TestUnimsgStatistics(UnimsgMaCommon):
             ]
         )
         self.env["unimsg.message"]._process_statuses(
-            {"statuses": [{"id": "um.shared.1", "status": "delivered"}]}
+            {"statuses": [{"id": "um.shared.1", "status": "delivered"}]}, self.account
         )
         self.assertEqual(message.state, "delivered")
         self.assertEqual(traces.mapped("state"), ["scheduled"] * 3)
@@ -143,7 +143,8 @@ class TestUnimsgStatistics(UnimsgMaCommon):
                         ],
                     }
                 ]
-            }
+            },
+            self.account,
         )
         self.assertEqual(message.state, "bounced")
         for trace in traces:

@@ -482,7 +482,7 @@ class UnimsgAccount(models.Model):
         """
         self.ensure_one()
         if field == "messages":
-            self.env["unimsg.message"]._process_statuses(value)
+            self.env["unimsg.message"]._process_statuses(value, self)
             self._process_messages(value)
         elif field in (
             "message_template_status_update",
@@ -618,7 +618,10 @@ class UnimsgAccount(models.Model):
             channel = self.env["discuss.channel"]
             context = msg.get("context") or {}
             if context.get("id"):
-                parent = Message.search([("msg_uid", "=", context["id"])], limit=1)
+                parent = Message.search(
+                    [("msg_uid", "=", context["id"]), ("account_id", "=", self.id)],
+                    limit=1,
+                )
                 if parent:
                     parent_msg_id = parent.id
                     parent_id = parent.mail_message_id
@@ -745,7 +748,13 @@ class UnimsgAccount(models.Model):
             target = (
                 self.env["unimsg.message"]
                 .sudo()
-                .search([("msg_uid", "=", msg["reaction"].get("message_id"))], limit=1)
+                .search(
+                    [
+                        ("msg_uid", "=", msg["reaction"].get("message_id")),
+                        ("account_id", "=", self.id),
+                    ],
+                    limit=1,
+                )
             )
             if target and target.mail_message_id:
                 target.mail_message_id._post_unimsg_reaction(

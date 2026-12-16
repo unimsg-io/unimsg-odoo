@@ -8,6 +8,7 @@ from odoo import fields
 from odoo.addons.mail.tools.discuss import Store
 from odoo.addons.unimsg.tools.unimsg_api import MEDIA_LIMITS, UnimsgApi, read_capped
 from odoo.addons.unimsg.tools.unimsg_exception import UnimsgError
+from odoo.exceptions import AccessError
 from odoo.tests import tagged
 
 from .common import MockIncomingUnimsg, UnimsgCommon
@@ -400,3 +401,111 @@ class TestFakeGraph(UnimsgCommon, MockIncomingUnimsg):
         member = self._agent_member(channel)
         member._set_last_seen_message(channel.message_ids[0])
         self.assertFalse(channel.unimsg_read_pending_uid)
+
+    # ------------------------------------------------------------
+    # ACCESS
+    # ------------------------------------------------------------
+
+    def test_employee_cannot_plant_a_media_retry(self):
+        Message = self.env["unimsg.message"].with_user(self.user_employee_unimsg)
+        retry = {"id": "MEDIA1"}
+        with self.assertRaises(AccessError):
+            Message.create({"message_type": "inbound", "media_retry_json": retry})
+        with self.assertRaises(AccessError):
+            Message.with_context(default_media_retry_json=retry).create({})
+        message = Message.create({})
+        with self.assertRaises(AccessError):
+            message.media_retry_json = retry
+
+    def test_media_retry_only_touches_the_conversation_of_the_account(self):
+        self.server.media["MEDIA901"] = (PNG, "image/png")
+        victim = self.env.user.partner_id.message_post(body="private note")
+        message = self.env["unimsg.message"].create(
+            {
+                "account_id": self.fake.id,
+                "message_type": "inbound",
+                "state": "received",
+                "mail_message_id": victim.id,
+                "media_retry_json": {"id": "MEDIA901", "type": "image"},
+                "media_retry_after": fields.Datetime.now() - timedelta(minutes=1),
+            }
+        )
+        with self.server.enable_requests():
+            self.env["unimsg.message"]._cron_retry_media()
+        self.assertIn("private note", victim.body)
+        self.assertFalse(victim.attachment_ids)
+        self.assertFalse(message.media_retry_json)
+
+    def test_employee_cannot_link_the_message_of_someone_else(self):
+        Message = self.env["unimsg.message"].with_user(self.user_employee_unimsg)
+        partner = self.env.user.partner_id
+        victim = partner.message_post(body="not yours")
+        own = partner.with_user(self.user_employee_unimsg)._message_log(body="mine")
+        message = Message.create({"mail_message_id": own.id})
+        with self.assertRaises(AccessError):
+            Message.create({"mail_message_id": victim.id})
+        with self.assertRaises(AccessError):
+            message.mail_message_id = victim.id
+
+    def test_status_of_another_account_is_ignored(self):
+        message = self.env["unimsg.message"].create(
+            {"account_id": self.account.id, "msg_uid": "wamid.acc", "state": "sent"}
+        )
+        queued = self.env["unimsg.message"].create({"account_id": self.account.id})
+        value = {
+            "statuses": [
+                {"id": "wamid.acc", "status": "read"},
+                {
+                    "id": "wamid.new",
+                    "status": "failed",
+                    "biz_opaque_callback_data": str(queued.id),
+                },
+            ]
+        }
+        self.fake._process_webhook_event("messages", value)
+        self.assertEqual(message.state, "sent")
+        self.assertEqual(queued.state, "outgoing")
+        self.assertFalse(queued.msg_uid)
+        self.account._process_webhook_event("messages", value)
+        self.assertEqual(message.state, "read")
+        self.assertEqual(queued.state, "error")
+
+    def test_reply_to_a_message_of_another_account_stays_apart(self):
+        channel = self._inbound(
+            "32456998877", "wamid.own", type="text", text={"body": "hi"}
+        )
+        message = self.env["unimsg.message"].search([("msg_uid", "=", "wamid.own")])
+        message.account_id = self.account
+        self._inbound(
+            "32456990000",
+            "wamid.other",
+            type="text",
+            text={"body": "injected"},
+            context={"id": "wamid.own"},
+        )
+        self.assertNotIn("injected", str(channel.message_ids.mapped("body")))
+
+    def test_employee_still_sends_templates_and_replies(self):
+        template = self._make_template(account_id=self.fake.id)
+        self.env["unimsg.composer"].with_user(self.user_employee_unimsg).create(
+            {
+                "res_model": "res.partner",
+                "res_ids": f"[{self.test_partner.id}]",
+                "template_id": template.id,
+            }
+        ).action_send_unimsg_template()
+        channel = self._inbound(
+            "32456998877", "wamid.emp", type="text", text={"body": "hi"}
+        )
+        channel.sudo()._add_members(users=self.user_employee_unimsg)
+        channel.with_user(self.user_employee_unimsg).message_post(
+            body="reply", message_type="unimsg_message"
+        )
+        self._flush()
+        self.assertEqual(
+            [item["body"]["type"] for item in self.server.sent], ["template", "text"]
+        )
+        messages = self.env["unimsg.message"].search(
+            [("create_uid", "=", self.user_employee_unimsg.id)]
+        )
+        self.assertEqual(messages.mapped("state"), ["sent", "sent"])
