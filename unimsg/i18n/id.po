@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 23:49+0000\n"
+"POT-Creation-Date: 2026-12-16 13:53+0000\n"
 "PO-Revision-Date: 2026-12-15 23:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: Indonesian\n"
@@ -17,15 +17,26 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: unimsg
-#. odoo-python
-#: code:addons/unimsg/models/unimsg_account.py:0
-msgid "%(create_count)s were created, %(update_count)s were updated"
+#: model:ir.module.module,description:base.module_unimsg
+msgid ""
+"\n"
+"Unimsg\n"
+"======\n"
+"\n"
+"Send and receive messages on every channel supported by unimsg\n"
+"(WhatsApp, Telegram, Instagram, Bale, Rubika, Eitaa, web chat) using\n"
+"its WhatsApp-Cloud compatible Graph API.\n"
+"\n"
+"- Conversations are Discuss channels, with a platform icon.\n"
+"- Message templates with rules-based review, variables and buttons.\n"
+"- Send templates from any record, automated actions or in batch.\n"
+"- Queued sending, retries, opt-out handling and webhook processing.\n"
 msgstr ""
 
 #. module: unimsg
 #. odoo-python
-#: code:addons/unimsg/models/unimsg_template.py:0
-msgid "%(original_name)s (copy)"
+#: code:addons/unimsg/models/unimsg_account.py:0
+msgid "%(create_count)s were created, %(update_count)s were updated"
 msgstr ""
 
 #. module: unimsg
@@ -45,6 +56,18 @@ msgstr ""
 #. module: unimsg
 #. odoo-python
 #: code:addons/unimsg/models/unimsg_template.py:0
+msgid "%s (Archived)"
+msgstr ""
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid "%s (Draft)"
+msgstr ""
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
 msgid "'%(field)s' does not seem to be a valid field path on %(model)s"
 msgstr ""
 
@@ -55,34 +78,56 @@ msgid ", ... (%s Others)"
 msgstr ""
 
 #. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid ""
+"- Button URL will be modified to include the domain. (e.g., \"/my_path\" "
+"will be \"https://mydomain.odoo.com/my_path\")"
+msgstr ""
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid "- The phone number set in \"Buttons\" does not look correct."
+msgstr ""
+
+#. module: unimsg
 #: model:ir.model.fields,field_description:unimsg.field_unimsg_platform__window_default
 msgid "24h window by default"
 msgstr ""
 
 #. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.view_partner_form
+msgid ""
+"<i class=\"o_button_icon o-unimsg-logoIcon\" role=\"img\" aria-"
+"label=\"Unimsg\"/>"
+msgstr ""
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.template_message_preview
+msgid ""
+"<i class=\"oi fs-5\" data-icon=\"format_list_bulleted\" role=\"img\" aria-"
+"hidden=\"true\"/> See all options"
+msgstr ""
+
+#. module: unimsg
 #: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_kanban
 msgid ""
-"<i class=\"fa fa-comments me-1\" title=\"Messages Count\" aria-"
+"<i class=\"oi me-1\" data-icon=\"forum\" title=\"Messages Count\" aria-"
 "label=\"Messages Count\"/>"
 msgstr ""
 
 #. module: unimsg
 #: model_terms:ir.ui.view,arch_db:unimsg.template_message_preview
 msgid ""
-"<i class=\"fa fs-5 fa-list-ul\" role=\"img\" aria-hidden=\"true\"/> See all "
-"options"
-msgstr ""
-
-#. module: unimsg
-#: model_terms:ir.ui.view,arch_db:unimsg.view_partner_form
-msgid "<i class=\"o_button_icon o-unimsg-logoIcon\" role=\"img\" aria-label=\"Unimsg\"/>"
-msgstr ""
-
-#. module: unimsg
-#: model_terms:ir.ui.view,arch_db:unimsg.template_message_preview
-msgid ""
 "<span class=\"o-unimsg-font-11\">{{Location name}}</span><br/>\n"
-"                            <span class=\"text-600 o-unimsg-font-9\">{{Address}}</span>"
+"                            <span class=\"text-600 o-unimsg-"
+"font-9\">{{Address}}</span>"
+msgstr ""
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid "<span class=\"o_stat_text text-danger\">No debug</span>"
 msgstr ""
 
 #. module: unimsg
@@ -93,16 +138,23 @@ msgstr ""
 #. module: unimsg
 #: model_terms:ir.ui.view,arch_db:unimsg.template_message_preview
 msgid ""
-"<span class=\"o_unimsg_message_time position-absolute bottom-0 end-0 o-unimsg-font-11 py-1 px-2\" aria-hidden=\"true\">\n"
+"<span class=\"o_unimsg_message_time position-absolute bottom-0 end-0 o-"
+"unimsg-font-11 py-1 px-2\" aria-hidden=\"true\">\n"
 "                        06:00\n"
 "                    </span>"
+msgstr ""
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid "<span class=\"text-success\">Debug requests</span>"
 msgstr ""
 
 #. module: unimsg
 #: model_terms:ir.ui.view,arch_db:unimsg.unimsg_composer_view_form
 msgid ""
 "<strong>Invalid number: </strong>\n"
-"                            <span>make sure to set a country on the Contact or to specify the country code.</span>"
+"                            <span>make sure to set a country on the Contact "
+"or to specify the country code.</span>"
 msgstr ""
 
 #. module: unimsg
@@ -306,9 +358,12 @@ msgstr ""
 #. module: unimsg
 #: model:ir.model.fields,help:unimsg.field_unimsg_template__template_type
 msgid ""
-"Authentication - One-time passwords used to authenticate a transaction or login.\n"
-"Marketing - Promotions or information about your business, products or services. Or any message that isn't utility or authentication.\n"
-"Utility - Messages about a specific transaction, account, order or customer request."
+"Authentication - One-time passwords used to authenticate a transaction or "
+"login.\n"
+"Marketing - Promotions or information about your business, products or "
+"services. Or any message that isn't utility or authentication.\n"
+"Utility - Messages about a specific transaction, account, order or customer "
+"request."
 msgstr ""
 
 #. module: unimsg
@@ -335,8 +390,8 @@ msgstr "Base"
 #. module: unimsg
 #: model:ir.model.fields,help:unimsg.field_unimsg_account__graph_base_url
 msgid ""
-"Base URL of the unimsg Graph host, e.g. https://graph.unimsg.ir (an optional"
-" /vNN.N suffix is ignored by unimsg)."
+"Base URL of the unimsg Graph host, e.g. https://graph.unimsg.ir (an "
+"optional /vNN.N suffix is ignored by unimsg)."
 msgstr ""
 
 #. module: unimsg
@@ -401,6 +456,12 @@ msgstr "Tombol"
 #. module: unimsg
 #: model:ir.model.fields,field_description:unimsg.field_unimsg_template_button__name
 msgid "Button Text"
+msgstr ""
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template_button.py:0
+msgid "Button Text cannot exceed 25 characters."
 msgstr ""
 
 #. module: unimsg
@@ -494,26 +555,28 @@ msgid "Channel Restricted"
 msgstr ""
 
 #. module: unimsg
-#: model:ir.model.fields,field_description:unimsg.field_discuss_channel__channel_type
-msgid "Channel Type"
-msgstr "Tipe Saluran"
-
-#. module: unimsg
 #: model:ir.model.fields,help:unimsg.field_unimsg_composer__account_id
 msgid ""
-"Channel account the message is sent from. Only accounts you can use for this"
-" document type are listed."
+"Channel account the message is sent from. Only accounts you can use for this "
+"document type are listed."
 msgstr ""
 
 #. module: unimsg
 #: model:ir.model.fields,help:unimsg.field_discuss_channel__channel_type
 msgid ""
-"Chat is private and unique between 2 persons. Group is private among invited"
-" persons. Channel can be freely joined (depending on its configuration)."
+"Chat is private and unique between 2 persons. Group is private among invited "
+"persons. Channel can be freely joined (depending on its configuration)."
 msgstr ""
 "Chat bersifat privat dan unik di antara 2 orang. Kelompok privat diantara "
 "mereka yang diundang. Channel bebas untuk semua orang (tergantung pada "
 "konfigurasi)."
+
+#. module: unimsg
+#: model:ir.module.module,summary:base.module_unimsg
+msgid ""
+"Chat with customers on WhatsApp, Telegram, Instagram, Bale, Rubika, Eitaa "
+"and live chat through unimsg"
+msgstr ""
 
 #. module: unimsg
 #: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__zh_cn
@@ -596,6 +659,11 @@ msgid "Contact Identity"
 msgstr ""
 
 #. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_discuss_channel__channel_type
+msgid "Conversation Type"
+msgstr ""
+
+#. module: unimsg
 #: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
 msgid "Conversation window"
 msgstr ""
@@ -610,6 +678,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:unimsg.unimsg_message_view_search
 msgid "Create Date"
 msgstr "Tanggal dibuat"
+
+#. module: unimsg
+#: model:ir.model,website_form_label:unimsg.model_res_partner
+msgid "Create a Customer"
+msgstr ""
 
 #. module: unimsg
 #: model_terms:ir.actions.act_window,help:unimsg.unimsg_account_action
@@ -675,6 +748,16 @@ msgstr ""
 #. module: unimsg
 #: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__prs_af
 msgid "Dari"
+msgstr ""
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__debug_logging
+msgid "Debug logging"
+msgstr ""
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__use_default_recipient
+msgid "Default Recipient"
 msgstr ""
 
 #. module: unimsg
@@ -821,8 +904,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/unimsg/models/unimsg_template_variable.py:0
 msgid ""
-"Dynamic button variable name must be the same as its respective button's "
-"name"
+"Dynamic button variable name must be the same as its respective button's name"
 msgstr ""
 
 #. module: unimsg
@@ -845,6 +927,14 @@ msgstr "Thread email"
 #. odoo-javascript
 #: code:addons/unimsg/static/src/components/phone_field/phone_field.js:0
 msgid "Enable Unimsg"
+msgstr ""
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_account.py:0
+msgid ""
+"Enabling debug logging stops medias (pictures, videos, pdf, ...) from being "
+"received."
 msgstr ""
 
 #. module: unimsg
@@ -994,8 +1084,7 @@ msgstr ""
 #. module: unimsg
 #. odoo-python
 #: code:addons/unimsg/models/unimsg_template_variable.py:0
-msgid ""
-"Field template variables %(var_names)s must be associated with a field."
+msgid "Field template variables %(var_names)s must be associated with a field."
 msgstr ""
 
 #. module: unimsg
@@ -1025,11 +1114,6 @@ msgstr "Follower"
 #: model:ir.model.fields,field_description:unimsg.field_unimsg_template__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "Follower (Mitra)"
-
-#. module: unimsg
-#: model:ir.model.fields,help:unimsg.field_unimsg_platform__icon
-msgid "Font Awesome class, e.g. fa-whatsapp."
-msgstr ""
 
 #. module: unimsg
 #: model:ir.model.fields,field_description:unimsg.field_unimsg_template__footer_text
@@ -1118,6 +1202,14 @@ msgstr ""
 #. module: unimsg
 #. odoo-python
 #: code:addons/unimsg/models/unimsg_template.py:0
+msgid ""
+"Free text variable in the header should be a valid named placeholder like "
+"{{user_name}}"
+msgstr ""
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
 msgid "Free text variable in the header should be {{1}}"
 msgstr ""
 
@@ -1193,13 +1285,6 @@ msgid "Green"
 msgstr "Hijau"
 
 #. module: unimsg
-#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_search
-#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_message_view_search
-#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_search
-msgid "Group By"
-msgstr "Dikelompokkan berdasarkan"
-
-#. module: unimsg
 #: model:ir.model.constraint,message:unimsg.constraint_discuss_channel_group_public_id_check
 msgid ""
 "Group authorization and group auto-subscription are only supported on "
@@ -1214,11 +1299,6 @@ msgstr ""
 #. module: unimsg
 #: model:ir.model.fields,field_description:unimsg.field_unimsg_template__has_action
 msgid "Has Action"
-msgstr ""
-
-#. module: unimsg
-#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__has_invalid_button_number
-msgid "Has Invalid Button Number"
 msgstr ""
 
 #. module: unimsg
@@ -1286,9 +1366,24 @@ msgid "Hello {{1}}, here is your order with the reference {{2}} ..."
 msgstr ""
 
 #. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_form
+msgid ""
+"Hello {{customer_name}}, here is your order with the reference "
+"{{reference_id}} ..."
+msgstr ""
+
+#. module: unimsg
 #: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__hi
 msgid "Hindi"
 msgstr "Hindi"
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_unimsg_template__variable_type
+msgid ""
+"How variables are written in the template:\n"
+"- Number: {{1}}, {{2}}, ...\n"
+"- Name: {{customer_name}}, {{order_id}}, ..."
+msgstr ""
 
 #. module: unimsg
 #: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__hu
@@ -1320,9 +1415,18 @@ msgstr "ID"
 #. module: unimsg
 #: model:ir.model.fields,field_description:unimsg.field_unimsg_account__platform_icon_url
 #: model:ir.model.fields,field_description:unimsg.field_unimsg_platform__icon
-#: model:ir.model.fields,field_description:unimsg.field_unimsg_platform__icon_url
 msgid "Icon"
 msgstr "Ikon"
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_platform__icon_url
+msgid "Icon URL"
+msgstr ""
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_unimsg_platform__icon
+msgid "Icon name, e.g. oi_whatsapp."
+msgstr ""
 
 #. module: unimsg
 #: model:ir.model.fields,field_description:unimsg.field_unimsg_message__idempotency_key
@@ -1362,11 +1466,6 @@ msgstr "Jika dicentang, pesan baru memerlukan penanganan dan perhatian Anda."
 #: model:ir.model.fields,help:unimsg.field_unimsg_template__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr "Jika dicentang, beberapa pesan mempunyai kesalahan dalam pengiriman."
-
-#. module: unimsg
-#: model:ir.model.fields,help:unimsg.field_res_users_settings__is_discuss_sidebar_category_unimsg_open
-msgid "If checked, the Unimsg category is open in the discuss sidebar"
-msgstr ""
 
 #. module: unimsg
 #: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__header_type__image
@@ -1420,6 +1519,14 @@ msgstr ""
 #. module: unimsg
 #: model:ir.model.fields,field_description:unimsg.field_unimsg_composer__invalid_phone_number_count
 msgid "Invalid Phone Number Count"
+msgstr ""
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid ""
+"Invalid variables: %(variables)s\n"
+"Variable type \"%(type)s\" expects format like %(expected)s."
 msgstr ""
 
 #. module: unimsg
@@ -1631,6 +1738,11 @@ msgid ""
 msgstr ""
 
 #. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_unimsg_account__debug_logging
+msgid "Log the API requests and responses in order to ease debugging."
+msgstr ""
+
+#. module: unimsg
 #: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__mk
 msgid "Macedonian"
 msgstr ""
@@ -1785,8 +1897,8 @@ msgstr ""
 #. module: unimsg
 #: model:ir.model.fields,help:unimsg.field_unimsg_account__window_policy
 msgid ""
-"Mirror of the App's service window. 'Enforce' disables the composer once the"
-" window has expired (WhatsApp: 24 hours); unimsg is the real enforcer and "
+"Mirror of the App's service window. 'Enforce' disables the composer once the "
+"window has expired (WhatsApp: 24 hours); unimsg is the real enforcer and "
 "answers error 131047."
 msgstr ""
 
@@ -1814,6 +1926,7 @@ msgstr "Template Saya"
 #: model:ir.model.fields,field_description:unimsg.field_unimsg_account__name
 #: model:ir.model.fields,field_description:unimsg.field_unimsg_platform__name
 #: model:ir.model.fields,field_description:unimsg.field_unimsg_template__name
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__variable_type__named
 #: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
 #: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_form
 msgid "Name"
@@ -1828,6 +1941,11 @@ msgstr "Network Error"
 #: model:ir.model.fields.selection,name:unimsg.selection__unimsg_webhook_event__state__new
 msgid "New"
 msgstr "Baru"
+
+#. module: unimsg
+#: model:res.groups.privilege,placeholder:unimsg.res_groups_privilege_unimsg
+msgid "No"
+msgstr ""
 
 #. module: unimsg
 #: model_terms:ir.actions.act_window,help:unimsg.unimsg_account_action
@@ -1845,16 +1963,16 @@ msgid "No Unimsg Messages found"
 msgstr ""
 
 #. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/core/public_web/messaging_menu_model_patch.js:0
+msgid "No Unimsg conversations yet."
+msgstr ""
+
+#. module: unimsg
 #. odoo-python
 #: code:addons/unimsg/wizard/unimsg_composer.py:0
 msgid "No approved Unimsg Templates are available for this model."
 msgstr ""
-
-#. module: unimsg
-#. odoo-javascript
-#: code:addons/unimsg/static/src/core/web/channel_selector_patch.js:0
-msgid "No results found"
-msgstr "Tidak ada hasil yang ditemukan"
 
 #. module: unimsg
 #. odoo-python
@@ -1886,6 +2004,11 @@ msgstr "Notifikasi"
 #. module: unimsg
 #: model:ir.model.fields,field_description:unimsg.field_unimsg_account__notify_user_ids
 msgid "Notify User"
+msgstr ""
+
+#. module: unimsg
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__variable_type__positional
+msgid "Number"
 msgstr ""
 
 #. module: unimsg
@@ -2113,14 +2236,6 @@ msgstr ""
 
 #. module: unimsg
 #. odoo-python
-#: code:addons/unimsg/models/res_partner.py:0
-msgid ""
-"Please enter at least 3 characters when searching a Phone/Mobile number."
-msgstr ""
-"Mohon masukkan setidaknya 3 karakter saat mencari nomor Telepon/Mobile."
-
-#. module: unimsg
-#. odoo-python
 #: code:addons/unimsg/wizard/unimsg_composer.py:0
 msgid "Please select a Unimsg Template to send."
 msgstr ""
@@ -2332,6 +2447,12 @@ msgid "Review Note"
 msgstr ""
 
 #. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/core/common/composer_actions_patch.js:0
+msgid "Revive Unimsg Conversation"
+msgstr ""
+
+#. module: unimsg
 #: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__ro
 msgid "Romanian"
 msgstr ""
@@ -2359,10 +2480,9 @@ msgid "Sample Value"
 msgstr ""
 
 #. module: unimsg
-#. odoo-javascript
-#: code:addons/unimsg/static/src/core/public_web/discuss_app_model_patch.js:0
-#: code:addons/unimsg/static/src/core/web/messaging_menu_patch.xml:0
-msgid "Search conversation"
+#. odoo-python
+#: code:addons/unimsg/models/ir_actions_server.py:0
+msgid "Send %(template_name)s"
 msgstr ""
 
 #. module: unimsg
@@ -2379,6 +2499,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/unimsg/static/src/chatter/web/chatter_patch.js:0
 #: code:addons/unimsg/static/src/components/phone_field/phone_field.js:0
+#: code:addons/unimsg/static/src/core/web/composer_patch.js:0
 #: model:ir.model.fields.selection,name:unimsg.selection__ir_actions_server__state__unimsg
 msgid "Send Unimsg Message"
 msgstr ""
@@ -2398,6 +2519,13 @@ msgstr ""
 #. module: unimsg
 #: model:ir.model.fields,field_description:unimsg.field_unimsg_platform__reactions
 msgid "Send reactions"
+msgstr ""
+
+#. module: unimsg
+#: model:ir.model.fields,help:unimsg.field_unimsg_template__use_default_recipient
+msgid ""
+"Send the message to the default recipient of the record (e.g. its partner). "
+"When disabled, set the phone field path yourself."
 msgstr ""
 
 #. module: unimsg
@@ -2467,8 +2595,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/unimsg/tools/unimsg_api.py:0
 msgid ""
-"Something went wrong when contacting unimsg, please try again later. If this"
-" happens frequently, contact support."
+"Something went wrong when contacting unimsg, please try again later. If this "
+"happens frequently, contact support."
 msgstr ""
 
 #. module: unimsg
@@ -2638,7 +2766,7 @@ msgid "Template Preview"
 msgstr "Pratinjau Contoh"
 
 #. module: unimsg
-#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__header_attachment_ids
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__header_attachment_id
 msgid "Template Static Header"
 msgstr ""
 
@@ -2664,14 +2792,6 @@ msgid "Template category is missing"
 msgstr ""
 
 #. module: unimsg
-#. odoo-python
-#: code:addons/unimsg/models/unimsg_template_variable.py:0
-msgid ""
-"Template variable should be in format {{number}}. Cannot parse "
-"\"%(placeholder)s\""
-msgstr ""
-
-#. module: unimsg
 #: model:ir.model.fields,field_description:unimsg.field_unimsg_preview__template_id
 #: model:ir.ui.menu,name:unimsg.unimsg_template_menu
 #: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
@@ -2694,7 +2814,8 @@ msgstr ""
 #: model_terms:ir.actions.act_window,help:unimsg.unimsg_template_action
 msgid ""
 "Templates created in unimsg will be visible here once they're synced.\n"
-"                You can also write new ones from here and submit them for review."
+"                You can also write new ones from here and submit them for "
+"review."
 msgstr ""
 
 #. module: unimsg
@@ -2738,8 +2859,7 @@ msgstr ""
 #. module: unimsg
 #. odoo-python
 #: code:addons/unimsg/models/unimsg_template.py:0
-msgid ""
-"The Header Text must either contain no variable or the first one {{1}}."
+msgid "The Header Text must contain at most one variable."
 msgstr ""
 
 #. module: unimsg
@@ -2797,6 +2917,12 @@ msgid "The media has no download URL."
 msgstr ""
 
 #. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_message.py:0
+msgid "The media retry is reserved to the webhook."
+msgstr ""
+
+#. module: unimsg
 #. odoo-javascript
 #: code:addons/unimsg/static/src/core/common/message_patch.js:0
 msgid "The message has been bounced."
@@ -2839,11 +2965,6 @@ msgid "The message is being processed."
 msgstr ""
 
 #. module: unimsg
-#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_form
-msgid "The phone number set in \"Buttons\" does not look correct."
-msgstr ""
-
-#. module: unimsg
 #: model:ir.model.constraint,message:unimsg.constraint_unimsg_platform_key_unique
 msgid "The platform key is unique."
 msgstr ""
@@ -2881,8 +3002,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/unimsg/models/unimsg_template.py:0
 msgid ""
-"The template name may only contain lowercase letters, digits and "
-"underscores."
+"The template name may only contain lowercase letters, digits and underscores."
 msgstr ""
 
 #. module: unimsg
@@ -2934,8 +3054,8 @@ msgstr ""
 #. module: unimsg
 #: model:ir.model.fields,help:unimsg.field_unimsg_account__callback_url
 msgid ""
-"This account's own callback URL (it carries an opaque routing key). Register"
-" it again after upgrading; the shared /unimsg/webhook URL keeps working for "
+"This account's own callback URL (it carries an opaque routing key). Register "
+"it again after upgrading; the shared /unimsg/webhook URL keeps working for "
 "accounts registered earlier."
 msgstr ""
 
@@ -2945,14 +3065,16 @@ msgid "This callback was already received."
 msgstr ""
 
 #. module: unimsg
-#: model:ir.model.constraint,message:unimsg.constraint_unimsg_contact_identity_account_identifier_unique
-msgid "This identifier already exists on the account."
+#. odoo-javascript
+#: code:addons/unimsg/static/src/core/common/thread_patch.xml:0
+msgid ""
+"This conversation has been closed as the reply window has expired. Send a "
+"template to reopen it."
 msgstr ""
 
 #. module: unimsg
-#. odoo-python
-#: code:addons/unimsg/models/discuss_channel.py:0
-msgid "This join method is not possible for regular channels."
+#: model:ir.model.constraint,message:unimsg.constraint_unimsg_contact_identity_account_identifier_unique
+msgid "This identifier already exists on the account."
 msgstr ""
 
 #. module: unimsg
@@ -2984,21 +3106,15 @@ msgid ""
 "- 'Update a Record': update the values of a record\n"
 "- 'Create Activity': create an activity (Discuss)\n"
 "- 'Send Email': post a message, a note or send an email (Discuss)\n"
-"- 'Send SMS': send SMS, log them on documents (SMS)- 'Add/Remove Followers': add or remove followers to a record (Discuss)\n"
+"- 'Send SMS': send SMS, log them on documents (SMS)- 'Add/Remove Followers': "
+"add or remove followers to a record (Discuss)\n"
 "- 'Create Record': create a new record with new values\n"
 "- 'Execute Code': a block of Python code that will be executed\n"
-"- 'Send Webhook Notification': send a POST request to an external system, also known as a Webhook\n"
-"- 'Execute Existing Actions': define an action that triggers several other server actions\n"
+"- 'Send Webhook Notification': send a POST request to an external system, "
+"also known as a Webhook\n"
+"- 'Multi Actions': define an action that triggers several other server "
+"actions\n"
 msgstr ""
-"Tipe server action. Value-value berikut tersedia:\n"
-"- 'Update Record': update value pada record\n"
-"- 'Buat Kegiatan': buat kegiatan (Discuss)\n"
-"- 'Kirim Email': post pesan, catatan atau kirim email (Discuss)\n"
-"- 'Kirim SMS': kirim SMS, catat mereka pada dokumen (SMS)- 'Tambahkan/Hapus Pengikut': tambahkan atau hapus pengikut ke record (Discuss)\n"
-"- 'Buat Record': buat record baru dengan value-value baru\n"
-"- 'Jalankan Kode': kode Python yang akan dijalankan\n"
-"- 'Kirim Notifikasi Webhook': kirim permintaan POST ke sistem eksternal, dikenal juga sebagai Webhook\n"
-"- 'Jalankan Action yang Tersedia': definisikan action yang memicu beberapa server action lainnya\n"
 
 #. module: unimsg
 #: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template__lang_code__uk
@@ -3079,11 +3195,6 @@ msgstr ""
 #. module: unimsg
 #: model:ir.actions.act_window,name:unimsg.unimsg_account_action
 msgid "Unimsg Accounts"
-msgstr ""
-
-#. module: unimsg
-#: model:ir.model.fields,field_description:unimsg.field_res_users_settings__is_discuss_sidebar_category_unimsg_open
-msgid "Unimsg Category Open"
 msgstr ""
 
 #. module: unimsg
@@ -3196,6 +3307,12 @@ msgid "Unimsg Typing Pending"
 msgstr ""
 
 #. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/core/common/im_status_patch.js:0
+msgid "Unimsg User"
+msgstr ""
+
+#. module: unimsg
 #: model:ir.model,name:unimsg.model_unimsg_webhook_event
 msgid "Unimsg Webhook Event"
 msgstr ""
@@ -3222,6 +3339,18 @@ msgid "Unknown error when processing a unimsg request."
 msgstr ""
 
 #. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid "Unnamed (copy)"
+msgstr ""
+
+#. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/core/public_web/messaging_menu_model_patch.js:0
+msgid "Unread"
+msgstr ""
+
+#. module: unimsg
 #: model:ir.model.fields.selection,name:unimsg.selection__unimsg_message__failure_type__unsupported_type
 msgid "Unsupported Message Type"
 msgstr ""
@@ -3245,7 +3374,8 @@ msgid ""
 "'comment': generated by user input e.g. through discuss or composer\n"
 "'email_outgoing': generated by a mailing\n"
 "'notification': generated by system e.g. tracking messages\n"
-"'auto_comment': generated by automated notification mechanism e.g. acknowledgment\n"
+"'auto_comment': generated by automated notification mechanism e.g. "
+"acknowledgment\n"
 "'user_notification': generated for a specific recipient"
 msgstr ""
 "Digunakan untuk mengkategorikan pembuat pesan\n"
@@ -3253,7 +3383,8 @@ msgstr ""
 "'comment': dibuat oleh input user contoh melalui discuss atau composer\n"
 "'email_outgoing': dibuat oleh oleh mailing\n"
 "'notification': dibuat oleh sistem contoh melacak pesan\n"
-"'auto_comment': dibuat oleh mekanisme notifikasi otomatis contoh acknowledgment\n"
+"'auto_comment': dibuat oleh mekanisme notifikasi otomatis contoh "
+"acknowledgment\n"
 "'user_notification': dibuat untuk penerima tertentu"
 
 #. module: unimsg
@@ -3262,19 +3393,24 @@ msgid "User"
 msgstr "Pengguna"
 
 #. module: unimsg
-#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template_variable__field_type__user_mobile
-msgid "User Mobile"
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template_variable__field_type__user_name
+msgid "User Name"
 msgstr ""
 
 #. module: unimsg
-#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template_variable__field_type__user_name
-msgid "User Name"
+#: model:ir.model.fields.selection,name:unimsg.selection__unimsg_template_variable__field_type__user_phone
+msgid "User Phone"
 msgstr ""
 
 #. module: unimsg
 #: model:ir.model,name:unimsg.model_res_users_settings
 msgid "User Settings"
 msgstr "Pengaturan User"
+
+#. module: unimsg
+#: model:res.groups.privilege,description:unimsg.res_groups_privilege_unimsg
+msgid "User access levels for the Unimsg module"
+msgstr ""
 
 #. module: unimsg
 #. odoo-python
@@ -3297,7 +3433,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/unimsg/wizard/unimsg_composer.py:0
 msgid ""
-"User mobile number required in template but no value set on user profile."
+"User phone number required in template but no value set on user profile."
 msgstr ""
 
 #. module: unimsg
@@ -3349,6 +3485,19 @@ msgid "Variable"
 msgstr "Variabel"
 
 #. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template_variable.py:0
+msgid ""
+"Variable %(placeholder)s is incorrectly formatted. Variable type \"%"
+"(type)s\" expects format like %(expected)s."
+msgstr ""
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__variable_type
+msgid "Variable Type"
+msgstr ""
+
+#. module: unimsg
 #: model:ir.model.fields,field_description:unimsg.field_unimsg_template_variable__line_type
 msgid "Variable location"
 msgstr ""
@@ -3360,10 +3509,26 @@ msgstr ""
 
 #. module: unimsg
 #. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid ""
+"Variable type \"Name\" expects placeholders like {{customer_name}} in the "
+"header text."
+msgstr ""
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_template.py:0
+msgid ""
+"Variable type \"Number\" only supports {{1}} as a placeholder in the header "
+"text."
+msgstr ""
+
+#. module: unimsg
+#. odoo-python
 #: code:addons/unimsg/models/unimsg_template_variable.py:0
 msgid ""
-"Variables %(field_names)s do not seem to be valid field path for model "
-"%(model_name)s."
+"Variables %(field_names)s do not seem to be valid field path for model %"
+"(model_name)s."
 msgstr ""
 
 #. module: unimsg
@@ -3384,6 +3549,17 @@ msgstr ""
 #. module: unimsg
 #: model:ir.model.fields.selection,name:unimsg.selection__unimsg_account__window_policy__warn
 msgid "Warn"
+msgstr ""
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_account.py:0
+msgid "Warning"
+msgstr ""
+
+#. module: unimsg
+#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__warning_message
+msgid "Warning Message"
 msgstr ""
 
 #. module: unimsg
@@ -3414,21 +3590,9 @@ msgid "Webhook registered."
 msgstr ""
 
 #. module: unimsg
-#: model:ir.model.fields,field_description:unimsg.field_unimsg_account__website_message_ids
-#: model:ir.model.fields,field_description:unimsg.field_unimsg_template__website_message_ids
-msgid "Website Messages"
-msgstr "Pesan situs"
-
-#. module: unimsg
 #: model:ir.model.fields,field_description:unimsg.field_unimsg_template_button__website_url
 msgid "Website URL"
 msgstr "URL Websi8te"
-
-#. module: unimsg
-#: model:ir.model.fields,help:unimsg.field_unimsg_account__website_message_ids
-#: model:ir.model.fields,help:unimsg.field_unimsg_template__website_message_ids
-msgid "Website communication history"
-msgstr "Sejarah komunikasi situs"
 
 #. module: unimsg
 #: model:ir.model.fields.selection,name:unimsg.selection__unimsg_account__platform__whatsapp
@@ -3440,8 +3604,8 @@ msgstr "WhatsApp"
 #. odoo-python
 #: code:addons/unimsg/models/unimsg_template.py:0
 msgid ""
-"When using a \"location\" header, there should 4 location variables not "
-"%(count)d."
+"When using a \"location\" header, there should 4 location variables not %"
+"(count)d."
 msgstr ""
 
 #. module: unimsg
@@ -3465,6 +3629,14 @@ msgid "Yellow"
 msgstr "Kuning"
 
 #. module: unimsg
+#. odoo-javascript
+#: code:addons/unimsg/static/src/discuss/core/common/discuss_channel_model_patch.js:0
+msgid ""
+"You are about to leave this conversation and will no longer have access to "
+"it unless you are invited again. Are you sure you want to continue?"
+msgstr ""
+
+#. module: unimsg
 #. odoo-python
 #: code:addons/unimsg/models/unimsg_template.py:0
 msgid ""
@@ -3475,8 +3647,7 @@ msgstr ""
 #. module: unimsg
 #. odoo-python
 #: code:addons/unimsg/models/unimsg_template_variable.py:0
-msgid ""
-"You are not allowed to use field %(field)s, contact your administrator."
+msgid "You are not allowed to use field %(field)s, contact your administrator."
 msgstr ""
 
 #. module: unimsg
@@ -3499,6 +3670,12 @@ msgid "You can only cancel messages which are in the queue."
 msgstr ""
 
 #. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/unimsg_message.py:0
+msgid "You can only link your own messages."
+msgstr ""
+
+#. module: unimsg
 #. odoo-javascript
 #: code:addons/unimsg/static/src/components/unimsg_variables_text_field/unimsg_variables_text_field.js:0
 msgid "You can set a maximum of %s variables."
@@ -3508,27 +3685,20 @@ msgstr ""
 #. odoo-python
 #: code:addons/unimsg/models/discuss_channel_member.py:0
 msgid ""
-"You can't leave this channel. As you are the owner of this conversation, you"
-" can only delete it."
+"You can't leave this channel. As you are the owner of this conversation, you "
+"can only delete it."
 msgstr ""
 
 #. module: unimsg
 #. odoo-python
 #: code:addons/unimsg/models/unimsg_template.py:0
-msgid ""
-"You cannot modify a template model when it is linked to server actions."
+msgid "You cannot modify a template model when it is linked to server actions."
 msgstr ""
 
 #. module: unimsg
 #. odoo-python
 #: code:addons/unimsg/wizard/unimsg_composer.py:0
 msgid "You cannot send messages from the selected account."
-msgstr ""
-
-#. module: unimsg
-#. odoo-python
-#: code:addons/unimsg/models/unimsg_template.py:0
-msgid "You may only use one header attachment for each template"
 msgstr ""
 
 #. module: unimsg
@@ -3567,6 +3737,18 @@ msgid "another document"
 msgstr ""
 
 #. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/res_partner.py:0
+msgid "channel_partner_ids"
+msgstr ""
+
+#. module: unimsg
+#. odoo-python
+#: code:addons/unimsg/models/res_partner.py:0
+msgid "channel_type"
+msgstr ""
+
+#. module: unimsg
 #: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
 msgid "e.g. \"Acme Inc. Support\""
 msgstr ""
@@ -3593,6 +3775,11 @@ msgstr ""
 
 #. module: unimsg
 #: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_form
+msgid "e.g. Invitation for {{user_name}}"
+msgstr ""
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_template_view_form
 msgid "e.g. https://www.example.com"
 msgstr ""
 
@@ -3605,12 +3792,6 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
 msgid "https://graph.unimsg.ir"
 msgstr ""
-
-#. module: unimsg
-#. odoo-python
-#: code:addons/unimsg/models/discuss_channel.py:0
-msgid "joined the channel"
-msgstr "bergabung ke channel"
 
 #. module: unimsg
 #: model_terms:ir.ui.view,arch_db:unimsg.unimsg_composer_view_form
@@ -3627,8 +3808,8 @@ msgstr ""
 #: code:addons/unimsg/models/unimsg_account.py:0
 msgid ""
 "unimsg only accepts HTTPS callback URLs, but this database builds %(url)s. "
-"Set the system parameter web.base.url to the public https:// address of this"
-" Odoo (reachable from the internet), then register again."
+"Set the system parameter web.base.url to the public https:// address of this "
+"Odoo (reachable from the internet), then register again."
 msgstr ""
 
 #. module: unimsg
@@ -3637,9 +3818,52 @@ msgstr ""
 msgid "variable"
 msgstr ""
 
-#. module: unimsg
-#: model_terms:ir.ui.view,arch_db:unimsg.template_message_preview
-msgid ""
-"<i class=\"oi fs-5\" data-icon=\"format_list_bulleted\" role=\"img\" aria-"
-"hidden=\"true\"/> See all options"
-msgstr ""
+#~ msgid "Channel Type"
+#~ msgstr "Tipe Saluran"
+
+#~ msgid "Group By"
+#~ msgstr "Dikelompokkan berdasarkan"
+
+#~ msgid "No results found"
+#~ msgstr "Tidak ada hasil yang ditemukan"
+
+#~ msgid ""
+#~ "Please enter at least 3 characters when searching a Phone/Mobile number."
+#~ msgstr ""
+#~ "Mohon masukkan setidaknya 3 karakter saat mencari nomor Telepon/Mobile."
+
+#~ msgid ""
+#~ "Type of server action. The following values are available:\n"
+#~ "- 'Update a Record': update the values of a record\n"
+#~ "- 'Create Activity': create an activity (Discuss)\n"
+#~ "- 'Send Email': post a message, a note or send an email (Discuss)\n"
+#~ "- 'Send SMS': send SMS, log them on documents (SMS)- 'Add/Remove "
+#~ "Followers': add or remove followers to a record (Discuss)\n"
+#~ "- 'Create Record': create a new record with new values\n"
+#~ "- 'Execute Code': a block of Python code that will be executed\n"
+#~ "- 'Send Webhook Notification': send a POST request to an external system, "
+#~ "also known as a Webhook\n"
+#~ "- 'Execute Existing Actions': define an action that triggers several "
+#~ "other server actions\n"
+#~ msgstr ""
+#~ "Tipe server action. Value-value berikut tersedia:\n"
+#~ "- 'Update Record': update value pada record\n"
+#~ "- 'Buat Kegiatan': buat kegiatan (Discuss)\n"
+#~ "- 'Kirim Email': post pesan, catatan atau kirim email (Discuss)\n"
+#~ "- 'Kirim SMS': kirim SMS, catat mereka pada dokumen (SMS)- 'Tambahkan/"
+#~ "Hapus Pengikut': tambahkan atau hapus pengikut ke record (Discuss)\n"
+#~ "- 'Buat Record': buat record baru dengan value-value baru\n"
+#~ "- 'Jalankan Kode': kode Python yang akan dijalankan\n"
+#~ "- 'Kirim Notifikasi Webhook': kirim permintaan POST ke sistem eksternal, "
+#~ "dikenal juga sebagai Webhook\n"
+#~ "- 'Jalankan Action yang Tersedia': definisikan action yang memicu "
+#~ "beberapa server action lainnya\n"
+
+#~ msgid "Website Messages"
+#~ msgstr "Pesan situs"
+
+#~ msgid "Website communication history"
+#~ msgstr "Sejarah komunikasi situs"
+
+#~ msgid "joined the channel"
+#~ msgstr "bergabung ke channel"
