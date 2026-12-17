@@ -8,22 +8,20 @@ patch(MessagingMenu, {
 });
 
 patch(MessagingMenu.prototype, {
-    get tabs() {
-        const items = super.tabs;
+    get _tabs() {
+        const items = super._tabs;
         const hasUnimsg = Object.values(this.store.Thread.records).some(
             ({ channel_type }) => channel_type === "unimsg"
         );
         if (hasUnimsg) {
             items.push({
+                counter: this.store.discuss.unimsg.threadsWithCounter.length,
                 icon: "o-unimsg-logoIcon",
                 id: "unimsg",
                 label: _t("Unimsg"),
+                sequence: 80,
             });
         }
         return items;
-    },
-
-    get displayStartConversation() {
-        return super.displayStartConversation && this.store.discuss.activeTab !== "unimsg";
     },
 });

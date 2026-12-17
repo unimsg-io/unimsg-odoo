@@ -8,7 +8,7 @@ defineUnimsgModels();
 
 test("WhatsApp channel chat windows should have thread icon", async () => {
     const pyEnv = await startServer();
-    const unimsgPartnerId = pyEnv["res.partner"].create({});
+    const unimsgPartnerId = pyEnv["res.partner"].create({ name: "Unimsg User" });
     pyEnv["discuss.channel"].create({
         name: "WhatsApp 1",
         channel_member_ids: [
@@ -21,5 +21,5 @@ test("WhatsApp channel chat windows should have thread icon", async () => {
     await start();
     await click(".o_menu_systray i[aria-label='Messages']");
     await click(".o-mail-NotificationItem");
-    await contains(".o-mail-ChatWindow-header .o-mail-ThreadIcon");
+    await contains(".o-mail-ChatWindow-header .o-unimsg-platformIcon");
 });

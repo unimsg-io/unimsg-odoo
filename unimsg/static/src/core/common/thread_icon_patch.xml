@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates>
     <t t-name="unimsg.ThreadIcon" t-inherit="mail.ThreadIcon" t-inherit-mode="extension">
-        <xpath expr="//*[contains(@class, 'o-mail-ThreadIcon')]" position="inside">
+        <xpath expr="//*[hasclass('o-mail-ThreadIcon')]" position="inside">
             <t t-if="props.thread.channel_type === 'unimsg'">
                 <t name="unimsg">
                     <t name="unimsg_static">

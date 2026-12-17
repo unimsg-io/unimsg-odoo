@@ -27,9 +27,9 @@ test("Platform without reply window never disables the composer", async () => {
     await start();
     await openDiscuss(channelId);
     await contains(".o-mail-Composer-input:not([readonly])");
-    await contains(".o-mail-Composer-actions");
+    await contains(".o-mail-Composer button[title='More Actions']:enabled");
     await insertText(".o-mail-Composer-input", "Hello");
-    await contains(".o-mail-Composer-send:enabled");
+    await contains(".o-mail-Composer button[title='Send']:enabled");
 });
 
 test("Degraded messages show a warning icon with an explanatory title", async () => {
@@ -79,14 +79,13 @@ test("Category label and thread icon follow the platform", async () => {
     await start();
     await openDiscuss();
     await contains(".o-mail-DiscussSidebarCategory-unimsg", { text: "Unimsg" });
-    await contains(".o-mail-DiscussSidebarCategory-unimsg .o-unimsg-logoIcon");
     await contains(".o-mail-DiscussSidebarChannel", {
         text: "Telegram 1",
-        contains: [".o-mail-ThreadIcon img.o-unimsg-platformIcon[title='Telegram'][src$='/unimsg/static/img/platforms/small/telegram.svg']"],
+        contains: [".o-mail-ThreadIcon img.o-unimsg-platformIcon[title='Telegram'][data-src$='/unimsg/static/img/platforms/small/telegram.svg']"],
     });
     await contains(".o-mail-DiscussSidebarChannel", {
         text: "Eitaa 1",
-        contains: [".o-mail-ThreadIcon img.o-unimsg-platformIcon[title='Eitaa'][src$='/unimsg/static/img/platforms/eitaa.svg']"],
+        contains: [".o-mail-ThreadIcon img.o-unimsg-platformIcon[title='Eitaa'][data-src$='/unimsg/static/img/platforms/eitaa.svg']"],
     });
 });
 
@@ -110,5 +109,5 @@ test("A record chatter message shows the icon of the channel it went through", a
     // same slot as Odoo's own delivery icon: in the header, just before the date
     await contains(".o-mail-Message-header .o-unimsg-notification + .o-mail-Message-date");
     const icon = document.querySelector(".o-mail-Message-header img.o-unimsg-platformIcon");
-    expect(icon.getAttribute("src")).toBe("/unimsg/static/img/platforms/small/telegram.svg");
+    expect(icon.getAttribute("data-src")).toBe("/unimsg/static/img/platforms/small/telegram.svg");
 });

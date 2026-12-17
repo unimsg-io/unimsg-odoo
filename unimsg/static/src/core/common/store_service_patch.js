@@ -10,27 +10,4 @@ patch(Store.prototype, {
         }
         return params;
     },
-
-    async openUnimsgChannel(id, name) {
-        const thread = this.Thread.insert({
-            channel_type: "unimsg",
-            id,
-            model: "discuss.channel",
-            name,
-        });
-        if (!thread.avatarCacheKey) {
-            thread.avatarCacheKey = "hello";
-        }
-        if (!thread.hasSelfAsMember) {
-            const data = await this.env.services.orm.call(
-                "discuss.channel",
-                "unimsg_channel_join_and_pin",
-                [[id]]
-            );
-            this.insert(data);
-        } else if (!thread.is_pinned) {
-            thread.pin();
-        }
-        thread.open();
-    },
 });

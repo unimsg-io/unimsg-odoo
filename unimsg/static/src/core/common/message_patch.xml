@@ -33,7 +33,7 @@
         <!-- direction follows the text (Persian vs Latin) on the text only: putting
              it on the flex row that holds the bubble and the actions would flip
              their order message by message. -->
-        <xpath expr="//div[contains(@class, 'o-mail-Message-richBody')]" position="attributes">
+        <xpath expr="//div[hasclass('o-mail-Message-richBody')]" position="attributes">
             <attribute name="t-att-dir">message.message_type === 'unimsg_message' ? 'auto' : false</attribute>
         </xpath>
     </t>

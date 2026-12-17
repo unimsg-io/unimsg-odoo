@@ -62,11 +62,25 @@ patch(Composer.prototype, {
         }
     },
 
-    get hasSendButtonNonEditing() {
-        if (this.isUnimsgInactive) {
+    get areAllActionsDisabled() {
+        return this.isUnimsgInactive || super.areAllActionsDisabled;
+    },
+
+    get allowUpload() {
+        if (
+            this.isUnimsgThread &&
+            this.props.composer.attachments.length >= this.unimsgMaxAttachments
+        ) {
             return false;
         }
-        return super.hasSendButtonNonEditing;
+        return super.allowUpload;
+    },
+
+    get isMultiUpload() {
+        if (this.isUnimsgThread) {
+            return this.unimsgMaxAttachments > 1;
+        }
+        return super.isMultiUpload;
     },
 
     /** @override */

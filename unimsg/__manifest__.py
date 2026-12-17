@@ -1,6 +1,6 @@
 {
     "name": "Unimsg",
-    "version": "18.0.1.2.1",
+    "version": "19.0.1.2.1",
     "category": "Marketing/Unimsg",
     "author": "OdooPro",
     "website": "https://www.odoopro.ae/modules/unimsg",

@@ -9,7 +9,7 @@ import { getPlatform } from "./platforms";
 patch(Thread.prototype, {
     get importantCounter() {
         if (this.channel_type === "unimsg") {
-            return this.selfMember?.message_unread_counter || this.message_needaction_counter;
+            return this.self_member_id?.message_unread_counter || this.message_needaction_counter;
         }
         return super.importantCounter;
     },
@@ -23,16 +23,13 @@ patch(Thread.prototype, {
     get canLeave() {
         return this.channel_type !== "unimsg" && super.canLeave;
     },
-    get canUnpin() {
-        if (this.channel_type === "unimsg") {
-            return this.importantCounter === 0;
-        }
-        return super.canUnpin;
+    get allowedToUnpinChannelTypes() {
+        return [...super.allowedToUnpinChannelTypes, "unimsg"];
     },
 
     get avatarUrl() {
         if (this.channel_type === "unimsg" && this.correspondent) {
-            return this.correspondent.persona.avatarUrl;
+            return this.correspondent.avatarUrl;
         }
         return super.avatarUrl;
     },

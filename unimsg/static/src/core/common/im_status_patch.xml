@@ -3,8 +3,8 @@
 
     <t t-name="unimsg.ImStatus" t-inherit="mail.ImStatus" t-inherit-mode="extension">
         <xpath expr="//i[@title='Bot']" position="after">
-            <t t-elif="props.member?.eq(props.member.thread.unimsgMember)">
-                <t t-set="platform" t-value="props.member.thread.unimsgPlatform"/>
+            <t t-elif="props.member?.eq(props.member.channel_id.unimsgMember)">
+                <t t-set="platform" t-value="props.member.channel_id.unimsgPlatform"/>
                 <img t-if="platform.smallSrc" class="o-unimsg-platformIcon" t-att-src="platform.smallSrc"
                     t-att-title="platform.label + ' User'" t-att-alt="platform.label + ' User'"/>
                 <i t-else="" t-att-class="platform.icon + ' ' + platform.color"

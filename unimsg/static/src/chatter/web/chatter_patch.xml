@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates>
     <t t-name="unimsg.Chatter" t-inherit="mail.Chatter" t-inherit-mode="extension">
-        <xpath expr="//*[contains(@class, 'o-mail-Chatter-activity')]" position="before">
+        <xpath expr="//*[hasclass('o-mail-Chatter-activity')]" position="before">
             <button t-if="state.thread.canSendUnimsg"
                 class="btn btn-secondary text-nowrap me-1"
                 t-att-class="{'my-2': !props.compactHeight }"

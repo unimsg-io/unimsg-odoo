@@ -1,6 +1,5 @@
 import { click, contains, start, startServer } from "@mail/../tests/mail_test_helpers";
 import { describe, test } from "@odoo/hoot";
-import { Command, serverState } from "@web/../tests/web_test_helpers";
 import { defineUnimsgModels } from "@unimsg/../tests/unimsg_test_helpers";
 
 describe.current.tags("desktop");
@@ -22,7 +21,6 @@ test("Notification items should have unread counter for unread messages", async 
     const channelId = pyEnv["discuss.channel"].create({
         name: "WhatsApp 1",
         channel_type: "unimsg",
-        channel_member_ids: [Command.create({ partner_id: serverState.partnerId })],
     });
     pyEnv["mail.message"].create({
         body: "Unimsg Message",
