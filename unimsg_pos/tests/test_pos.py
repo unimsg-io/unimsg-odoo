@@ -23,7 +23,7 @@ class TestUnimsgPos(UnimsgCommon):
             template_name="pos_rcpt",
             template_type="utility",
             header_type="image",
-            phone_field="partner_id.mobile",
+            phone_field="partner_id.phone",
         )
         self.marketing_tmpl = self._make_pos_template(
             template_name="pos_mkt", template_type="marketing"
@@ -115,7 +115,7 @@ class TestUnimsgPos(UnimsgCommon):
         invoice_ok = self._make_template(
             template_name="inv_phone",
             model_id=self.move_model,
-            phone_field="partner_id.mobile",
+            phone_field="partner_id.phone",
         )
         settings = self.env["res.config.settings"].new(
             {"pos_config_id": False, "pos_unimsg_invoice_template_id": invoice_ok.id}
