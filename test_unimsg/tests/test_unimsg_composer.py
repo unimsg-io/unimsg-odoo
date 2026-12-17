@@ -82,7 +82,7 @@ class UnimsgComposerCase(UnimsgFullCase):
                             {
                                 "name": "{{2}}",
                                 "line_type": "body",
-                                "field_type": "user_mobile",
+                                "field_type": "user_phone",
                                 "demo_value": "+91 12345 12345",
                             },
                         ),
@@ -147,7 +147,7 @@ class UnimsgComposerRendering(UnimsgComposerCase):
             test_record,
             fields_values={
                 "body": f"<p>Hello I am {user.name},<br>Here my mobile number: "
-                f"{user.mobile},<br>You are coming from "
+                f"{user.phone},<br>You are coming from "
                 f"{test_record.country_id.name}.<br>Welcome to {free_text} office</p>",
             },
         )
@@ -194,28 +194,28 @@ class UnimsgComposerRendering(UnimsgComposerCase):
                 self.test_base_records[0],
                 "Asia/Kolkata",
                 base_model,
-                "Jan 19, 2024, 5:30:00 AM Asia/Kolkata",
+                "01/19/2024 05:30:00 AM Asia/Kolkata",
             ),
             (
                 self.test_base_records[0],
                 False,
                 base_model,
-                "Jan 19, 2024, 12:00:00 AM UTC",
+                "01/19/2024 12:00:00 AM UTC",
             ),
             (
                 record_tz,
                 "Asia/Kolkata",
                 tz_model,
-                "Jan 19, 2024, 1:00:00 AM Europe/Brussels",
+                "01/19/2024 01:00:00 AM Europe/Brussels",
             ),
-            (record_tz, False, tz_model, "Jan 19, 2024, 1:00:00 AM Europe/Brussels"),
+            (record_tz, False, tz_model, "01/19/2024 01:00:00 AM Europe/Brussels"),
             (
                 record_tz_false,
                 "Asia/Kolkata",
                 tz_model,
-                "Jan 19, 2024, 5:30:00 AM Asia/Kolkata",
+                "01/19/2024 05:30:00 AM Asia/Kolkata",
             ),
-            (record_tz_false, False, tz_model, "Jan 19, 2024, 12:00:00 AM UTC"),
+            (record_tz_false, False, tz_model, "01/19/2024 12:00:00 AM UTC"),
             (record_datetime_false, "Asia/Kolkata", tz_model, ""),
         ]:
             with self.subTest(record=test_record, user_tz=user_tz, model=model_id):
@@ -421,10 +421,10 @@ class UnimsgComposerRendering(UnimsgComposerCase):
                 "text",
                 {
                     "header_text": "Header {{1}}",
-                    "variable_ids": header_var("user_mobile"),
+                    "variable_ids": header_var("user_phone"),
                 },
                 {},
-                {"body": f"<p><b>Header {self.env.user.mobile}</b></p>{hello}"},
+                {"body": f"<p><b>Header {self.env.user.phone}</b></p>{hello}"},
             ),
             (
                 "image",

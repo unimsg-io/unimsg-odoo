@@ -37,7 +37,7 @@ class TestTestModels(UnimsgFullCase):
                     "model_id": model_id,
                     "body": "x",
                     "account_id": self.account.id,
-                    "phone_field": "customer_id.mobile",
+                    "phone_field": "customer_id.email",
                 }
             )
         Template.create(

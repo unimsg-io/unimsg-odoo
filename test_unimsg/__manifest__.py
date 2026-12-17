@@ -1,6 +1,6 @@
 {
     "name": "Unimsg Tests",
-    "version": "18.0.1.2.0",
+    "version": "19.0.1.2.0",
     "category": "Hidden",
     "sequence": 9898,
     "author": "OdooPro",

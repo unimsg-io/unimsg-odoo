@@ -163,10 +163,9 @@ class TestDiscussChannelMultiUsers(UnimsgFullCase):
             cls.env,
             company_id=cls.company_admin.id,
             country_id=cls.env.ref("base.us").id,
-            groups="base.group_user,mail.group_mail_template_editor",
+            groups="base.group_user,mail.group_mail_template_editor,mail.group_mail_notification_type_inbox",
             login="employee_2",
             name="Arthur Employee",
-            notification_type="inbox",
             signature="--\nArthur",
         )
         cls.account.write(
@@ -181,7 +180,6 @@ class TestDiscussChannelMultiUsers(UnimsgFullCase):
             {
                 "country_id": cls.env.ref("base.be").id,
                 "email": "unimsg.customer@test.example.com",
-                "mobile": "+1 804-555-0268",
                 "name": "Unimsg Customer",
                 "phone": "+1 804-555-0268",
             }

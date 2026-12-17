@@ -272,9 +272,8 @@ class TestUnimsgWebhookFlow(UnimsgWebhookCase):
             channel.channel_partner_ids,
             self.user_unimsg_admin.partner_id + new_partner,
         )
-        self.assertEqual(new_partner.mobile, "+32499123456")
+        self.assertEqual(new_partner.phone, "+32499123456")
         self.assertEqual(new_partner.name, "+32499123456")
-        self.assertFalse(new_partner.phone)
 
     def test_responsible_with_template(self):
         """Who is notified when a customer answers a template."""

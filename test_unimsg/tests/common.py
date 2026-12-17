@@ -33,7 +33,7 @@ class UnimsgFullCase(UnimsgCommon, MockIncomingUnimsg):
             + cls.user_unimsg_admin
             + cls.user_employee_unimsg
         ):
-            user.mobile = f"+32 485 00 11 {index:02d}"
+            user.phone = f"+32 485 00 11 {index:02d}"
         cls.account_2 = cls.env["unimsg.account"].create(
             {
                 "name": "Test WA 2",
@@ -51,7 +51,6 @@ class UnimsgFullCase(UnimsgCommon, MockIncomingUnimsg):
             {
                 "country_id": country_be.id,
                 "email": "unimsg.customer@test.example.com",
-                "mobile": "0485001122",
                 "name": "Unimsg Customer",
                 "phone": "0485221100",
             }
