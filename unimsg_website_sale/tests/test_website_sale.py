@@ -16,7 +16,7 @@ class TestUnimsgWebsiteSale(UnimsgCommon):
             name="Order",
             template_name="order_test",
             model_id=cls.env["ir.model"]._get_id("sale.order"),
-            phone_field="partner_id.mobile",
+            phone_field="partner_id.phone",
         )
         cls.product = cls.env["product.product"].create(
             {"name": "Unimsg Product", "list_price": 10.0}
