@@ -72,8 +72,26 @@ class MailMessage(models.Model):
             )
             self._bus_send_reaction_group(reaction_content)
 
-    def _to_store(self, store: Store, /, **kwargs):
-        super()._to_store(store, **kwargs)
+    def _to_store_defaults(self, target):
+        return super()._to_store_defaults(target) + [
+            "unimsgStatus",
+            "unimsgDegraded",
+            "unimsgPlatformKey",
+            "unimsgForwarded",
+        ]
+
+    def _to_store(self, store: Store, fields, **kwargs):
+        unimsg_fields = {
+            "unimsgStatus",
+            "unimsgDegraded",
+            "unimsgPlatformKey",
+            "unimsgForwarded",
+        }
+        super()._to_store(
+            store, [f for f in fields if f not in unimsg_fields], **kwargs
+        )
+        if not unimsg_fields.intersection(fields):
+            return
         unimsg_mail_messages = self.filtered(
             lambda m: m.message_type == "unimsg_message"
         )

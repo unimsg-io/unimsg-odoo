@@ -35,13 +35,10 @@ class UnimsgWebhookEvent(models.Model):
     error = fields.Text()
     received_at = fields.Datetime(default=fields.Datetime.now)
 
-    _sql_constraints = [
-        (
-            "account_body_hash_unique",
-            "unique(account_id, body_hash)",
-            "This callback was already received.",
-        ),
-    ]
+    _account_body_hash_unique = models.Constraint(
+        "unique(account_id, body_hash)",
+        "This callback was already received.",
+    )
 
     @api.model
     def _store(self, account, body_hash: str, field: str, value: dict):

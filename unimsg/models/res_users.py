@@ -39,7 +39,7 @@ class ResUsers(models.Model):
             # the open Discuss tabs of the user pick the new value up at once
             settings._bus_send(
                 "res.users.settings",
-                settings._res_users_settings_format(
+                settings._format_settings(
                     ["id", "unimsg_auto_open_chat_window"]
                 ),
             )

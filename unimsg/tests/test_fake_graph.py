@@ -293,8 +293,7 @@ class TestFakeGraph(UnimsgCommon, MockIncomingUnimsg):
         )
         message = self.env["unimsg.message"].search([("msg_uid", "=", "wamid.fw1")])
         self.assertTrue(message.forwarded)
-        store = Store()
-        message.mail_message_id._to_store(store)
+        store = Store().add(message.mail_message_id)
         record = next(
             r
             for r in store.get_result()["mail.message"]

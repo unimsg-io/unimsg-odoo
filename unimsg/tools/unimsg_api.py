@@ -8,12 +8,11 @@ rules-based template review, ``X-Unimsg-Degraded`` header).
 
 import json
 import logging
-import threading
 from urllib.parse import urlsplit, urlunsplit
 
 import requests
 
-from odoo import _
+from odoo import _, modules
 from odoo.exceptions import RedirectWarning
 
 from .unimsg_exception import UnimsgError
@@ -136,7 +135,7 @@ class UnimsgApi:
                 envelope in the answer.
             RedirectWarning: the account has no token or phone id.
         """
-        if getattr(threading.current_thread(), "testing", False):
+        if modules.module.current_test:
             raise UnimsgError("API requests disabled in testing.")
         if not all([self.token, self.phone_uid, self.base_url]):
             action = self.account.env.ref("unimsg.unimsg_account_action")

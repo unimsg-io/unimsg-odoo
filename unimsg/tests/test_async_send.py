@@ -86,7 +86,7 @@ class TestAsyncSend(UnimsgCommon, MockIncomingUnimsg):
         other = self.env["res.partner"].create(
             {
                 "name": "Other",
-                "mobile": "+32 456 11 22 33",
+                "phone": "+32 456 11 22 33",
                 "country_id": self.env.ref("base.be").id,
             }
         )
@@ -135,14 +135,13 @@ class TestAsyncSend(UnimsgCommon, MockIncomingUnimsg):
             body="answer", message_type="unimsg_message"
         )
         pushed = []
-        real = type(channel)._bus_send_store
+        real = Store.bus_send
 
-        def _record(thread, *args, **kwargs):
-            if args and isinstance(args[0], Store):
-                pushed.append(args[0].get_result())
-            return real(thread, *args, **kwargs)
+        def _record(store, *args, **kwargs):
+            pushed.append(store.get_result())
+            return real(store, *args, **kwargs)
 
-        with patch.object(type(channel), "_bus_send_store", _record):
+        with patch.object(Store, "bus_send", _record):
             with self.mockUnimsgGateway():
                 pass
         statuses = [

@@ -76,7 +76,7 @@ class TestWebhookFlow(UnimsgCommon, MockIncomingUnimsg):
         )
         self.assertEqual(channel.name, "+32456000003")
         self.assertEqual(channel.unimsg_partner_id.name, "+32456000003")
-        self.assertEqual(channel.unimsg_partner_id.mobile, "+32456000003")
+        self.assertEqual(channel.unimsg_partner_id.phone, "+32456000003")
 
     def test_failed_event_can_be_retried(self):
         value = self._text_value("32456000003", "retry me", "wamid.retry1")

@@ -2,14 +2,13 @@ import json
 import logging
 import mimetypes
 import re
-import threading
 import time
 import uuid
 from datetime import timedelta
 
 from markupsafe import Markup, escape
 
-from odoo import Command, _, api, fields, models
+from odoo import Command, _, api, fields, models, modules
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools import groupby, html2plaintext, plaintext2html
 
@@ -158,13 +157,10 @@ class UnimsgMessage(models.Model):
         related="mail_message_id.body", string="Body", related_sudo=False
     )
 
-    _sql_constraints = [
-        (
-            "unique_msg_uid",
-            "unique(msg_uid)",
-            "Each unimsg message should correspond to a single message uuid.",
-        )
-    ]
+    _unique_msg_uid = models.Constraint(
+        "unique(msg_uid)",
+        "Each unimsg message should correspond to a single message uuid.",
+    )
 
     # ------------------------------------------------------------
     # COMPUTES
@@ -246,18 +242,15 @@ class UnimsgMessage(models.Model):
             mail_message = message.mail_message_id
             if mail_message.model != "discuss.channel" or not mail_message.res_id:
                 continue
-            store = Store()
-            store.add(
+            channel = self.env["discuss.channel"].browse(mail_message.res_id)
+            Store(bus_channel=channel).add(
                 mail_message,
                 {
                     "unimsgStatus": message.state,
                     "unimsgDegraded": message.degraded,
                     "unimsgPlatformKey": message.platform or False,
                 },
-            )
-            self.env["discuss.channel"].browse(mail_message.res_id)._bus_send_store(
-                store
-            )
+            ).bus_send()
 
     def _apply_opt_out_rules(self):
         """Opt the sender out on a keyword, back in on any other message (D17)."""
@@ -431,13 +424,14 @@ class UnimsgMessage(models.Model):
             }
         )
         self.write({"media_retry_json": False, "media_retry_after": False})
-        mail_message._bus_send_store(
+        channel = self.env[mail_message.model].browse(mail_message.res_id)
+        Store(bus_channel=channel).add(
             mail_message,
-            {
-                "attachment_ids": Store.many(mail_message.attachment_ids.sorted("id")),
-                "body": mail_message.body,
-            },
-        )
+            [
+                Store.Many("attachment_ids", sort="id"),
+                "body",
+            ],
+        ).bus_send()
 
     @api.autovacuum
     def _gc_unimsg_messages(self):
@@ -525,7 +519,7 @@ class UnimsgMessage(models.Model):
         unreachable unimsg never holds the cron past its time limit.
         """
         started = time.monotonic()
-        with_commit = not getattr(threading.current_thread(), "testing", False)
+        with_commit = not modules.module.current_test
         done = 0
         seen = set()
         while True:

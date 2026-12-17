@@ -154,18 +154,15 @@ class UnimsgAccount(models.Model):
     templates_count = fields.Integer(compute="_compute_templates_count")
     messages_count = fields.Integer(compute="_compute_messages_count")
 
-    _sql_constraints = [
-        (
-            "phone_uid_unique",
-            "unique(phone_uid, graph_base_url)",
-            "The same phone number ID already exists",
-        ),
-        (
-            "verify_token_unique",
-            "unique(webhook_verify_token)",
-            "The webhook verify token must be unique.",
-        ),
-    ]
+    _phone_uid_unique = models.Constraint(
+        "unique(phone_uid, graph_base_url)",
+        "The same phone number ID already exists",
+    )
+
+    _verify_token_unique = models.Constraint(
+        "unique(webhook_verify_token)",
+        "The webhook verify token must be unique.",
+    )
 
     # ------------------------------------------------------------
     # CONSTRAINTS / COMPUTES

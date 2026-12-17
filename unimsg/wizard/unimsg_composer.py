@@ -418,8 +418,8 @@ class UnimsgComposer(models.TransientModel):
         template = self.template_id
         if template.variable_ids:
             if (
-                "user_mobile" in template.variable_ids.mapped("field_type")
-                and not self.env.user.mobile
+                "user_phone" in template.variable_ids.mapped("field_type")
+                and not self.env.user.phone
             ):
                 raise ValidationError(
                     _(

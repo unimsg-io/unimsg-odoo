@@ -1,5 +1,17 @@
 # Changelog
 
+## 19.0.1.2.1
+
+- Ported to Odoo 19.0: the group uses a `res.groups.privilege` (no more module
+  category), SQL constraints are `models.Constraint` (the channel group check is widened
+  through the table objects), the Store serialisation follows the 19 API
+  (`_to_store_defaults`, `_to_store(store, fields)`, `_thread_to_store(store, fields)`,
+  explicit `bus_send()`), owner-leave is guarded by an `ondelete` on the channel member.
+- `res.partner.mobile` and `res.users.mobile` no longer exist: numbers are looked up on
+  `phone`, the variable type `user_mobile` is now `user_phone` (migrated).
+- Tests mocking the API use `modules.module.current_test` instead of the thread flag.
+- Frontend adapted to the 19 mail models and composer actions.
+
 ## 18.0.1.0.0
 
 - Sending is asynchronous: `unimsg.message._send()` only queues the message and wakes

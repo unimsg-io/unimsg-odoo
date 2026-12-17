@@ -90,7 +90,7 @@
                 <filter string="Last Year" name="last_year" domain="[('create_date', '&gt;=', (context_today() - datetime.timedelta(days=365)).strftime('%Y-%m-%d'))]"/>
                 <separator/>
                 <filter string="Create Date" name="filter_create_date" date="create_date"/>
-                <group string="Group By">
+                <group>
                     <filter string="Sent To" name="groupby_recipient" context="{'group_by': 'recipient'}"/>
                     <filter string="State" name="groupby_state" context="{'group_by': 'state'}"/>
                     <filter string="Template" name="groupby_template_id" context="{'group_by': 'template_id'}"/>

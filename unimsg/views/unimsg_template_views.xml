@@ -227,7 +227,7 @@
                 <filter string="Approved" name="approved" domain="[('status', '=', 'approved')]"/>
                 <separator/>
                 <filter string="Archived" name="filter_archived" domain="[('active', '=', False)]"/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter string="Model" name="model_id" domain="[]" context="{'group_by': 'model_id'}"/>
                     <filter string="Status" name="status" domain="[]" context="{'group_by': 'status'}"/>
                     <filter string="Account" name="groupby_account_id" domain="[]" context="{'group_by': 'account_id'}"/>

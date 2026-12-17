@@ -152,7 +152,7 @@ class TestHardening(UnimsgCommon, MockIncomingUnimsg):
         settings = self.env["res.users.settings"]._find_or_create_for_user(user)
         self.assertFalse(settings.unimsg_auto_open_chat_window)
         self.assertFalse(
-            settings._res_users_settings_format(["id", "unimsg_auto_open_chat_window"])[
+            settings._format_settings(["id", "unimsg_auto_open_chat_window"])[
                 "unimsg_auto_open_chat_window"
             ]
         )

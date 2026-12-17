@@ -132,7 +132,7 @@
                 <field name="app_uid"/>
                 <separator/>
                 <filter string="Archived" name="filter_archived" domain="[('active', '=', False)]"/>
-                <group string="Group By">
+                <group>
                     <filter string="Platform" name="groupby_platform" context="{'group_by': 'platform'}"/>
                 </group>
             </search>
