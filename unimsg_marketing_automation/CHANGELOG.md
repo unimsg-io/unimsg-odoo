@@ -1,5 +1,9 @@
 # Changelog
 
+## 19.0.1.2.1
+
+- Ported to Odoo 19.0: tests use the partner `phone`.
+
 ## 18.0.1.0.0
 
 - Running an activity only queues its messages (the send cron delivers them) and is

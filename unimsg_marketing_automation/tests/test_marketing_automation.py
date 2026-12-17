@@ -232,7 +232,7 @@ class TestUnimsgMarketing(UnimsgMaCampaignCase):
         self.assertFalse(activity.unimsg_error)
 
     def test_missing_phone_marks_trace_error(self):
-        self.ma_partner.mobile = False
+        self.ma_partner.phone = False
         traces = self._run_campaign()
         self.assertEqual(traces.state, "error")
         self.assertEqual(traces.unimsg_message_id.failure_type, "phone_invalid")
