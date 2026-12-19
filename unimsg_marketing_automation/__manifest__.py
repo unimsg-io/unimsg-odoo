@@ -3,8 +3,11 @@
     "version": "18.0.1.2.1",
     "category": "Marketing/Marketing Automation",
     "author": "OdooPro",
-    "website": "https://www.odoopro.ae/modules/unimsg_marketing_automation",
+    "website": "https://unimsg.io",
+    "support": "support@unimsg.io",
     "license": "AGPL-3",
+    "price": 0.0,
+    "currency": "EUR",
     "summary": "Send unimsg templates from marketing campaigns and react to replies",
     "depends": ["unimsg", "marketing_automation"],
     "data": [

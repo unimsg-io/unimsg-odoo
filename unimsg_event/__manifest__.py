@@ -3,8 +3,11 @@
     "version": "18.0.1.2.0",
     "category": "Marketing/Events",
     "author": "OdooPro",
-    "website": "https://www.odoopro.ae/modules/unimsg_event",
+    "website": "https://unimsg.io",
+    "support": "support@unimsg.io",
     "license": "AGPL-3",
+    "price": 0.0,
+    "currency": "EUR",
     "summary": "Send event tickets and reminders through Unimsg",
     "description": """
 Send event registration messages (tickets, reminders) through unimsg

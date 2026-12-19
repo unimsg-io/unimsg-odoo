@@ -3,8 +3,11 @@
     "version": "18.0.1.1.1",
     "category": "Marketing/Unimsg",
     "author": "OdooPro",
-    "website": "https://www.odoopro.ae/modules/unimsg_pos",
+    "website": "https://unimsg.io",
+    "support": "support@unimsg.io",
     "license": "AGPL-3",
+    "price": 0.0,
+    "currency": "EUR",
     "summary": "Send Point of Sale receipts and invoices through unimsg",
     "depends": ["unimsg", "point_of_sale"],
     "data": [
