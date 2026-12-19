@@ -265,6 +265,9 @@
                 Templates created in unimsg will be visible here once they're synced.
                 You can also write new ones from here and submit them for review.
             </p>
+            <p>
+                No channel connected yet? Create your unimsg account at <a href="https://app.unimsg.io" target="_blank" rel="noopener noreferrer">app.unimsg.io</a> and follow the <a href="https://unimsg.io/docs" target="_blank" rel="noopener noreferrer">documentation</a>.
+            </p>
         </field>
     </record>
 </odoo>

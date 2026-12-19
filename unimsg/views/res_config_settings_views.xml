@@ -6,9 +6,12 @@
         <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
         <field name="arch" type="xml">
             <setting id="tenor_api_key" position="before">
-                <setting id="module_unimsg" string="Unimsg" help="Send and receive messages on WhatsApp, Telegram, Instagram, Bale, Rubika, Eitaa and live chat through unimsg.">
+                <setting id="module_unimsg" string="Unimsg" help="Send and receive messages on WhatsApp, Telegram, Instagram and live chat through unimsg.">
                     <div class="mt16">
                         <button name="%(unimsg.unimsg_account_action)d" string="Configure Unimsg Accounts" type="action" class="oe_link" icon="east"/>
+                    </div>
+                    <div class="text-muted mt-2">
+                        No account yet? Create one at <a href="https://app.unimsg.io" target="_blank" rel="noopener noreferrer">app.unimsg.io</a>, then read the <a href="https://unimsg.io/docs" target="_blank" rel="noopener noreferrer">documentation</a> to connect your channels and create an App.
                     </div>
                 </setting>
             </setting>
