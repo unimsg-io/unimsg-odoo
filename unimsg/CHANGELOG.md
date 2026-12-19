@@ -53,14 +53,14 @@
   id, it, ja, nl, pl, pt, pt_BR, ru, tr, uk, vi and zh_CN. Persian, French and Arabic are
   complete; the other languages reuse the terms Odoo already translates.
 
-- Bale: the sender id unimsg reports (`from`/`wa_id`) is the customer's phone in
+- Sender ids: the sender id unimsg reports (`from`/`wa_id`) is the customer's phone in
   digits, so it is stored as a phone and replies are addressed to it.
 - Error `131026` with `recipient_not_on_platform` (number has no account on the
   channel) is classified as a bounce to an invalid number.
 
 - Message previews (template Preview and the sending form) follow the selected channel:
   background, bubble shape/tail, colours and button style for WhatsApp, Telegram,
-  Instagram, Bale, Rubika, Eitaa and live chat, with dark-mode variants. In the sending
+  Instagram and live chat, with dark-mode variants. In the sending
   form the preview changes with the chosen account.
 
 - Chatter/Discuss: text direction (`dir="auto"`) is set on the message text only, not on
@@ -81,8 +81,8 @@
 - Chat messages show the icon of the channel they were sent/received on, also
   in the chatter of a record.
 
-- Use the real unimsg logo and channel icons (WhatsApp, Telegram, Instagram, Bale,
-  Rubika, Eitaa, live chat) in Discuss, the account views and the app icon.
+- Use the real unimsg logo and channel icons (WhatsApp, Telegram, Instagram,
+  live chat) in Discuss, the account views and the app icon.
 
 - Initial release of `unimsg`: accounts, platforms, templates, messages,
   Discuss channels, webhook intake, composer, preview and front-end patches.

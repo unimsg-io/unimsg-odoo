@@ -2,7 +2,7 @@
 
 Odoo 18 module that connects Odoo to [unimsg](https://unimsg.ir) through its
 WhatsApp-Cloud compatible Graph API. Conversations on WhatsApp, Telegram,
-Instagram, Bale, Rubika, Eitaa and web chat appear as Discuss channels.
+Instagram and web chat appear as Discuss channels.
 
 ## Setup
 
