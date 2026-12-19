@@ -9,6 +9,7 @@
     "price": 0.0,
     "currency": "EUR",
     "summary": "Send invoices and payment receipts through unimsg templates.",
+    "images": ["static/description/banner.png"],
     "depends": ["unimsg", "account"],
     "data": ["data/unimsg_template_data.xml"],
     "auto_install": True,

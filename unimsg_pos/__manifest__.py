@@ -9,6 +9,7 @@
     "price": 0.0,
     "currency": "EUR",
     "summary": "Send Point of Sale receipts and invoices through unimsg",
+    "images": ["static/description/banner.png"],
     "depends": ["unimsg", "point_of_sale"],
     "data": [
         "data/unimsg_template_data.xml",

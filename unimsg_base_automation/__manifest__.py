@@ -9,6 +9,7 @@
     "price": 0.0,
     "currency": "EUR",
     "summary": "Keep the Unimsg action out of automations that run on deletion.",
+    "images": ["static/description/banner.png"],
     "depends": ["unimsg", "base_automation"],
     "auto_install": True,
     "installable": True,

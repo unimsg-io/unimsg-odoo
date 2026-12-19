@@ -10,6 +10,7 @@
     "currency": "EUR",
     "summary": "Send order details through unimsg when a web order is confirmed",
     "description": "Pick a unimsg template per website, sent on order confirmation.",
+    "images": ["static/description/banner.png"],
     "depends": ["unimsg", "website_sale"],
     "data": [
         "views/res_config_settings_views.xml",

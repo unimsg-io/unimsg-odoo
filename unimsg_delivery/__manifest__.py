@@ -9,6 +9,7 @@
     "price": 0.0,
     "currency": "EUR",
     "summary": "Send shipping notices through unimsg templates.",
+    "images": ["static/description/banner.png"],
     "depends": ["unimsg", "delivery", "sale", "stock"],
     "data": ["data/unimsg_template_data.xml"],
     "auto_install": True,
