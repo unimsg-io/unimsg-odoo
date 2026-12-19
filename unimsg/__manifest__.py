@@ -1,6 +1,6 @@
 {
     "name": "Unimsg",
-    "version": "18.0.1.3.0",
+    "version": "18.0.1.4.0",
     "category": "Marketing/Unimsg",
     "author": "Unicore Technologies LTD",
     "website": "https://unimsg.io",

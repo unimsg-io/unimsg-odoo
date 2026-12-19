@@ -1,3 +1,9 @@
+## [1.4.0](https://git.owti.ir/odoo/modules/unimsg/compare/18.0.1.3.0...18.0.1.4.0) (2026-12-19)
+
+### Features
+
+* **unimsg:** guide new users to create their unimsg account and app ([67e0c96](https://git.owti.ir/odoo/modules/unimsg/commit/67e0c96f3ef8c6d036644749bb58b16b6aae8734))
+
 ## [1.3.0](https://git.owti.ir/odoo/modules/unimsg/compare/18.0.1.2.1...18.0.1.3.0) (2026-12-19)
 
 ### Features
