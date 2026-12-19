@@ -346,10 +346,10 @@ msgstr "پایه"
 #. module: unimsg
 #: model:ir.model.fields,help:unimsg.field_unimsg_account__graph_base_url
 msgid ""
-"Base URL of the unimsg Graph host, e.g. https://graph.unimsg.ir (an optional"
-" /vNN.N suffix is ignored by unimsg)."
+"Base URL of the unimsg Graph host given with your App (an optional /vNN.N "
+"suffix is ignored by unimsg)."
 msgstr ""
-"نشانی پایهٔ میزبان Graph در unimsg، مثلاً https://graph.unimsg.ir (پسوند "
+"نشانی پایهٔ میزبان Graph در unimsg که همراه اپ شما داده شده است (پسوند "
 "اختیاری /vNN.N توسط unimsg نادیده گرفته می‌شود)."
 
 #. module: unimsg
@@ -3627,11 +3627,6 @@ msgstr "مثلاً https://www.example.com"
 #: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
 msgid "e.g. umk_app_..."
 msgstr "مثلاً umk_app_..."
-
-#. module: unimsg
-#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
-msgid "https://graph.unimsg.ir"
-msgstr "https://graph.unimsg.ir"
 
 #. module: unimsg
 #. odoo-python

@@ -41,6 +41,7 @@ class UnimsgFullCase(UnimsgCommon, MockIncomingUnimsg):
                 "app_uid": "1005",
                 "app_secret": "other-s3cr3t" * 3,
                 "account_uid": "2005",
+                "graph_base_url": "https://graph.unimsg.example",
                 "phone_uid": "3005",
                 "token": "tok_test_2",
                 "notify_user_ids": [(6, 0, cls.user_admin_unimsg.ids)],

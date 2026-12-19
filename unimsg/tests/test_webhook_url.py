@@ -21,6 +21,7 @@ class TestWebhookUrl(UnimsgCommon, MockIncomingUnimsg, HttpCase):
                 "app_uid": "1009",
                 "app_secret": "twin-secret" * 3,
                 "account_uid": cls.account.account_uid,
+                "graph_base_url": "https://graph.unimsg.example",
                 "phone_uid": "3009",
                 "token": "tok_twin",
                 "notify_user_ids": [(6, 0, cls.user_admin_unimsg.ids)],

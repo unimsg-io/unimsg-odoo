@@ -15,6 +15,7 @@ class TestPreviewTheme(UnimsgCommon):
                 "app_uid": f"a-{platform}",
                 "app_secret": "secret" * 4,
                 "account_uid": f"w-{platform}",
+                "graph_base_url": "https://graph.unimsg.example",
                 "phone_uid": f"p-{platform}",
                 "token": "tok",
                 "notify_user_ids": [(6, 0, self.user_admin_unimsg.ids)],

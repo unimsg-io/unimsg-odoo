@@ -395,6 +395,7 @@ class TestUnimsgWebhookHttp(UnimsgWebhookCase, HttpCase):
                 "app_uid": self.account.app_uid,
                 "app_secret": "third-s3cr3t" * 3,
                 "account_uid": self.account.account_uid,
+                "graph_base_url": "https://graph.unimsg.example",
                 "phone_uid": "9876543210",
                 "token": "tok_test_3",
                 "notify_user_ids": [(6, 0, self.user_unimsg_admin.ids)],
