@@ -5,7 +5,7 @@
     "author": "OdooPro",
     "website": "https://unimsg.io",
     "support": "support@unimsg.io",
-    "license": "AGPL-3",
+    "license": "LGPL-3",
     "price": 0.0,
     "currency": "EUR",
     "summary": "Send order details through unimsg when a web order is confirmed",

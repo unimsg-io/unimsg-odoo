@@ -5,7 +5,7 @@
     "author": "OdooPro",
     "website": "https://unimsg.io",
     "support": "support@unimsg.io",
-    "license": "AGPL-3",
+    "license": "LGPL-3",
     "price": 0.0,
     "currency": "EUR",
     "summary": "Send sale orders through unimsg templates.",

@@ -6,7 +6,7 @@
     "author": "OdooPro",
     "website": "https://unimsg.io",
     "support": "support@unimsg.io",
-    "license": "AGPL-3",
+    "license": "LGPL-3",
     "price": 0.0,
     "currency": "EUR",
     "summary": "Test-only models and behaviour tests of the unimsg module",

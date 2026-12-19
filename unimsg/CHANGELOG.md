@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- License: every module is now `LGPL-3` (was `AGPL-3`). The Odoo Apps scan refuses an AGPL-3 module
+  that depends on an Enterprise module, and the bridges depend on `unimsg`, so the suite moves together.
 - Webhook: `smb_message_echoes` is handled. Messages the business sent from elsewhere
   (the unimsg inbox, a workflow, another App or key, the phone) show in the Discuss
   channel of the contact as already sent outbound messages; they are never sent again,
