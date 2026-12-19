@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Webhook: `smb_message_echoes` is handled. Messages the business sent from elsewhere
+  (the unimsg inbox, a workflow, another App or key, the phone) show in the Discuss
+  channel of the contact as already sent outbound messages; they are never sent again,
+  are deduplicated by message id (so an Odoo send is not shown twice), keep their reply
+  context, and are skipped when the contact has no channel yet. Echoed reactions are
+  ignored. Before, the field was logged as unknown and the message was lost.
+
 ## 18.0.1.0.0
 
 - Sending is asynchronous: `unimsg.message._send()` only queues the message and wakes
