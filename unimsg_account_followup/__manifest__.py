@@ -1,6 +1,6 @@
 {
     "name": "Unimsg Follow-Up",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.1.0",
     "category": "Marketing/Unimsg",
     "author": "Unicore Technologies LTD",
     "website": "https://www.odoopro.ae/modules/unimsg_account_followup",

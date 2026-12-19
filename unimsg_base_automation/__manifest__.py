@@ -1,6 +1,6 @@
 {
     "name": "Unimsg Automation",
-    "version": "20.0.1.1.0",
+    "version": "20.0.1.2.0",
     "category": "Marketing/Unimsg",
     "author": "Unicore Technologies LTD",
     "website": "https://www.odoopro.ae/modules/unimsg_base_automation",
