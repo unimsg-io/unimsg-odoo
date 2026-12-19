@@ -8,6 +8,8 @@
   are deduplicated by message id (so an Odoo send is not shown twice), keep their reply
   context, and are skipped when the contact has no channel yet. Echoed reactions are
   ignored. Before, the field was logged as unknown and the message was lost.
+- The Graph API URL of a new account has no default: the administrator types the host
+  of the App (the field stays required and must be https).
 
 ## 18.0.1.0.0
 

@@ -100,6 +100,7 @@ class TestWebhookFlow(UnimsgCommon, MockIncomingUnimsg):
                 "app_uid": "b1",
                 "app_secret": "balesecret" * 3,
                 "account_uid": "bw",
+                "graph_base_url": "https://graph.unimsg.example",
                 "phone_uid": "bp",
                 "token": "tok",
                 "notify_user_ids": [(6, 0, self.user_admin_unimsg.ids)],

@@ -63,9 +63,8 @@ class UnimsgAccount(models.Model):
     graph_base_url = fields.Char(
         string="Graph API URL",
         required=True,
-        default="https://graph.unimsg.ir",
         tracking=8,
-        help="Base URL of the unimsg Graph host, e.g. https://graph.unimsg.ir "
+        help="Base URL of the unimsg Graph host given with your App "
         "(an optional /vNN.N suffix is ignored by unimsg).",
     )
 

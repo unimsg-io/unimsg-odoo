@@ -44,7 +44,7 @@
                     <group>
                         <group>
                             <field name="platform"/>
-                            <field name="graph_base_url" placeholder="https://graph.unimsg.ir"/>
+                            <field name="graph_base_url"/>
                         </group>
                         <group invisible="not last_health_at">
                             <field name="connection_state" widget="badge"
