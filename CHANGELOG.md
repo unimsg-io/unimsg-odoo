@@ -19,7 +19,7 @@
 
 ### Bug Fixes
 
-* **unimsg:** use the correct Persian names for WhatsApp, Telegram and Bale ([e1afe5d](https://git.owti.ir/odoo/modules/unimsg/commit/e1afe5d3135af73a3c4bb98240dc16dbf890b9ac))
+* **unimsg:** use the correct Persian names for WhatsApp and Telegram ([e1afe5d](https://git.owti.ir/odoo/modules/unimsg/commit/e1afe5d3135af73a3c4bb98240dc16dbf890b9ac))
 
 ## [1.1.0](https://git.owti.ir/odoo/modules/unimsg/compare/18.0.1.0.0...18.0.1.1.0) (2026-12-15)
 
@@ -44,7 +44,7 @@
 
 ### Bug Fixes
 
-* **unimsg:** treat Bale sender ids as phones and classify recipient_not_on_platform ([67b76ae](https://git.owti.ir/odoo/modules/unimsg/commit/67b76ae746a8c3c3c18a53302c4daac10d602b68))
+* **unimsg:** treat platform sender ids as phones and classify recipient_not_on_platform ([67b76ae](https://git.owti.ir/odoo/modules/unimsg/commit/67b76ae746a8c3c3c18a53302c4daac10d602b68))
 
 ## 1.0.0 (2026-12-15)
 
@@ -71,7 +71,7 @@
 
 - Message previews (template Preview and the sending form) follow the selected channel:
   background, bubble shape/tail, colours and button style for WhatsApp, Telegram,
-  Instagram, Bale, Rubika, Eitaa and live chat, with dark-mode variants. In the sending
+  Instagram and live chat, with dark-mode variants. In the sending
   form the preview changes with the chosen account.
 
 - Chatter/Discuss: text direction (`dir="auto"`) is set on the message text only, not on
@@ -92,8 +92,8 @@
 - Chat messages show the icon of the channel they were sent/received on, also
   in the chatter of a record.
 
-- Use the real unimsg logo and channel icons (WhatsApp, Telegram, Instagram, Bale,
-  Rubika, Eitaa, live chat) in Discuss, the account views and the app icon.
+- Use the real unimsg logo and channel icons (WhatsApp, Telegram, Instagram,
+  live chat) in Discuss, the account views and the app icon.
 
 - Initial release of `unimsg`: accounts, platforms, templates, messages,
   Discuss channels, webhook intake, composer, preview and front-end patches.
