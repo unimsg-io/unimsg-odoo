@@ -2,7 +2,7 @@
     "name": "Unimsg Sign",
     "version": "20.0.1.0.0",
     "category": "Marketing/Unimsg",
-    "author": "OdooPro",
+    "author": "Unocore Technologies LTD",
     "website": "https://www.odoopro.ae/modules/unimsg_sign",
     "license": "LGPL-3",
     "summary": "Send signature requests through unimsg templates.",

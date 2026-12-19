@@ -2,7 +2,7 @@
     "name": "Unimsg - PoS Self Order",
     "version": "20.0.1.0.0",
     "category": "Marketing/Unimsg",
-    "author": "OdooPro",
+    "author": "Unocore Technologies LTD",
     "website": "https://www.odoopro.ae/modules/unimsg_pos_self_order",
     "license": "LGPL-3",
     "summary": "Send self order confirmations and receipts through unimsg.",

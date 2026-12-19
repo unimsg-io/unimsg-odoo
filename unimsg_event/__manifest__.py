@@ -2,7 +2,7 @@
     "name": "Unimsg Events",
     "version": "20.0.1.3.0",
     "category": "Marketing/Events",
-    "author": "OdooPro",
+    "author": "Unocore Technologies LTD",
     "website": "https://www.odoopro.ae/modules/unimsg_event",
     "license": "LGPL-3",
     "summary": "Send event tickets and reminders through Unimsg",
