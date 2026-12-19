@@ -629,15 +629,6 @@ msgid "Create Date"
 msgstr "ایجاد تاریخ"
 
 #. module: unimsg
-#: model_terms:ir.actions.act_window,help:unimsg.unimsg_account_action
-msgid ""
-"Create an App in unimsg (Settings → Apps), then connect it to your Odoo "
-"database here."
-msgstr ""
-"یک برنامه در unimsg بسازید (تنظیمات ← برنامه‌ها) و سپس آن را در اینجا به "
-"پایگاه‌داده Odoo خود متصل کنید."
-
-#. module: unimsg
 #: model_terms:ir.ui.view,arch_db:unimsg.discuss_channel_view_list_unimsg
 msgid "Created On"
 msgstr "ایجادشده در"
@@ -1846,11 +1837,6 @@ msgid "New"
 msgstr "جدید"
 
 #. module: unimsg
-#: model_terms:ir.actions.act_window,help:unimsg.unimsg_account_action
-msgid "No Account Configured yet!"
-msgstr "هنوز حسابی پیکربندی نشده است!"
-
-#. module: unimsg
 #: model_terms:ir.actions.act_window,help:unimsg.unimsg_template_action
 msgid "No Templates Found!"
 msgstr "قالبی پیدا نشد!"
@@ -2408,15 +2394,6 @@ msgstr "ارسال پیام Unimsg"
 #: model:ir.model,name:unimsg.model_unimsg_composer
 msgid "Send Unimsg Wizard"
 msgstr "ویزارد ارسال Unimsg"
-
-#. module: unimsg
-#: model_terms:ir.ui.view,arch_db:unimsg.res_config_settings_view_form
-msgid ""
-"Send and receive messages on WhatsApp, Telegram, Instagram, Bale, Rubika, "
-"Eitaa and live chat through unimsg."
-msgstr ""
-"ارسال و دریافت پیام در WhatsApp، Telegram، Instagram، بله، روبیکا، ایتا و "
-"گفت‌وگوی زنده از طریق unimsg."
 
 #. module: unimsg
 #: model:ir.model.fields,field_description:unimsg.field_unimsg_platform__reactions
@@ -3696,3 +3673,102 @@ msgstr "تلاش دوباره برای دریافت رسانه فقط در اخ�
 #: code:addons/unimsg/models/unimsg_message.py:0
 msgid "You can only link your own messages."
 msgstr "فقط می‌توانید پیام‌های خودتان را پیوند دهید."
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.res_config_settings_view_form
+msgid ", then read the"
+msgstr "بسازید و سپس"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid "<strong>New to unimsg?</strong>"
+msgstr "<strong>با unimsg تازه‌آشنا شده‌اید؟</strong>"
+
+#. module: unimsg
+#: model_terms:ir.actions.act_window,help:unimsg.unimsg_account_action
+msgid "Click <b>New</b> here and paste the credentials of your App."
+msgstr "اینجا روی <b>جدید</b> بزنید و اطلاعات اتصال برنامهٔ خود را بچسبانید."
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid "Connect your channels and create an App by following the"
+msgstr "کانال‌های خود را متصل کنید و برنامه بسازید. راهنمای کامل:"
+
+#. module: unimsg
+#: model_terms:ir.actions.act_window,help:unimsg.unimsg_account_action
+msgid "Connect your channels and create an App, as explained in the"
+msgstr "کانال‌های خود را متصل کنید و برنامه بسازید. راهنمای کامل:"
+
+#. module: unimsg
+#: model_terms:ir.actions.act_window,help:unimsg.unimsg_account_action
+msgid "Connect your first channel"
+msgstr "نخستین کانال خود را متصل کنید"
+
+#. module: unimsg
+#: model_terms:ir.actions.act_window,help:unimsg.unimsg_account_action
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid "Create your unimsg account at"
+msgstr "حساب unimsg خود را در این نشانی بسازید:"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.res_config_settings_view_form
+msgid "No account yet? Create one at"
+msgstr "هنوز حساب ندارید؟ حساب خود را در"
+
+#. module: unimsg
+#: model_terms:ir.actions.act_window,help:unimsg.unimsg_template_action
+msgid "No channel connected yet? Create your unimsg account at"
+msgstr "هنوز کانالی متصل نکرده‌اید؟ حساب unimsg خود را در"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid ""
+"Paste the credentials of your App below, then click <b>Test Credentials</b> "
+"and <b>Register Webhook</b>."
+msgstr ""
+"اطلاعات اتصال برنامهٔ خود را در پایین بچسبانید، سپس روی <b>آزمون "
+"اعتبارنامه‌ها</b> و <b>ثبت وب‌هوک</b> بزنید."
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.res_config_settings_view_form
+msgid ""
+"Send and receive messages on WhatsApp, Telegram, Instagram and live chat "
+"through unimsg."
+msgstr ""
+"ارسال و دریافت پیام در WhatsApp، Telegram، Instagram و گفت‌وگوی زنده از طریق"
+" unimsg."
+
+#. module: unimsg
+#: model_terms:ir.actions.act_window,help:unimsg.unimsg_account_action
+msgid ""
+"Unimsg links Odoo to your customers' chats. You need a unimsg account and an"
+" App first:"
+msgstr ""
+"unimsg گفت‌وگوهای مشتریان شما را به Odoo وصل می‌کند. ابتدا به یک حساب unimsg"
+" و یک برنامه نیاز دارید:"
+
+#. module: unimsg
+#: model_terms:ir.actions.act_window,help:unimsg.unimsg_template_action
+msgid "and follow the"
+msgstr "بسازید و راهنمای کامل را ببینید:"
+
+#. module: unimsg
+#: model_terms:ir.actions.act_window,help:unimsg.unimsg_account_action
+#: model_terms:ir.actions.act_window,help:unimsg.unimsg_template_action
+#: model_terms:ir.ui.view,arch_db:unimsg.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid "app.unimsg.io"
+msgstr "app.unimsg.io"
+
+#. module: unimsg
+#: model_terms:ir.actions.act_window,help:unimsg.unimsg_account_action
+#: model_terms:ir.actions.act_window,help:unimsg.unimsg_template_action
+#: model_terms:ir.ui.view,arch_db:unimsg.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid "documentation"
+msgstr "مستندات"
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.res_config_settings_view_form
+msgid "to connect your channels and create an App."
+msgstr "را برای اتصال کانال‌ها و ساخت برنامه بخوانید."

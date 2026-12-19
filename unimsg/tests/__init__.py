@@ -14,3 +14,4 @@ from . import test_preview_theme
 from . import test_async_send
 from . import test_fake_graph
 from . import test_hardening
+from . import test_onboarding
