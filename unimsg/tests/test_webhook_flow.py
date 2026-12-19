@@ -113,3 +113,89 @@ class TestWebhookFlow(UnimsgCommon, MockIncomingUnimsg):
         )
         self.assertEqual(channel.unimsg_identifier, "989921267228")
         self.assertEqual(channel.unimsg_platform, "bale")
+
+    def _channel(self, account=None):
+        return self.env["discuss.channel"].search(
+            [("unimsg_account_id", "=", (account or self.account).id)]
+        )
+
+    def test_echo_shown_as_sent_outbound_without_sending(self):
+        self._receive(self.account, "32456998877", "hello", "wamid.e_in1", "Ann")
+        channel = self._channel()
+        with self.mockUnimsgGateway():
+            self.account._process_webhook_event(
+                "smb_message_echoes",
+                self._echo_value("32456998877", "from the inbox", "wamid.e1"),
+            )
+        self.assertEqual(self._sent, [])
+        mail_message = channel.message_ids[0]
+        self.assertIn("from the inbox", mail_message.body)
+        self.assertEqual(mail_message.message_type, "unimsg_message")
+        self.assertNotEqual(mail_message.author_id, channel.unimsg_partner_id)
+        ledger = mail_message.unimsg_message_ids
+        self.assertEqual(len(ledger), 1)
+        self.assertEqual(ledger.message_type, "outbound")
+        self.assertEqual(ledger.state, "sent")
+        self.assertEqual(ledger.msg_uid, "wamid.e1")
+
+    def test_echo_duplicate_ignored(self):
+        self._receive(self.account, "32456998877", "hello", "wamid.e_in2")
+        value = self._echo_value("32456998877", "once", "wamid.e2")
+        self.account._process_webhook_event("smb_message_echoes", value)
+        self.account._process_webhook_event("smb_message_echoes", value)
+        self.assertEqual(len(self._channel().message_ids), 2)
+
+    def test_echo_of_own_send_is_not_posted_twice(self):
+        self._receive(self.account, "32456998877", "hello", "wamid.e_in3")
+        channel = self._channel()
+        with self.mockUnimsgGateway():
+            channel.message_post(
+                body="sent from odoo",
+                message_type="unimsg_message",
+                subtype_xmlid="mail.mt_comment",
+            )
+        uid = channel.message_ids[0].unimsg_message_ids.msg_uid
+        self.assertTrue(uid)
+        self.account._process_webhook_event(
+            "smb_message_echoes", self._echo_value("32456998877", "sent from odoo", uid)
+        )
+        self.assertEqual(len(channel.message_ids), 2)
+
+    def test_echo_without_channel_is_skipped(self):
+        self.account._process_webhook_event(
+            "smb_message_echoes",
+            self._echo_value("32456000009", "nobody wrote yet", "wamid.e4"),
+        )
+        self.assertFalse(self._channel())
+
+    def test_echo_reaction_is_skipped(self):
+        self._receive(self.account, "32456998877", "hello", "wamid.e_in5")
+        channel = self._channel()
+        before = len(channel.message_ids)
+        self.account._process_webhook_event(
+            "smb_message_echoes",
+            self._echo_value(
+                "32456998877",
+                "",
+                "wamid.e5",
+                type="reaction",
+                reaction={"message_id": "wamid.e_in5", "emoji": "👍"},
+            ),
+        )
+        self.assertEqual(len(channel.message_ids), before)
+
+    def test_echo_reply_context_links_parent(self):
+        self._receive(self.account, "32456998877", "question", "wamid.e_in6")
+        channel = self._channel()
+        self.account._process_webhook_event(
+            "smb_message_echoes",
+            self._echo_value(
+                "32456998877",
+                "answer",
+                "wamid.e6",
+                context={"id": "wamid.e_in6"},
+            ),
+        )
+        answer, question = channel.message_ids[0], channel.message_ids[1]
+        self.assertEqual(answer.parent_id, question)
+        self.assertEqual(answer.unimsg_message_ids.parent_id, question.unimsg_message_ids)

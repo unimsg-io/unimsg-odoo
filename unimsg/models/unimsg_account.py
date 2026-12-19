@@ -539,6 +539,8 @@ class UnimsgAccount(models.Model):
         if field == "messages":
             self.env["unimsg.message"]._process_statuses(value, self)
             self._process_messages(value)
+        elif field == "smb_message_echoes":
+            self._process_echoes(value)
         elif field in (
             "message_template_status_update",
             "message_template_quality_update",
@@ -670,24 +672,8 @@ class UnimsgAccount(models.Model):
         for msg in value.get("messages", []):
             if Message.search_count([("msg_uid", "=", msg.get("id"))]):
                 continue
-            parent_msg_id = False
-            parent_id = False
-            channel = self.env["discuss.channel"]
+            parent_msg_id, parent_id, channel = self._find_inbound_parent(msg)
             context = msg.get("context") or {}
-            if context.get("id"):
-                parent = Message.search(
-                    [("msg_uid", "=", context["id"]), ("account_id", "=", self.id)],
-                    limit=1,
-                )
-                if parent:
-                    parent_msg_id = parent.id
-                    parent_id = parent.mail_message_id
-                    if parent_id:
-                        channel = (
-                            self.env["discuss.channel"]
-                            .sudo()
-                            .search([("message_ids", "in", parent_id.id)], limit=1)
-                        )
             forwarded = bool(
                 context.get("forwarded") or context.get("frequently_forwarded")
             )
@@ -708,21 +694,98 @@ class UnimsgAccount(models.Model):
                 "subtype_xmlid": "mail.mt_comment",
                 "parent_id": parent_id.id if parent_id else None,
             }
-            kwargs_or_skip = self._inbound_content(api, msg, channel, kwargs)
-            if kwargs_or_skip is None:
-                continue
-            extra = {"forwarded": forwarded}
-            retry = kwargs_or_skip.pop("_media_retry", None)
-            if retry:
-                extra.update(
-                    media_retry_json=retry,
-                    media_retry_after=fields.Datetime.now()
-                    + timedelta(seconds=MEDIA_RETRY_DELAYS[0]),
+            self._post_inbound(api, msg, channel, kwargs, {"forwarded": forwarded})
+
+    def _find_inbound_parent(self, msg: dict):
+        """Resolve the message a callback message replies to.
+
+        Returns:
+            ``(parent unimsg.message id, parent mail.message, channel)``, the
+            values being falsy when the message is not a known reply.
+        """
+        self.ensure_one()
+        Message = self.env["unimsg.message"].sudo()
+        channel = self.env["discuss.channel"]
+        parent_id = self.env["mail.message"]
+        parent = Message.browse()
+        context_id = (msg.get("context") or {}).get("id")
+        if context_id:
+            parent = Message.search(
+                [("msg_uid", "=", context_id), ("account_id", "=", self.id)],
+                limit=1,
+            )
+            parent_id = parent.mail_message_id
+            if parent_id:
+                channel = (
+                    self.env["discuss.channel"]
+                    .sudo()
+                    .search([("message_ids", "in", parent_id.id)], limit=1)
                 )
-            channel.message_post(
-                unimsg_inbound_msg_uid=msg["id"],
-                unimsg_inbound_extra=extra,
-                **kwargs_or_skip,
+        return parent.id or False, parent_id, channel
+
+    def _post_inbound(self, api, msg, channel, kwargs, extra):
+        """Post one callback message in ``channel`` and store its ledger row.
+
+        ``extra`` overrides the values of the ``unimsg.message`` created with
+        the post (an echo is an already sent outbound message).
+        """
+        kwargs_or_skip = self._inbound_content(api, msg, channel, kwargs)
+        if kwargs_or_skip is None:
+            return
+        retry = kwargs_or_skip.pop("_media_retry", None)
+        if retry:
+            extra = dict(
+                extra,
+                media_retry_json=retry,
+                media_retry_after=fields.Datetime.now()
+                + timedelta(seconds=MEDIA_RETRY_DELAYS[0]),
+            )
+        channel.message_post(
+            unimsg_inbound_msg_uid=msg["id"],
+            unimsg_inbound_extra=extra,
+            **kwargs_or_skip,
+        )
+
+    def _process_echoes(self, value: dict):
+        """Post in Discuss the messages the business sent from elsewhere.
+
+        ``smb_message_echoes`` carries what was sent from the unimsg inbox, a
+        workflow, another key or the phone itself (``to`` is the contact).
+        They are shown as already sent outbound messages and never sent again.
+        An echo with no existing channel is skipped: the channel is created by
+        the first message of the contact, not by the business writing first.
+        """
+        self.ensure_one()
+        api = UnimsgApi(self)
+        Message = self.env["unimsg.message"].sudo()
+        author = (self.allowed_company_ids[:1] or self.env.company).partner_id
+        for msg in value.get("message_echoes", []):
+            if not msg.get("id") or Message.search_count(
+                [("msg_uid", "=", msg["id"])]
+            ):
+                continue
+            if msg.get("type") == "reaction":
+                continue
+            parent_msg_id, parent_id, channel = self._find_inbound_parent(msg)
+            if not channel:
+                channel = self._find_active_channel_from_identifiers(
+                    self._build_identifiers({"from": msg.get("to")}, None)
+                )
+            if not channel:
+                _logger.info("No channel for unimsg echo %s", msg["id"])
+                continue
+            self._post_inbound(
+                api,
+                msg,
+                channel,
+                {
+                    "message_type": "unimsg_message",
+                    "author_id": author.id,
+                    "parent_msg_id": parent_msg_id,
+                    "subtype_xmlid": "mail.mt_comment",
+                    "parent_id": parent_id.id if parent_id else None,
+                },
+                {"message_type": "outbound", "state": "sent"},
             )
 
     def _inbound_content(self, api, msg, channel, kwargs):

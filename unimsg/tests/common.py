@@ -100,6 +100,22 @@ class MockIncomingUnimsg:
             ],
         }
 
+    def _echo_value(self, recipient, body, msg_uid, **extra):
+        """An ``smb_message_echoes`` value: the business wrote to ``recipient``."""
+        return {
+            "message_echoes": [
+                {
+                    "from": "1",
+                    "to": recipient,
+                    "id": msg_uid,
+                    "timestamp": "1700000000",
+                    "type": "text",
+                    "text": {"body": body},
+                    **extra,
+                }
+            ],
+        }
+
     def _post_webhook(
         self, account, field, value, secret=None, signature=None, path=None
     ):
