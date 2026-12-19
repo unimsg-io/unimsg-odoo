@@ -10,6 +10,7 @@
 Send event registration messages (tickets, reminders) through unimsg
 templates, from the event communication schedulers.
 """,
+    "images": ["static/description/banner.png"],
     "depends": ["unimsg", "event"],
     "data": [
         "data/unimsg_template_data.xml",
