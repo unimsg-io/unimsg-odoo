@@ -26,6 +26,14 @@
         <field name="model">unimsg.account</field>
         <field name="arch" type="xml">
             <form string="Unimsg Account">
+                <div class="alert alert-info mb-0" role="alert" invisible="connection_state == 'connected'">
+                    <strong>New to unimsg?</strong>
+                    <ol class="mb-0 ps-3">
+                        <li>Create your unimsg account at <a class="alert-link" href="https://app.unimsg.io" target="_blank" rel="noopener noreferrer">app.unimsg.io</a>.</li>
+                        <li>Connect your channels and create an App by following the <a class="alert-link" href="https://unimsg.io/docs" target="_blank" rel="noopener noreferrer">documentation</a>.</li>
+                        <li>Paste the credentials of your App below, then click <b>Test Credentials</b> and <b>Register Webhook</b>.</li>
+                    </ol>
+                </div>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
                         <button type="object" name="action_open_templates" class="oe_stat_button" icon="fa-comments">
@@ -144,11 +152,16 @@
         <field name="view_mode">list,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
-                No Account Configured yet!
+                Connect your first channel
             </p>
             <p>
-                Create an App in unimsg (Settings → Apps), then connect it to your Odoo database here.
+                Unimsg links Odoo to your customers' chats. You need a unimsg account and an App first:
             </p>
+            <ol class="text-start d-inline-block">
+                <li>Create your unimsg account at <a href="https://app.unimsg.io" target="_blank" rel="noopener noreferrer">app.unimsg.io</a>.</li>
+                <li>Connect your channels and create an App, as explained in the <a href="https://unimsg.io/docs" target="_blank" rel="noopener noreferrer">documentation</a>.</li>
+                <li>Click <b>New</b> here and paste the credentials of your App.</li>
+            </ol>
         </field>
     </record>
 </odoo>

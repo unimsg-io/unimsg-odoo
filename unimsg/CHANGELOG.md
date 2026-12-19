@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Getting started: new users are told where to begin. The Accounts and Templates empty states,
+  a banner on the account form (shown until the account is connected) and the Unimsg block of the
+  settings explain the steps and link to https://app.unimsg.io (create the unimsg account) and
+  https://unimsg.io/docs (connect channels and create an App). The settings help text now lists the
+  global channels only.
 - Author: the modules are now published by Unicore Technologies LTD.
 - License: every module is now `LGPL-3` (was `AGPL-3`). The Odoo Apps scan refuses an AGPL-3 module
   that depends on an Enterprise module, and the bridges depend on `unimsg`, so the suite moves together.

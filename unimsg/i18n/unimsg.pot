@@ -608,13 +608,6 @@ msgid "Create Date"
 msgstr ""
 
 #. module: unimsg
-#: model_terms:ir.actions.act_window,help:unimsg.unimsg_account_action
-msgid ""
-"Create an App in unimsg (Settings → Apps), then connect it to your Odoo "
-"database here."
-msgstr ""
-
-#. module: unimsg
 #: model_terms:ir.ui.view,arch_db:unimsg.discuss_channel_view_list_unimsg
 msgid "Created On"
 msgstr ""
@@ -1810,11 +1803,6 @@ msgid "New"
 msgstr ""
 
 #. module: unimsg
-#: model_terms:ir.actions.act_window,help:unimsg.unimsg_account_action
-msgid "No Account Configured yet!"
-msgstr ""
-
-#. module: unimsg
 #: model_terms:ir.actions.act_window,help:unimsg.unimsg_template_action
 msgid "No Templates Found!"
 msgstr ""
@@ -2365,13 +2353,6 @@ msgstr ""
 #. module: unimsg
 #: model:ir.model,name:unimsg.model_unimsg_composer
 msgid "Send Unimsg Wizard"
-msgstr ""
-
-#. module: unimsg
-#: model_terms:ir.ui.view,arch_db:unimsg.res_config_settings_view_form
-msgid ""
-"Send and receive messages on WhatsApp, Telegram, Instagram, Bale, Rubika, "
-"Eitaa and live chat through unimsg."
 msgstr ""
 
 #. module: unimsg
@@ -3609,4 +3590,97 @@ msgstr ""
 #. odoo-python
 #: code:addons/unimsg/models/unimsg_message.py:0
 msgid "You can only link your own messages."
+msgstr ""
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.res_config_settings_view_form
+msgid ", then read the"
+msgstr ""
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid "<strong>New to unimsg?</strong>"
+msgstr ""
+
+#. module: unimsg
+#: model_terms:ir.actions.act_window,help:unimsg.unimsg_account_action
+msgid "Click <b>New</b> here and paste the credentials of your App."
+msgstr ""
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid "Connect your channels and create an App by following the"
+msgstr ""
+
+#. module: unimsg
+#: model_terms:ir.actions.act_window,help:unimsg.unimsg_account_action
+msgid "Connect your channels and create an App, as explained in the"
+msgstr ""
+
+#. module: unimsg
+#: model_terms:ir.actions.act_window,help:unimsg.unimsg_account_action
+msgid "Connect your first channel"
+msgstr ""
+
+#. module: unimsg
+#: model_terms:ir.actions.act_window,help:unimsg.unimsg_account_action
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid "Create your unimsg account at"
+msgstr ""
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.res_config_settings_view_form
+msgid "No account yet? Create one at"
+msgstr ""
+
+#. module: unimsg
+#: model_terms:ir.actions.act_window,help:unimsg.unimsg_template_action
+msgid "No channel connected yet? Create your unimsg account at"
+msgstr ""
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid ""
+"Paste the credentials of your App below, then click <b>Test Credentials</b> "
+"and <b>Register Webhook</b>."
+msgstr ""
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.res_config_settings_view_form
+msgid ""
+"Send and receive messages on WhatsApp, Telegram, Instagram and live chat "
+"through unimsg."
+msgstr ""
+
+#. module: unimsg
+#: model_terms:ir.actions.act_window,help:unimsg.unimsg_account_action
+msgid ""
+"Unimsg links Odoo to your customers' chats. You need a unimsg account and an"
+" App first:"
+msgstr ""
+
+#. module: unimsg
+#: model_terms:ir.actions.act_window,help:unimsg.unimsg_template_action
+msgid "and follow the"
+msgstr ""
+
+#. module: unimsg
+#: model_terms:ir.actions.act_window,help:unimsg.unimsg_account_action
+#: model_terms:ir.actions.act_window,help:unimsg.unimsg_template_action
+#: model_terms:ir.ui.view,arch_db:unimsg.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid "app.unimsg.io"
+msgstr ""
+
+#. module: unimsg
+#: model_terms:ir.actions.act_window,help:unimsg.unimsg_account_action
+#: model_terms:ir.actions.act_window,help:unimsg.unimsg_template_action
+#: model_terms:ir.ui.view,arch_db:unimsg.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
+msgid "documentation"
+msgstr ""
+
+#. module: unimsg
+#: model_terms:ir.ui.view,arch_db:unimsg.res_config_settings_view_form
+msgid "to connect your channels and create an App."
 msgstr ""
