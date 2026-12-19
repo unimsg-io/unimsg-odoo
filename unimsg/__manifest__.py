@@ -88,7 +88,7 @@ its WhatsApp-Cloud compatible Graph API.
             "unimsg/static/tests/**/*",
         ],
     },
-    "images": ["static/description/icon.png"],
+    "images": ["static/description/banner.png"],
     "application": True,
     "installable": True,
 }
