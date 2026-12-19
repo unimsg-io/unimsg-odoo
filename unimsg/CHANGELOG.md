@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- License: every module is now `LGPL-3` (was `AGPL-3`). The Odoo Apps scan refuses an AGPL-3 module
+  that depends on an Enterprise module, and the bridges depend on `unimsg`, so the suite moves together.
+
 ## 19.0.1.2.1
 
 - Ported to Odoo 19.0: the group uses a `res.groups.privilege` (no more module

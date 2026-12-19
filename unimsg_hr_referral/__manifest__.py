@@ -4,7 +4,7 @@
     "category": "Marketing/Unimsg",
     "author": "OdooPro",
     "website": "https://www.odoopro.ae/modules/unimsg_hr_referral",
-    "license": "AGPL-3",
+    "license": "LGPL-3",
     "summary": "Share job positions with friends through unimsg",
     "description": "Adds a Send Unimsg button to the referral job kanban.",
     "depends": ["unimsg", "hr_referral"],

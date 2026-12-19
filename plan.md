@@ -53,7 +53,7 @@ Status: **draft for review, revision 2** (2026-12-16 investigation). Nothing is 
    P1 `unimsg` base at full `whatsapp` parity for one WhatsApp App → P2 multi-platform generalisation (platform capabilities,
    identities, icons, window policy) → P3 composer/actions/templates polish → P4 bridges + marketing automation →
    P5 optional Public-API companion → P6 hardening/i18n/release.
-7. **Licence.** Reference code is `OEEL-1` (proprietary): we reimplement behaviour, never copy files. Our manifests use `AGPL-3`
+7. **Licence.** Reference code is `OEEL-1` (proprietary): we reimplement behaviour, never copy files. Our manifests use `LGPL-3`
    like `op_whatsapp`/`op_sms_gateway` (**decided** D9, confirmed by you).
 
 ---
@@ -634,7 +634,7 @@ class UnimsgApi:
 | D6 | Groups | out of scope |
 | D7 | Back-fill of agent messages sent in the unimsg inbox (needs the optional global key) | yes, optional (P5) |
 | D8 | Follow `CONTRIBUTING.md` conventions of `op_*` repos | yes |
-| D9 | Licence of the new repo | **DECIDED: AGPL-3** |
+| D9 | Licence of the new repo | **DECIDED: LGPL-3** (was AGPL-3; the Odoo Apps scan refuses AGPL-3 modules that depend on Enterprise modules, and LGPL-3 is the licence it recommends) |
 | D10 | Opt-out keywords | `stop, unsubscribe, لغو, توقف` |
 | D11 | Over-length text (4 096 on Telegram/Bale/Eitaa, 1 000 on Instagram) | split on paragraph ≤3 parts, else error |
 | D12 | Who files U1–U9 with the unimsg maintainers | you route them |

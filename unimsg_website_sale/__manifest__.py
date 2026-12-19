@@ -4,7 +4,7 @@
     "category": "Marketing/Unimsg",
     "author": "OdooPro",
     "website": "https://www.odoopro.ae/modules/unimsg_website_sale",
-    "license": "AGPL-3",
+    "license": "LGPL-3",
     "summary": "Send order details through unimsg when a web order is confirmed",
     "description": "Pick a unimsg template per website, sent on order confirmation.",
     "depends": ["unimsg", "website_sale"],

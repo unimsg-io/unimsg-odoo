@@ -4,7 +4,7 @@
     "category": "Marketing/Unimsg",
     "author": "OdooPro",
     "website": "https://www.odoopro.ae/modules/unimsg",
-    "license": "AGPL-3",
+    "license": "LGPL-3",
     "summary": (
         "Chat with customers on WhatsApp, Telegram, Instagram, Bale, "
         "Rubika, Eitaa and live chat through unimsg"

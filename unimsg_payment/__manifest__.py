@@ -4,7 +4,7 @@
     "category": "Marketing/Unimsg",
     "author": "OdooPro",
     "website": "https://www.odoopro.ae/modules/unimsg_payment",
-    "license": "AGPL-3",
+    "license": "LGPL-3",
     "summary": "Send payment links to customers through unimsg",
     "description": "Adds a Send by Unimsg button to the payment link wizard.",
     "depends": ["unimsg", "payment"],

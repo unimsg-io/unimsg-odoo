@@ -4,7 +4,7 @@
     "category": "Marketing/Unimsg",
     "author": "OdooPro",
     "website": "https://www.odoopro.ae/modules/unimsg_pos",
-    "license": "AGPL-3",
+    "license": "LGPL-3",
     "summary": "Send Point of Sale receipts and invoices through unimsg",
     "depends": ["unimsg", "point_of_sale"],
     "data": [
