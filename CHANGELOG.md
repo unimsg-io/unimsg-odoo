@@ -1,3 +1,16 @@
+## [1.1.0](https://git.owti.ir/odoo/modules/unimsg/compare/19.0.1.0.0...19.0.1.1.0) (2026-12-19)
+
+### Features
+
+* **unimsg_sale:** add store pages, icons and covers to the bridge modules ([1e0b398](https://git.owti.ir/odoo/modules/unimsg/commit/1e0b398f0f1599b49d47686245f07e6513e2edbb))
+* **unimsg:** add the store page, cover image and screenshots ([d8d4f05](https://git.owti.ir/odoo/modules/unimsg/commit/d8d4f0528ff5b3509b77c130f40ca769e9dfe669))
+
+### Bug Fixes
+
+* **unimsg:** correct the publisher name to unicore technologies ltd ([f0eec26](https://git.owti.ir/odoo/modules/unimsg/commit/f0eec268e02ae047a6b614ea3ab41ba2eddf3700))
+* **unimsg:** mention only global platforms in the store pages ([f7b1a62](https://git.owti.ir/odoo/modules/unimsg/commit/f7b1a625cbe2e9d9b380017d4f4f5eaba7e674dc))
+* **unimsg:** relicense the modules to lgpl-3 ([fa0ea04](https://git.owti.ir/odoo/modules/unimsg/commit/fa0ea043ef6dbed3795271f4b6d68ec2622dc724))
+
 ## 1.0.0 (2026-12-17)
 
 ### Features

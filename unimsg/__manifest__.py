@@ -1,6 +1,6 @@
 {
     "name": "Unimsg",
-    "version": "19.0.1.2.1",
+    "version": "19.0.1.3.0",
     "category": "Marketing/Unimsg",
     "author": "Unicore Technologies LTD",
     "website": "https://www.odoopro.ae/modules/unimsg",

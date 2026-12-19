@@ -1,6 +1,6 @@
 {
     "name": "Unimsg Events",
-    "version": "19.0.1.2.0",
+    "version": "19.0.1.3.0",
     "category": "Marketing/Events",
     "author": "Unicore Technologies LTD",
     "website": "https://www.odoopro.ae/modules/unimsg_event",
