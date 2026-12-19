@@ -6,6 +6,7 @@
     "website": "https://www.odoopro.ae/modules/unimsg_pos_self_order",
     "license": "LGPL-3",
     "summary": "Send self order confirmations and receipts through unimsg.",
+    "images": ["static/description/banner.png"],
     "depends": ["pos_self_order", "unimsg_pos"],
     "data": [
         "data/preset_data.xml",

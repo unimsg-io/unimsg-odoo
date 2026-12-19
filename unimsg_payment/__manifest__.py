@@ -7,6 +7,7 @@
     "license": "LGPL-3",
     "summary": "Send payment links to customers through unimsg",
     "description": "Adds a Send by Unimsg button to the payment link wizard.",
+    "images": ["static/description/banner.png"],
     "depends": ["unimsg", "payment"],
     "data": [
         "data/unimsg_template_data.xml",

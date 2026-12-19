@@ -6,6 +6,7 @@
     "website": "https://www.odoopro.ae/modules/unimsg_pos",
     "license": "LGPL-3",
     "summary": "Send Point of Sale receipts and invoices through unimsg",
+    "images": ["static/description/banner.png"],
     "depends": ["unimsg", "point_of_sale"],
     "data": [
         "data/unimsg_template_data.xml",

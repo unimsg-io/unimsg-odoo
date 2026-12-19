@@ -7,6 +7,7 @@
     "license": "LGPL-3",
     "summary": "Send order details and abandoned-cart reminders through unimsg",
     "description": "Pick unimsg templates per website: order confirmation and abandoned cart.",
+    "images": ["static/description/banner.png"],
     "depends": ["unimsg", "website_sale"],
     "data": [
         "data/unimsg_template_data.xml",

@@ -6,6 +6,7 @@
     "website": "https://www.odoopro.ae/modules/unimsg_planning",
     "license": "LGPL-3",
     "summary": "Send employees their planning through unimsg templates.",
+    "images": ["static/description/banner.png"],
     "depends": ["planning", "unimsg"],
     "data": [
         "security/ir.access.csv",

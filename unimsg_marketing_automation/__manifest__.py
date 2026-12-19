@@ -6,6 +6,7 @@
     "website": "https://www.odoopro.ae/modules/unimsg_marketing_automation",
     "license": "LGPL-3",
     "summary": "Send unimsg templates from marketing campaigns and react to replies",
+    "images": ["static/description/banner.png"],
     "depends": ["unimsg", "marketing_automation"],
     "data": [
         "security/unimsg_marketing_automation_security.xml",

@@ -7,6 +7,7 @@
     "license": "LGPL-3",
     "summary": "Share job positions with friends through unimsg",
     "description": "Adds a Send Unimsg button to the referral job kanban.",
+    "images": ["static/description/banner.png"],
     "depends": ["unimsg", "hr_referral"],
     "data": [
         "views/hr_job_views.xml",

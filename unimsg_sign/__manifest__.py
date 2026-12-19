@@ -6,6 +6,7 @@
     "website": "https://www.odoopro.ae/modules/unimsg_sign",
     "license": "LGPL-3",
     "summary": "Send signature requests through unimsg templates.",
+    "images": ["static/description/banner.png"],
     "depends": ["sign", "unimsg"],
     "data": [
         "data/unimsg_template_data.xml",

@@ -6,6 +6,7 @@
     "website": "https://www.odoopro.ae/modules/unimsg_crm",
     "license": "LGPL-3",
     "summary": "Continue unimsg conversations directly from CRM leads.",
+    "images": ["static/description/banner.png"],
     "depends": ["crm", "unimsg"],
     "data": [
         "data/utm_data.xml",
