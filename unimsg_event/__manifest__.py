@@ -1,6 +1,6 @@
 {
     "name": "Unimsg Events",
-    "version": "20.0.1.3.0",
+    "version": "20.0.1.4.0",
     "category": "Marketing/Events",
     "author": "Unicore Technologies LTD",
     "website": "https://unimsg.io",

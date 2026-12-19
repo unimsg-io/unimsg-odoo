@@ -1,6 +1,6 @@
 {
     "name": "Unimsg in Marketing Automation",
-    "version": "20.0.1.2.1",
+    "version": "20.0.1.3.0",
     "category": "Marketing/Marketing Automation",
     "author": "Unicore Technologies LTD",
     "website": "https://unimsg.io",
