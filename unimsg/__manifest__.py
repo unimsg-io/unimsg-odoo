@@ -3,8 +3,11 @@
     "version": "20.0.1.3.0",
     "category": "Marketing/Unimsg",
     "author": "Unicore Technologies LTD",
-    "website": "https://www.odoopro.ae/modules/unimsg",
+    "website": "https://unimsg.io",
+    "support": "support@unimsg.io",
     "license": "LGPL-3",
+    "price": 0.0,
+    "currency": "EUR",
     "summary": (
         "Chat with customers on WhatsApp, Telegram, Instagram and live chat "
         "through unimsg"

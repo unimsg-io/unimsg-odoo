@@ -3,8 +3,11 @@
     "version": "20.0.1.3.0",
     "category": "Marketing/Events",
     "author": "Unicore Technologies LTD",
-    "website": "https://www.odoopro.ae/modules/unimsg_event",
+    "website": "https://unimsg.io",
+    "support": "support@unimsg.io",
     "license": "LGPL-3",
+    "price": 0.0,
+    "currency": "EUR",
     "summary": "Send event tickets and reminders through Unimsg",
     "description": """
 Send event registration messages (tickets, reminders) through unimsg

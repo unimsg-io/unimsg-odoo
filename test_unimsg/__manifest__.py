@@ -4,8 +4,11 @@
     "category": "Hidden",
     "sequence": 9898,
     "author": "Unicore Technologies LTD",
-    "website": "https://www.odoopro.ae/modules/test_unimsg",
+    "website": "https://unimsg.io",
+    "support": "support@unimsg.io",
     "license": "LGPL-3",
+    "price": 0.0,
+    "currency": "EUR",
     "summary": "Test-only models and behaviour tests of the unimsg module",
     "description": """
 Test-only module: it holds models used to exercise unimsg independently of any
