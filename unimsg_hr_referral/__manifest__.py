@@ -2,7 +2,7 @@
     "name": "Unimsg - Employee Referral",
     "version": "19.0.1.1.1",
     "category": "Marketing/Unimsg",
-    "author": "Unocore Technologies LTD",
+    "author": "Unicore Technologies LTD",
     "website": "https://www.odoopro.ae/modules/unimsg_hr_referral",
     "license": "LGPL-3",
     "summary": "Share job positions with friends through unimsg",

@@ -2,7 +2,7 @@
     "name": "Unimsg - Point of Sale",
     "version": "19.0.1.1.1",
     "category": "Marketing/Unimsg",
-    "author": "Unocore Technologies LTD",
+    "author": "Unicore Technologies LTD",
     "website": "https://www.odoopro.ae/modules/unimsg_pos",
     "license": "LGPL-3",
     "summary": "Send Point of Sale receipts and invoices through unimsg",
