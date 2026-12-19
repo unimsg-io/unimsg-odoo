@@ -6,15 +6,15 @@
     "website": "https://www.odoopro.ae/modules/unimsg",
     "license": "LGPL-3",
     "summary": (
-        "Chat with customers on WhatsApp, Telegram, Instagram, Bale, "
-        "Rubika, Eitaa and live chat through unimsg"
+        "Chat with customers on WhatsApp, Telegram, Instagram and live chat "
+        "through unimsg"
     ),
     "description": """
 Unimsg
 ======
 
 Send and receive messages on every channel supported by unimsg
-(WhatsApp, Telegram, Instagram, Bale, Rubika, Eitaa, web chat) using
+(WhatsApp, Telegram, Instagram, web chat) using
 its WhatsApp-Cloud compatible Graph API.
 
 - Conversations are Discuss channels, with a platform icon.
