@@ -1,6 +1,6 @@
 {
     "name": "Unimsg - Point of Sale",
-    "version": "19.0.1.1.1",
+    "version": "19.0.1.2.0",
     "category": "Marketing/Unimsg",
     "author": "Unicore Technologies LTD",
     "website": "https://unimsg.io",
