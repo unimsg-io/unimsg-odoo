@@ -2,7 +2,7 @@
     "name": "Unimsg Account",
     "version": "20.0.1.2.0",
     "category": "Marketing/Unimsg",
-    "author": "Unocore Technologies LTD",
+    "author": "Unicore Technologies LTD",
     "website": "https://www.odoopro.ae/modules/unimsg_account",
     "license": "LGPL-3",
     "summary": "Send invoices and payment receipts through unimsg templates.",

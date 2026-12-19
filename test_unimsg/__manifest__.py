@@ -3,7 +3,7 @@
     "version": "20.0.1.2.1",
     "category": "Hidden",
     "sequence": 9898,
-    "author": "Unocore Technologies LTD",
+    "author": "Unicore Technologies LTD",
     "website": "https://www.odoopro.ae/modules/test_unimsg",
     "license": "LGPL-3",
     "summary": "Test-only models and behaviour tests of the unimsg module",

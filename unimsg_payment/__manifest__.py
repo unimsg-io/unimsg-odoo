@@ -2,7 +2,7 @@
     "name": "Unimsg - Payment",
     "version": "20.0.1.2.0",
     "category": "Marketing/Unimsg",
-    "author": "Unocore Technologies LTD",
+    "author": "Unicore Technologies LTD",
     "website": "https://www.odoopro.ae/modules/unimsg_payment",
     "license": "LGPL-3",
     "summary": "Send payment links to customers through unimsg",

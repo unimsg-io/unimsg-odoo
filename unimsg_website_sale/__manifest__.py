@@ -2,7 +2,7 @@
     "name": "Unimsg - Website Sale",
     "version": "20.0.1.2.0",
     "category": "Marketing/Unimsg",
-    "author": "Unocore Technologies LTD",
+    "author": "Unicore Technologies LTD",
     "website": "https://www.odoopro.ae/modules/unimsg_website_sale",
     "license": "LGPL-3",
     "summary": "Send order details and abandoned-cart reminders through unimsg",

@@ -2,7 +2,7 @@
     "name": "Unimsg in Marketing Automation",
     "version": "20.0.1.2.1",
     "category": "Marketing/Marketing Automation",
-    "author": "Unocore Technologies LTD",
+    "author": "Unicore Technologies LTD",
     "website": "https://www.odoopro.ae/modules/unimsg_marketing_automation",
     "license": "LGPL-3",
     "summary": "Send unimsg templates from marketing campaigns and react to replies",

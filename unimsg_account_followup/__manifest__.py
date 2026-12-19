@@ -2,7 +2,7 @@
     "name": "Unimsg Follow-Up",
     "version": "20.0.1.0.0",
     "category": "Marketing/Unimsg",
-    "author": "Unocore Technologies LTD",
+    "author": "Unicore Technologies LTD",
     "website": "https://www.odoopro.ae/modules/unimsg_account_followup",
     "license": "LGPL-3",
     "summary": "Send follow-up reminders to your contacts through unimsg.",
