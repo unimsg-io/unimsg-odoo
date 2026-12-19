@@ -4,7 +4,7 @@
     "category": "Marketing/Unimsg",
     "author": "OdooPro",
     "website": "https://www.odoopro.ae/modules/unimsg_crm",
-    "license": "AGPL-3",
+    "license": "LGPL-3",
     "summary": "Continue unimsg conversations directly from CRM leads.",
     "depends": ["crm", "unimsg"],
     "data": [

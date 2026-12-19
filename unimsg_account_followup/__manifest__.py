@@ -4,7 +4,7 @@
     "category": "Marketing/Unimsg",
     "author": "OdooPro",
     "website": "https://www.odoopro.ae/modules/unimsg_account_followup",
-    "license": "AGPL-3",
+    "license": "LGPL-3",
     "summary": "Send follow-up reminders to your contacts through unimsg.",
     "depends": ["account_followup", "unimsg"],
     "data": [

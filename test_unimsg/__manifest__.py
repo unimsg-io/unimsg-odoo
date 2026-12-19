@@ -5,7 +5,7 @@
     "sequence": 9898,
     "author": "OdooPro",
     "website": "https://www.odoopro.ae/modules/test_unimsg",
-    "license": "AGPL-3",
+    "license": "LGPL-3",
     "summary": "Test-only models and behaviour tests of the unimsg module",
     "description": """
 Test-only module: it holds models used to exercise unimsg independently of any

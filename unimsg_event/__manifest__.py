@@ -4,7 +4,7 @@
     "category": "Marketing/Events",
     "author": "OdooPro",
     "website": "https://www.odoopro.ae/modules/unimsg_event",
-    "license": "AGPL-3",
+    "license": "LGPL-3",
     "summary": "Send event tickets and reminders through Unimsg",
     "description": """
 Send event registration messages (tickets, reminders) through unimsg

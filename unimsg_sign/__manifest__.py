@@ -4,7 +4,7 @@
     "category": "Marketing/Unimsg",
     "author": "OdooPro",
     "website": "https://www.odoopro.ae/modules/unimsg_sign",
-    "license": "AGPL-3",
+    "license": "LGPL-3",
     "summary": "Send signature requests through unimsg templates.",
     "depends": ["sign", "unimsg"],
     "data": [

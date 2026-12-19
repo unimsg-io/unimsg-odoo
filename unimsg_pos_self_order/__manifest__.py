@@ -4,7 +4,7 @@
     "category": "Marketing/Unimsg",
     "author": "OdooPro",
     "website": "https://www.odoopro.ae/modules/unimsg_pos_self_order",
-    "license": "AGPL-3",
+    "license": "LGPL-3",
     "summary": "Send self order confirmations and receipts through unimsg.",
     "depends": ["pos_self_order", "unimsg_pos"],
     "data": [

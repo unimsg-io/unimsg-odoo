@@ -17,4 +17,4 @@ Instagram, Bale, Rubika, Eitaa and web chat appear as Discuss channels.
 
 - Requires the `phonenumbers` Python package.
 - Does not depend on any `whatsapp*` module.
-- Licensed under AGPL-3.
+- Licensed under LGPL-3.

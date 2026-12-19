@@ -16,7 +16,7 @@ Nothing has been run. Claims about unimsg's live behaviour are marked **[VERIFY 
 
 `unimsg` **does not depend on any `whatsapp*` module** and must behave **the same as them**: same models and fields, same form/list/kanban/search layouts and labels, same menus, buttons and wizards, same flows (send, composer, inbound → Discuss channel, statuses, templates, server action, bulk action, bridges), same security matrix, same crons. The reference is the acceptance oracle: a user of enterprise WhatsApp must find every screen and action in the same place.
 Allowed differences are only those unimsg forces (listed as **Δ** in `spec/10`–`50`): the platform dimension, the Graph base URL, *Register webhook* instead of the manual Meta step, rules-based template review, no BSUID, degraded-preview, error classification. Each Δ is additive where possible (extra field/button next to the original, never replacing it). Standalone also means the optional `unimsg_whatsapp_compat` is *not* a dependency: it only resolves the DB-constraint clash when both families are installed.
-Confirmed decisions: **D3** standalone, **D5** Odoo publicly reachable over HTTPS, **D9** AGPL-3, **D17** keep inbound re-opt-in.
+Confirmed decisions: **D3** standalone, **D5** Odoo publicly reachable over HTTPS, **D9** LGPL-3, **D17** keep inbound re-opt-in.
 
 ## 0. Coverage (what was read)
 

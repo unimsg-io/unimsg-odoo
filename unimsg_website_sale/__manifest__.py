@@ -4,7 +4,7 @@
     "category": "Marketing/Unimsg",
     "author": "OdooPro",
     "website": "https://www.odoopro.ae/modules/unimsg_website_sale",
-    "license": "AGPL-3",
+    "license": "LGPL-3",
     "summary": "Send order details and abandoned-cart reminders through unimsg",
     "description": "Pick unimsg templates per website: order confirmation and abandoned cart.",
     "depends": ["unimsg", "website_sale"],

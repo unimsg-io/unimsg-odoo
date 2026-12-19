@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- License: every module is now `LGPL-3` (was `AGPL-3`). The Odoo Apps scan refuses an AGPL-3 module
+  that depends on an Enterprise module, and the bridges depend on `unimsg`, so the suite moves together.
+
 ## 20.0.1.3.0
 
 - Templates: new *Default Recipient* option (`use_default_recipient`, on by default). The

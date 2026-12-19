@@ -4,7 +4,7 @@
     "category": "Marketing/Marketing Automation",
     "author": "OdooPro",
     "website": "https://www.odoopro.ae/modules/unimsg_marketing_automation",
-    "license": "AGPL-3",
+    "license": "LGPL-3",
     "summary": "Send unimsg templates from marketing campaigns and react to replies",
     "depends": ["unimsg", "marketing_automation"],
     "data": [

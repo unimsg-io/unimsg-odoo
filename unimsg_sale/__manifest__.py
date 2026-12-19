@@ -4,7 +4,7 @@
     "category": "Marketing/Unimsg",
     "author": "OdooPro",
     "website": "https://www.odoopro.ae/modules/unimsg_sale",
-    "license": "AGPL-3",
+    "license": "LGPL-3",
     "summary": "Send sale orders through unimsg templates.",
     "depends": ["unimsg", "sale"],
     "data": ["data/unimsg_template_data.xml"],
