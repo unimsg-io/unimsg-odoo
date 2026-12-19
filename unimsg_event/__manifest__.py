@@ -2,7 +2,7 @@
     "name": "Unimsg Events",
     "version": "18.0.1.2.0",
     "category": "Marketing/Events",
-    "author": "OdooPro",
+    "author": "Unocore Technologies LTD",
     "website": "https://unimsg.io",
     "support": "support@unimsg.io",
     "license": "LGPL-3",

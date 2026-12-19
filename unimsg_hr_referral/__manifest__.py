@@ -2,7 +2,7 @@
     "name": "Unimsg - Employee Referral",
     "version": "18.0.1.1.1",
     "category": "Marketing/Unimsg",
-    "author": "OdooPro",
+    "author": "Unocore Technologies LTD",
     "website": "https://unimsg.io",
     "support": "support@unimsg.io",
     "license": "LGPL-3",
