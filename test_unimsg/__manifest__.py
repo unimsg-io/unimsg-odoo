@@ -3,7 +3,7 @@
     "version": "19.0.1.2.0",
     "category": "Hidden",
     "sequence": 9898,
-    "author": "OdooPro",
+    "author": "Unocore Technologies LTD",
     "website": "https://www.odoopro.ae/modules/test_unimsg",
     "license": "LGPL-3",
     "summary": "Test-only models and behaviour tests of the unimsg module",

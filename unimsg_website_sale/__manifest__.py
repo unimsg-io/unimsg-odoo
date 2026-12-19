@@ -2,7 +2,7 @@
     "name": "Unimsg - Website Sale",
     "version": "19.0.1.1.1",
     "category": "Marketing/Unimsg",
-    "author": "OdooPro",
+    "author": "Unocore Technologies LTD",
     "website": "https://www.odoopro.ae/modules/unimsg_website_sale",
     "license": "LGPL-3",
     "summary": "Send order details through unimsg when a web order is confirmed",
