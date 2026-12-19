@@ -1,6 +1,6 @@
 {
     "name": "Unimsg Tests",
-    "version": "19.0.1.3.0",
+    "version": "19.0.1.3.1",
     "category": "Hidden",
     "sequence": 9898,
     "author": "Unicore Technologies LTD",
