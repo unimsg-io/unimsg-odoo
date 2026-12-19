@@ -366,6 +366,7 @@ class TestUnimsgMarketing(UnimsgMaCampaignCase):
                 "app_uid": "1003",
                 "app_secret": "igsecret" * 4,
                 "account_uid": "2003",
+                "graph_base_url": "https://graph.unimsg.example",
                 "phone_uid": "3003",
                 "token": "tok_ig",
                 "notify_user_ids": [(6, 0, self.user_admin_unimsg.ids)],

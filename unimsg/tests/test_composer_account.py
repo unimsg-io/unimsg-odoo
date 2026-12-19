@@ -25,6 +25,7 @@ class TestComposerAccount(UnimsgCommon):
                 "app_uid": "1003",
                 "app_secret": "hidden" * 5,
                 "account_uid": "2003",
+                "graph_base_url": "https://graph.unimsg.example",
                 "phone_uid": "3003",
                 "token": "tok_hidden",
                 "allowed_company_ids": [(6, 0, cls.other_company.ids)],

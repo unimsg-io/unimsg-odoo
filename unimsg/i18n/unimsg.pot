@@ -381,8 +381,8 @@ msgstr ""
 #. module: unimsg
 #: model:ir.model.fields,help:unimsg.field_unimsg_account__graph_base_url
 msgid ""
-"Base URL of the unimsg Graph host, e.g. https://graph.unimsg.ir (an optional"
-" /vNN.N suffix is ignored by unimsg)."
+"Base URL of the unimsg Graph host given with your App (an optional /vNN.N "
+"suffix is ignored by unimsg)."
 msgstr ""
 
 #. module: unimsg
@@ -3747,11 +3747,6 @@ msgstr ""
 #. module: unimsg
 #: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
 msgid "e.g. umk_app_..."
-msgstr ""
-
-#. module: unimsg
-#: model_terms:ir.ui.view,arch_db:unimsg.unimsg_account_view_form
-msgid "https://graph.unimsg.ir"
 msgstr ""
 
 #. module: unimsg

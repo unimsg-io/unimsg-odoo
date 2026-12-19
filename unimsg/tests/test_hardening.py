@@ -10,6 +10,11 @@ from .common import MockIncomingUnimsg, UnimsgCommon
 
 @tagged("unimsg", "post_install", "-at_install")
 class TestHardening(UnimsgCommon, MockIncomingUnimsg):
+    def test_graph_url_has_no_default(self):
+        """A new account makes the admin type the Graph host of its App."""
+        defaults = self.env["unimsg.account"].default_get(["graph_base_url"])
+        self.assertFalse(defaults.get("graph_base_url"))
+
     def test_unimsg_admin_can_retry_webhook_events(self):
         """M1: the Retry button writes the event, the ACL must allow it."""
         event = self.env["unimsg.webhook.event"].create(

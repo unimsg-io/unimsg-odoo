@@ -35,6 +35,7 @@ class TestPlatformIcons(HttpCase):
                 "app_uid": "1",
                 "app_secret": "s",
                 "account_uid": "2",
+                "graph_base_url": "https://graph.unimsg.example",
                 "phone_uid": "3",
                 "token": "t",
                 "notify_user_ids": [(6, 0, self.env.ref("base.user_admin").ids)],
