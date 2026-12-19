@@ -2,7 +2,7 @@
     "name": "Unimsg Sale",
     "version": "18.0.1.1.1",
     "category": "Marketing/Unimsg",
-    "author": "Unocore Technologies LTD",
+    "author": "Unicore Technologies LTD",
     "website": "https://unimsg.io",
     "support": "support@unimsg.io",
     "license": "LGPL-3",

@@ -2,7 +2,7 @@
     "name": "Unimsg in Marketing Automation",
     "version": "18.0.1.2.1",
     "category": "Marketing/Marketing Automation",
-    "author": "Unocore Technologies LTD",
+    "author": "Unicore Technologies LTD",
     "website": "https://unimsg.io",
     "support": "support@unimsg.io",
     "license": "LGPL-3",
