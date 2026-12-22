@@ -18,3 +18,4 @@ from . import test_enterprise20_parity
 from . import test_text_formatting
 from . import test_template_enterprise20
 from . import test_onboarding
+from . import test_messaging_menu

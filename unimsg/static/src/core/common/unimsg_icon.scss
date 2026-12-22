@@ -53,3 +53,44 @@
     inline-size: 0.95em;
     block-size: 0.95em;
 }
+
+// Tab of the messaging menu for one platform: the brand glyph replaces the icon font.
+.o-mail-MessagingMenu-tabIcon.o-unimsg-platformTabIcon {
+    display: block;
+    block-size: auto;
+
+    &::before {
+        content: "";
+        display: block;
+        block-size: 1em;
+        background: url("/unimsg/static/img/logo/unimsg.svg") center / contain no-repeat;
+    }
+
+    &.o-unimsg-platform-whatsapp::before {
+        background-image: url("/unimsg/static/img/platforms/small/whatsapp.svg");
+    }
+
+    &.o-unimsg-platform-telegram::before {
+        background-image: url("/unimsg/static/img/platforms/small/telegram.svg");
+    }
+
+    &.o-unimsg-platform-instagram::before {
+        background-image: url("/unimsg/static/img/platforms/small/instagram.svg");
+    }
+
+    &.o-unimsg-platform-bale::before {
+        background-image: url("/unimsg/static/img/platforms/bale.svg");
+    }
+
+    &.o-unimsg-platform-rubika::before {
+        background-image: url("/unimsg/static/img/platforms/rubika.svg");
+    }
+
+    &.o-unimsg-platform-eitaa::before {
+        background-image: url("/unimsg/static/img/platforms/eitaa.svg");
+    }
+
+    &.o-unimsg-platform-webchat::before {
+        background-image: url("/unimsg/static/img/platforms/livechat.svg");
+    }
+}

@@ -1,5 +1,4 @@
 import {
-    MENU_ACTIVE_IDS,
     click,
     contains,
     insertText,
@@ -12,7 +11,7 @@ import { describe, test } from "@odoo/hoot";
 import { deserializeDateTime } from "@web/core/l10n/dates";
 import { getOrigin } from "@web/core/utils/urls";
 import { Command, serverState } from "@web/../tests/web_test_helpers";
-import { defineUnimsgModels } from "@unimsg/../tests/unimsg_test_helpers";
+import { defineUnimsgModels, unimsgTabId } from "@unimsg/../tests/unimsg_test_helpers";
 
 describe.current.tags("desktop");
 defineUnimsgModels();
@@ -63,7 +62,7 @@ test("can unpin whatsapp channel", async () => {
         channel_type: "unimsg",
     });
     await start();
-    await openDiscuss(MENU_ACTIVE_IDS.UNIMSG);
+    await openDiscuss(unimsgTabId());
     await click(
         ".o-mail-NotificationItem:has(:text('WhatsApp 1')):has(.o-mail-ThreadIcon.o-unimsg-platformIcon[title='WhatsApp']) [title='Chat Actions']",
     );
@@ -84,11 +83,11 @@ test("Message unread counter in whatsapp channels", async () => {
         res_id: channelId,
     });
     await start();
-    await openDiscuss(MENU_ACTIVE_IDS.UNIMSG);
-    await contains(".o-mail-MessagingMenu-tab:has(:text(Unimsg)) .badge:text(1)");
+    await openDiscuss(unimsgTabId());
+    await contains(".o-mail-MessagingMenu-tab:has(:text(WhatsApp)) .badge:text(1)");
     await click("[title='Chat Actions']");
     await click("button:text('Mark Read')");
-    await contains(".o-mail-MessagingMenu-tab:has(:text(Unimsg)):not(:has(.badge:text(1)))");
+    await contains(".o-mail-MessagingMenu-tab:has(:text(WhatsApp)):not(:has(.badge:text(1)))");
 });
 
 test("Whatsapp - Sidebar channel icons should have the whatsapp partner's avatar", async () => {
@@ -108,7 +107,7 @@ test("Whatsapp - Sidebar channel icons should have the whatsapp partner's avatar
     });
     const [partner] = pyEnv["res.partner"].search_read([["id", "=", whatsappPartnerId]]);
     await start();
-    await openDiscuss(MENU_ACTIVE_IDS.UNIMSG);
+    await openDiscuss(unimsgTabId());
     await contains(
         `.o-mail-MessagingMenuItem img[data-src='${getOrigin()}/web/image/res.partner/${whatsappPartnerId}/avatar_128?unique=${
             deserializeDateTime(partner.write_date).ts
@@ -142,7 +141,7 @@ test("cannot leave whatsapp channel if current user is last agent", async () => 
         },
     ]);
     await start();
-    await openDiscuss(MENU_ACTIVE_IDS.UNIMSG);
+    await openDiscuss(unimsgTabId());
     await click(".o-mail-NotificationItem:has(:text('WhatsApp 1')) [title='Chat Actions']");
     await contains(".dropdown-item:text(Invite People)");
     await contains(".dropdown-item:text('Leave Conversation')", { count: 0 });

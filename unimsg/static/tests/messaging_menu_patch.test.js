@@ -1,5 +1,4 @@
 import {
-    MENU_ACTIVE_IDS,
     click,
     contains,
     openMessagingMenu,
@@ -7,7 +6,7 @@ import {
     startServer,
 } from "@mail/../tests/mail_test_helpers";
 import { describe, test } from "@odoo/hoot";
-import { defineUnimsgModels } from "@unimsg/../tests/unimsg_test_helpers";
+import { defineUnimsgModels, unimsgTabId } from "@unimsg/../tests/unimsg_test_helpers";
 
 describe.current.tags("desktop");
 defineUnimsgModels();
@@ -19,7 +18,7 @@ test("WhatsApp Channel notification items should have thread icon", async () => 
         channel_type: "unimsg",
     });
     await start();
-    await openMessagingMenu(MENU_ACTIVE_IDS.UNIMSG);
+    await openMessagingMenu(unimsgTabId());
     await contains(".o-mail-NotificationItem .o-mail-ThreadIcon");
 });
 
@@ -38,6 +37,6 @@ test("Notification items should have unread counter for unread messages", async 
     await start();
     await click(".o_menu_systray i[aria-label='Messages']");
     await contains(
-        ".o-mail-MessagingMenu-tab[aria-label='Unimsg'] .o-mail-MessagingMenu-tabCounter:text('1')",
+        ".o-mail-MessagingMenu-tab[aria-label='WhatsApp'] .o-mail-MessagingMenu-tabCounter:text('1')",
     );
 });

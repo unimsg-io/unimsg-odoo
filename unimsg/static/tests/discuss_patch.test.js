@@ -105,13 +105,13 @@ test("Shows whatsapp user in member list", async () => {
     });
 });
 
-test("Mobile has WhatsApp category", async () => {
+test("Mobile has a WhatsApp category", async () => {
     const pyEnv = await startServer();
     patchUiSize({ size: SIZES.SM });
     pyEnv["discuss.channel"].create({ name: "WhatsApp 1", channel_type: "unimsg" });
     await start();
     await openDiscuss();
-    await click(".o-mail-MessagingMenu-navbar button", { text: "Unimsg" });
+    await click(".o-mail-MessagingMenu-navbar button", { text: "WhatsApp" });
     await contains(".o-mail-NotificationItem", { text: "WhatsApp 1" });
 });
 
@@ -124,7 +124,7 @@ test("Can search whatsapp conversations on mobile", async () => {
     patchUiSize({ size: SIZES.SM });
     await start();
     await openDiscuss();
-    await click("button", { text: "Unimsg" });
+    await click("button", { text: "WhatsApp" });
     await click(".o-mail-DiscussSearch-inputContainer");
     await click(".o-mail-NotificationItem-name:text(slytherins)");
     await contains(".o-mail-ChatWindow-header div[title='slytherins']");

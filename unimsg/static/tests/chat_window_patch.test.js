@@ -1,6 +1,5 @@
 import { describe, test } from "@odoo/hoot";
 import {
-    MENU_ACTIVE_IDS,
     click,
     contains,
     openMessagingMenu,
@@ -8,7 +7,7 @@ import {
     startServer,
 } from "@mail/../tests/mail_test_helpers";
 import { Command, serverState } from "@web/../tests/web_test_helpers";
-import { defineUnimsgModels } from "@unimsg/../tests/unimsg_test_helpers";
+import { defineUnimsgModels, unimsgTabId } from "@unimsg/../tests/unimsg_test_helpers";
 
 describe.current.tags("desktop");
 defineUnimsgModels();
@@ -26,7 +25,7 @@ test("WhatsApp channel chat windows should have whatsapp icon", async () => {
         unimsg_partner_id: partnerId,
     });
     await start();
-    await openMessagingMenu(MENU_ACTIVE_IDS.UNIMSG);
+    await openMessagingMenu(unimsgTabId());
     await click(".o-mail-NotificationItem");
     await contains(".o-mail-ChatWindow-header img.o-unimsg-platformIcon");
 });

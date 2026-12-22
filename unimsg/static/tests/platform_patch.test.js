@@ -1,5 +1,5 @@
 import {
-    MENU_ACTIVE_IDS,
+    click,
     contains,
     insertText,
     openDiscuss,
@@ -9,7 +9,11 @@ import {
 } from "@mail/../tests/mail_test_helpers";
 import { describe, expect, test } from "@odoo/hoot";
 import { serializeDateTime } from "@web/core/l10n/dates";
-import { defineUnimsgModels, unimsgChannelValues } from "@unimsg/../tests/unimsg_test_helpers";
+import {
+    defineUnimsgModels,
+    unimsgChannelValues,
+    unimsgTabId,
+} from "@unimsg/../tests/unimsg_test_helpers";
 
 const { DateTime } = luxon;
 
@@ -69,21 +73,47 @@ test("Persian text of unimsg messages renders with dir=auto", async () => {
     await contains(".o-mail-Message-richBody[dir='auto']", { text: "سلام، حال شما چطور است؟ ۱۲۳" });
 });
 
-test("Messaging menu tab and thread icons follow the platform", async () => {
+test("Thread icons follow the platform", async () => {
     const pyEnv = await startServer();
     pyEnv["discuss.channel"].create([
         { name: "Telegram 1", ...unimsgChannelValues("telegram") },
         { name: "Eitaa 1", ...unimsgChannelValues("eitaa") },
     ]);
     await start();
-    await openDiscuss(MENU_ACTIVE_IDS.UNIMSG);
-    await contains(".o-mail-MessagingMenu-tab[aria-label='Unimsg'] .o-unimsg-logoIcon");
+    await openDiscuss(unimsgTabId("telegram"));
     await contains(
         ".o-mail-NotificationItem:has(:text('Telegram 1')) img.o-unimsg-platformIcon[title='Telegram'][data-src$='/unimsg/static/img/platforms/small/telegram.svg']",
     );
+    await click(".o-mail-MessagingMenu-tab[aria-label='Eitaa']");
     await contains(
         ".o-mail-NotificationItem:has(:text('Eitaa 1')) img.o-unimsg-platformIcon[title='Eitaa'][data-src$='/unimsg/static/img/platforms/eitaa.svg']",
     );
+});
+
+test("The sidebar has one tab per platform the user has, and none for the others", async () => {
+    const pyEnv = await startServer();
+    pyEnv["discuss.channel"].create([
+        { name: "Telegram 1", ...unimsgChannelValues("telegram") },
+        { name: "Telegram 2", ...unimsgChannelValues("telegram") },
+        { name: "Eitaa 1", ...unimsgChannelValues("eitaa") },
+    ]);
+    await start();
+    await openDiscuss(unimsgTabId("telegram"));
+    await contains(".o-mail-MessagingMenu-tab[aria-label='Telegram'] .o-unimsg-platform-telegram");
+    await contains(".o-mail-MessagingMenu-tab[aria-label='Eitaa'] .o-unimsg-platform-eitaa");
+    await contains(".o-mail-MessagingMenu-tab[aria-label='WhatsApp']", { count: 0 });
+    await contains(".o-mail-MessagingMenu-tab[aria-label='Instagram']", { count: 0 });
+    await contains(".o-mail-MessagingMenu-tab[aria-label='Unimsg']", { count: 0 });
+    await contains(".o-mail-NotificationItem", { count: 2 });
+    await contains(".o-mail-NotificationItem:has(:text('Eitaa 1'))", { count: 0 });
+});
+
+test("The sidebar has no platform tab when the user has no unimsg channel", async () => {
+    await startServer();
+    await start();
+    await openDiscuss();
+    await contains(".o-mail-MessagingMenu-tab[aria-label='Chats']");
+    await contains(".o-mail-MessagingMenu-tab[aria-label='WhatsApp']", { count: 0 });
 });
 
 test("A record chatter message shows the icon of the channel it went through", async () => {

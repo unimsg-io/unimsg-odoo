@@ -1943,7 +1943,7 @@ msgstr ""
 #. module: unimsg
 #. odoo-javascript
 #: code:addons/unimsg/static/src/core/public_web/messaging_menu_model_patch.js:0
-msgid "No Unimsg conversations yet."
+msgid "No %(platform)s conversations yet."
 msgstr ""
 
 #. module: unimsg
